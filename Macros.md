@@ -25,4 +25,19 @@ Indented by 4 spaces (at minimum):
 
 ***
 
-**Result:** Not a proper solution yet for collecting macros... :-(
+**Intermediate result:** Not a proper solution yet for collecting macros... :-(
+
+***
+
+Finally I found this way (not in the online help...):
+
+Formatted by surrounding with "\`\`\`"):
+
+```
+print("Thsi is a test")
+print("This is a test, now fixed")
+```
+
+---
+
+**Result:** That *might* work for collecting macros...
