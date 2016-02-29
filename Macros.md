@@ -24,3 +24,5 @@ Indented by 4 spaces (at minimum):
     print("This is a test, now fixed")
 
 ***
+
+****Result:**** Not a proper solution yet for collecting macros... :-(
