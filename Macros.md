@@ -2,18 +2,25 @@ Testmacro only:
 
 ***
 
-As "block-quote":
+Formatted by "block-quote":
 
 > print("Thsi is a test")
 > print("This is a test, now fixed")
 
 ***
 
-As "code":
+Formatted by "code":
 
 `
 print("Thsi is a test")
 print("This is a test, now fixed")
 `
+
+***
+
+Indented by 4 spaces (at minimum):
+
+    print("Thsi is a test")
+    print("This is a test, now fixed")
 
 ***
