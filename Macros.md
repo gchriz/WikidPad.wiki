@@ -2,14 +2,14 @@ Testmacro only:
 
 ***
 
-Formatted by "block-quote":
+Formatted by "block-quote" (leading "\<"):
 
 > print("Thsi is a test")
 > print("This is a test, now fixed")
 
 ***
 
-Formatted by "code":
+Formatted by "code" (surrounded by "\`"):
 
 `
 print("Thsi is a test")
