@@ -25,4 +25,4 @@ Indented by 4 spaces (at minimum):
 
 ***
 
-****Result:**** Not a proper solution yet for collecting macros... :-(
+**Result:** Not a proper solution yet for collecting macros... :-(
