@@ -265,4 +265,4 @@ I've attached a diff file to fix the script - just run "patch latex.py diff"
 
 **Attachments**
 
-* diff (2596 bytes)
+* [diff](attachments/LaTex/diff) (2596 bytes)

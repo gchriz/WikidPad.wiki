@@ -568,7 +568,7 @@ OnInit returned false, exiting...
 
 **Attachments**
 
-* wikidPad.app-requires-bundled-sources.zip (44977 bytes)
-* wikidPad.app.zip (43011 bytes)
-* wikidpad-2.2beta05-osx10.6-install-script.bash (2302 bytes)
-* wikidpad-2.2beta05.app.zip (247636 bytes)
+* [wikidPad.app-requires-bundled-sources.zip](attachments/InstallMacosx/wikidPad.app-requires-bundled-sources.zip) (44977 bytes)
+* [wikidPad.app.zip](attachments/InstallMacosx/wikidPad.app.zip) (43011 bytes)
+* [wikidpad-2.2beta05-osx10.6-install-script.bash](attachments/InstallMacosx/wikidpad-2.2beta05-osx10.6-install-script.bash) (2302 bytes)
+* [wikidpad-2.2beta05.app.zip](attachments/InstallMacosx/wikidpad-2.2beta05.app.zip) (247636 bytes)

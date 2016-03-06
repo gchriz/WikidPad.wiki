@@ -61,5 +61,5 @@ Just post them at [Yahoo! User Group](http://groups.yahoo.com/group/wikidPad/).
 
 **Attachments**
 
-* RasterizerWikidPadV19.zip (2049 bytes)
-* RasterizerWikidPadV20.zip (2062 bytes)
+* [RasterizerWikidPadV19.zip](attachments/Rasterizer/RasterizerWikidPadV19.zip) (2049 bytes)
+* [RasterizerWikidPadV20.zip](attachments/Rasterizer/RasterizerWikidPadV20.zip) (2062 bytes)

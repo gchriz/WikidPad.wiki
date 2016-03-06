@@ -33,4 +33,4 @@ or with some staves:
 
 **Attachments**
 
-* lilypond.py (8419 bytes)
+* [lilypond.py](attachments/LilyPond/lilypond.py) (8419 bytes)

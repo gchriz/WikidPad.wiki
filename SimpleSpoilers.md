@@ -26,4 +26,4 @@ The output has a div tag containing one button and one div for the hidden conten
 
 **Attachments**
 
-* SimpleSpoilers.py (3632 bytes)
+* [SimpleSpoilers.py](attachments/SimpleSpoilers/SimpleSpoilers.py) (3632 bytes)

@@ -80,4 +80,4 @@ First release
 
 **Attachments**
 
-* InsertSymbols.py (17774 bytes)
+* [InsertSymbols.py](attachments/InsertSymbols/InsertSymbols.py) (17774 bytes)

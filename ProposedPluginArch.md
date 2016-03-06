@@ -117,8 +117,8 @@ For demonstration I have rewritten your "plugin_BackReference.py" and "plugin_To
 
 **Attachments**
 
-* WikidPadHooks.py (5637 bytes)
-* plugin_BackReference.py (732 bytes)
-* plugin_Todo.py (3891 bytes)
-* std_BackReference.py (3765 bytes)
-* std_PluginTodo.py (6952 bytes)
+* [WikidPadHooks.py](attachments/ProposedPluginArch/WikidPadHooks.py) (5637 bytes)
+* [plugin_BackReference.py](attachments/ProposedPluginArch/plugin_BackReference.py) (732 bytes)
+* [plugin_Todo.py](attachments/ProposedPluginArch/plugin_Todo.py) (3891 bytes)
+* [std_BackReference.py](attachments/ProposedPluginArch/std_BackReference.py) (3765 bytes)
+* [std_PluginTodo.py](attachments/ProposedPluginArch/std_PluginTodo.py) (6952 bytes)

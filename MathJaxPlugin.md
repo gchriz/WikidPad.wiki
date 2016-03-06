@@ -87,10 +87,10 @@ Here are a couple of different ways $$\sqrt{3x-1}+(1+x)^2$$ to have equations \(
 
 **Attachments**
 
-* MathJaxPlugin-v1.1.22b04.zip (21983 bytes)
-* MathJaxPlugin-v1.1.22b05.zip (22060 bytes)
-* MathJaxPlugin-v1.1.zip (21951 bytes)
-* MathJaxPlugin-v1.2.zip (4788 bytes)
-* MathJaxPlugin-v1.3.zip (4808 bytes)
-* MathJaxPlugin-v1.4.zip (11664 bytes)
-* MathJaxPlugin.zip (21871 bytes)
+* [MathJaxPlugin-v1.1.22b04.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.1.22b04.zip) (21983 bytes)
+* [MathJaxPlugin-v1.1.22b05.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.1.22b05.zip) (22060 bytes)
+* [MathJaxPlugin-v1.1.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.1.zip) (21951 bytes)
+* [MathJaxPlugin-v1.2.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.2.zip) (4788 bytes)
+* [MathJaxPlugin-v1.3.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.3.zip) (4808 bytes)
+* [MathJaxPlugin-v1.4.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.4.zip) (11664 bytes)
+* [MathJaxPlugin.zip](attachments/MathJaxPlugin/MathJaxPlugin.zip) (21871 bytes)

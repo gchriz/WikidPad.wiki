@@ -27,4 +27,4 @@ Hit preview and see your cvs rendered as a table.
 
 **Attachments**
 
-* CsvTableIns.py (4347 bytes)
+* [CsvTableIns.py](attachments/CsvToTableIns/CsvTableIns.py) (4347 bytes)

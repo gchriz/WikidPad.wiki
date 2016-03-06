@@ -33,4 +33,4 @@ v0.1 (14 Sep 2011)
 
 **Attachments**
 
-* EditExtensionsRevamp.py (10102 bytes)
+* [EditExtensionsRevamp.py](attachments/EditExtensionsRevamp/EditExtensionsRevamp.py) (10102 bytes)

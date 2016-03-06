@@ -87,6 +87,6 @@ equilateral_triangle_calculation(3);
 
 **Attachments**
 
-* EquilateralTriangle.png (21353 bytes)
-* GroffClBridge.py (11678 bytes)
-* GroffClBridgeDvi.py (11685 bytes)
+* [EquilateralTriangle.png](attachments/Groff/EquilateralTriangle.png) (21353 bytes)
+* [GroffClBridge.py](attachments/Groff/GroffClBridge.py) (11678 bytes)
+* [GroffClBridgeDvi.py](attachments/Groff/GroffClBridgeDvi.py) (11685 bytes)

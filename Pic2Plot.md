@@ -690,13 +690,13 @@ class Pic2plotOptionsPanel(wx.Panel):
 
 **Attachments**
 
-* cog.png (2030 bytes)
-* complex_sequence.png (9555 bytes)
-* pic-example-diagram.png (3024 bytes)
-* pic_example.png (956 bytes)
-* sequence_diagram.png (1929 bytes)
-* star_wire.png (3043 bytes)
-* stick.png (532 bytes)
-* sun.png (4138 bytes)
-* superformula.png (4444 bytes)
-* test.png (5603 bytes)
+* [cog.png](attachments/Pic2Plot/cog.png) (2030 bytes)
+* [complex_sequence.png](attachments/Pic2Plot/complex_sequence.png) (9555 bytes)
+* [pic-example-diagram.png](attachments/Pic2Plot/pic-example-diagram.png) (3024 bytes)
+* [pic_example.png](attachments/Pic2Plot/pic_example.png) (956 bytes)
+* [sequence_diagram.png](attachments/Pic2Plot/sequence_diagram.png) (1929 bytes)
+* [star_wire.png](attachments/Pic2Plot/star_wire.png) (3043 bytes)
+* [stick.png](attachments/Pic2Plot/stick.png) (532 bytes)
+* [sun.png](attachments/Pic2Plot/sun.png) (4138 bytes)
+* [superformula.png](attachments/Pic2Plot/superformula.png) (4444 bytes)
+* [test.png](attachments/Pic2Plot/test.png) (5603 bytes)

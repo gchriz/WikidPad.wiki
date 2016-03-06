@@ -101,4 +101,4 @@ def CreateMenuTuple(color_t,wiki):
 
 **Attachments**
 
-* colorizer%20plugin_v_010.zip (3610 bytes)
+* [colorizer%20plugin_v_010.zip](attachments/Colorizer/colorizer%20plugin_v_010.zip) (3610 bytes)

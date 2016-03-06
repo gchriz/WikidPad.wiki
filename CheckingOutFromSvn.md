@@ -33,4 +33,4 @@ You probably just want to get one of the branches.
 
 **Attachments**
 
-* rapidsvn.png (13193 bytes)
+* [rapidsvn.png](attachments/CheckingOutFromSvn/rapidsvn.png) (13193 bytes)

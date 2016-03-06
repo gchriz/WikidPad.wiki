@@ -43,4 +43,4 @@ Comment / Suggestions welcome (post to the WikidPad group)
 
 **Attachments**
 
-* attribBrowser.py (5091 bytes)
+* [attribBrowser.py](attachments/AttributeBrowser/attribBrowser.py) (5091 bytes)
