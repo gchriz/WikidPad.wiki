@@ -6,7 +6,7 @@ Wikidpad runs well under Linux. You will need to make sure Python and the wxpyth
 ```
 python [[WikidPad]].py
 ```
-A [[WikidPad]] icon can be found in the _![[WikidPad]]/icons_ directory.
+A [[WikidPad]] icon can be found in the _WikidPad/icons_ directory.
 
 
 See also the tips and experiences reported in the following sections (some of which may be out of date).
@@ -26,7 +26,7 @@ Save the file and close it. Open a terminal and make the script executable:
 ```
 chmod +x wikidpad
 ```
-Finally create a launcher according to the ![[HowTo]] on https://help.ubuntu.com/community/[[HowToAddaLauncher]]. Use the command
+Finally create a launcher according to the HowTo on https://help.ubuntu.com/community/[[HowToAddaLauncher]]. Use the command
 ```
 /path/to/wikidpad
 ```

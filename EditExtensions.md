@@ -40,17 +40,17 @@ See help page for more information.
 
 
 ### Install and Upgrade
-Put the file ![[EditExtensions]].py into the 'user_extensions' folder of your Wikidpad installation (create the folder if it doesn't exist). Then restart Wikidpad.
+Put the file EditExtensions.py into the 'user_extensions' folder of your Wikidpad installation (create the folder if it doesn't exist). Then restart Wikidpad.
 
-To upgrade, quit Wikidpad, delete the old ![[EditExtensions]].py and replace with the new one.
+To upgrade, quit Wikidpad, delete the old EditExtensions.py and replace with the new one.
 
-To change any shortcut, edit the relevant parts of describeMenuItems() in ![[EditExtensions]].py
+To change any shortcut, edit the relevant parts of describeMenuItems() in EditExtensions.py
 
-A help page will be created in every wiki in which Edit Extensions is loaded. You can access the help page through the Wikidpad tree view: Views --> ![[EditExtensions]] --> Help for version XX --> ![[EditExtensionsHelp]]. Switch to Preview to read.
+A help page will be created in every wiki in which Edit Extensions is loaded. You can access the help page through the Wikidpad tree view: Views --> EditExtensions --> Help for version XX --> EditExtensionsHelp. Switch to Preview to read.
 
 A pop-up message will inform about the creation of the help page.
 
-_NOTE:_ If you don't want the help page to be created, set CREATE_WIKI_HELP = 'No' at the beginning of the file ![[EditExtensions]].py
+_NOTE:_ If you don't want the help page to be created, set CREATE_WIKI_HELP = 'No' at the beginning of the file EditExtensions.py
 
 This version had been tested with:
 * Wikidpad 1.9
@@ -67,7 +67,7 @@ v 0.4 (29 May 2010)
 v 0.3 (30 Apr 2010)
 * Added: 'Insert  blank line' and 'Remove blank lines' commands
 * Added: Word count
-* Added: a wiki page named ![[EditExtensionsHelp]] is created when the plugin is first loaded
+* Added: a wiki page named EditExtensionsHelp is created when the plugin is first loaded
 * Fixed: 'Sort lines' sorted also every blank line present in the selection
 * Fixed: Trimming spaces around selection caused some commands like 'Strip from the beginning of line' to strip an incorrect number of characters on the first line
 * Fixed: 'Sentence case' now capitalizes the first alphabetical character of each line even when the line begins with no alphabetical characters

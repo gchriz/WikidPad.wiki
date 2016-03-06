@@ -3,7 +3,7 @@ Select any text and choose the desired color from Plugins->Color and your select
 
 Added by Morphone on 05. July .2010:
 ### Installation
- Unpack the attached zip-archive into the "![[WikidPad]]/user_extensions/" folder, if the user_extensions folder doesn't   exist, create it first
+ Unpack the attached zip-archive into the "WikidPad/user_extensions/" folder, if the user_extensions folder doesn't   exist, create it first
 ### Sourcecode
 ```
 """

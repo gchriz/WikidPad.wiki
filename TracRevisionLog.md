@@ -83,7 +83,7 @@ changeset will be shown (same effect as clicking on column 5).
 At the bottom of the page, there's a _[[ChangeLog]]_ link
 that will show the range of revisions as currently shown,
 but as a simple text, matching the usual conventions for
-![[ChangeLog]] files.
+ChangeLog files.
 
 ### RSS Support
 The revision log also provides a RSS feed to monitor the changes.

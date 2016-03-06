@@ -197,15 +197,15 @@ Note that more complex tables can be created using
 
 
 ## Links
-Hyperlinks are automatically created for [[WikiPageNames]] and URLs. ![[WikiPageLinks]] can be disabled by prepending an exclamation mark "!" character, such as `![[WikiPageLink]]`.
+Hyperlinks are automatically created for [[WikiPageNames]] and URLs. WikiPageLinks can be disabled by prepending an exclamation mark "!" character, such as `WikiPageLink`.
 
 Example:
 ```
- [[TitleIndex]], http://www.edgewall.com/, ![[NotAlink]]
+ [[TitleIndex]], http://www.edgewall.com/, NotAlink
 ```
 
 Display:
- [[TitleIndex]], http://www.edgewall.com/, ![[NotAlink]]
+ [[TitleIndex]], http://www.edgewall.com/, NotAlink
 
 Links can be given a more descriptive title by writing the link followed by a space and a title and all this inside square brackets.  If the descriptive title is omitted, then the explicit prefix is discarded, unless the link is an external link. This can be useful for wiki pages not adhering to the [[WikiPageNames]] convention.
 
@@ -244,12 +244,12 @@ You may avoid making hyperlinks out of [[TracLinks]] by preceding an expression 
 
 Example:
 ```
- ![[NoHyperLink]]
+ NoHyperLink
  !#42 is not a link
 ```
 
 Display:
- ![[NoHyperLink]]
+ NoHyperLink
  !#42 is not a link
 
 

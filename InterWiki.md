@@ -58,7 +58,7 @@ tsvn     tsvn:                                            # Interact with [[Tort
 
 Then, 
 * ```[[MoinMoin]]:[[InterWikiMap]]``` should be rendered as [[MoinMoin]]:[[InterWikiMap]]
-   and the _title_ for that link would be "![[InterWikiMap]] in ![[MoinMoin]]"
+   and the _title_ for that link would be "InterWikiMap in MoinMoin"
 * ```Trac-ML:4346``` should be rendered as Trac-ML:4346
    and the _title_ for that link would be "Message 4346 in Trac Mailing List"
 

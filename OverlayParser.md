@@ -4,7 +4,7 @@ Until now it was only possible to create a copy of the default parser plugin and
 
 For simple changes (like double brackets for links as this plugin demonstrates) it can be done more comfortable now by giving some redefinitions of definitions in default parser which are used instead of the original ones. If other parts of the default parser change an overlay parser automatically uses these changes without a manual update.
 
-The ![[OverlayParser]] works by executing the default parser code in some sort of "guarded" environment. When one of the overlaid identifiers should be set as global variable, the ![[OverlayParser]] evaluates the definition from its PAYLOAD and sets this result instead. This allows to redefine e.g. the URL patterns to support more URL protocols.
+The OverlayParser works by executing the default parser code in some sort of "guarded" environment. When one of the overlaid identifiers should be set as global variable, the OverlayParser evaluates the definition from its PAYLOAD and sets this result instead. This allows to redefine e.g. the URL patterns to support more URL protocols.
 
 The plugin works for recent 2.2 and 2.1 versions. For final 2.0 it should work but wasn't tested yet.
 

@@ -56,7 +56,7 @@ For file of latest alpha/beta version: https://raw.githubusercontent.com/butsche
 ## Step 5: Create/update your language file
 If you are starting fresh with a new language, create a copy of "[[WikidPad]].pot" which consists of "[[WikidPad]]_", then the language code, then suffix ".po" (no 't'), e.g. for German in Switzerland, it would be "[[WikidPad]]_de_CH.po". Put the copy in the application directory.
 
-If you have already a language file and want to update it with a new version of "![[WikidPad]].pot", first make a copy of your language file (just to be sure), then call [[WikidPad]] from command line with parameter "--updtrans", then the name (and maybe path) of the language file, then with name (and path) of "![[WikidPad]].pot" (if this is in the [[WikidPad]] application directory, you can omit the last parameter).
+If you have already a language file and want to update it with a new version of "WikidPad.pot", first make a copy of your language file (just to be sure), then call [[WikidPad]] from command line with parameter "--updtrans", then the name (and maybe path) of the language file, then with name (and path) of "WikidPad.pot" (if this is in the [[WikidPad]] application directory, you can omit the last parameter).
 
 Example (for Windows binary) if everything is in the right place and [[WikidPad]] is called from inside the [[WikidPad]] application directory:
 

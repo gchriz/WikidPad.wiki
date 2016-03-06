@@ -67,7 +67,7 @@ For those stuck with Apache 1.3, it is also possible to get Trac working with [m
 #### Other Python Utilities
 * [docutils](http://docutils.sourceforge.net/), version >= 0.3.9 for [[WikiRestructuredText]].
 * [Pygments](http://pygments.pocoo.org) for [syntax highlighting](TracSyntaxColoring), also [SilverCity](http://silvercity.sourceforge.net/) and/or [Enscript](http://gnu.org/software/enscript/enscript.html) may still be used.
-  * Note that ![[SilverCity]] 0.9.6 has a [bug](http://sourceforge.net/tracker/index.php?func=detail&aid=1424436&group_id=45693&atid=443739) that breaks Python syntax highlighting in Trac. Until an update is made available, we recommend using version 0.9.5.
+  * Note that SilverCity 0.9.6 has a [bug](http://sourceforge.net/tracker/index.php?func=detail&aid=1424436&group_id=45693&atid=443739) that breaks Python syntax highlighting in Trac. Until an update is made available, we recommend using version 0.9.5.
 * [pytz](http://pytz.sf.net) to get a complete list of time zones, otherwise Trac will fall back on a shorter list from an internal time zone implementation.
 
 **Attention**: The various available versions of these dependencies are not necessarily interchangable, so please pay attention to the version numbers above. If you are having trouble getting Trac to work please double-check all the dependencies before asking for help on the [[MailingList]] or [[IrcChannel]].

@@ -48,7 +48,7 @@ The irony with these instructions is this: in order to make the instructions sim
 
 Introductory notes:
 * This procedure will install wikidpad source code in a folder directly underneath a folder called 'bin' in your home folder. If you're experienced enough with the command line you should be easily able to change this to suit your own preferences.
-* This procedure worked on my system, which is a ![[MacBook]] Pro running OSX 10.5.1 (Leopard)
+* This procedure worked on my system, which is a MacBook Pro running OSX 10.5.1 (Leopard)
 * Wikidpad requires the following software to be installed and functional:
   * The Python scripting language, and 
   * The wxWindows windowing toolkit with associated bindings for Python (together, called wxPython)
@@ -81,7 +81,7 @@ curl -C - -O http://www.python.org/ftp/python/2.5.1/python-2.5.1-macosx.dmg
 hdiutil attach python-2.5.1-macosx.dmg
 ```
 
-* Run the ![[MacPython]] installer in the disk image. You can achieve this by either:
+* Run the MacPython installer in the disk image. You can achieve this by either:
   * Double-clicking on the `[[MacPython]].mpkg` file in Finder, OR
   * Issuing this command in the terminal:
 
@@ -251,7 +251,7 @@ Note that from 1.9beta15 Michael has integrated Wikidpad Sqlite support for MacO
 
 ----
 
-You need to change the file _lib/pwiki/[[SqliteThin3]].py_ with ![[TextEdit]] or an editor of you choice.
+You need to change the file _lib/pwiki/[[SqliteThin3]].py_ with TextEdit or an editor of you choice.
 
 Add this function just below the isLinux() func near line 61:
 ```python
@@ -300,13 +300,13 @@ Now you should be able to use sqlite.
 
 # Those instructions below worked very well, but you may want to do this as well
 **To fix problem of Command-Q being overloaded to take you to the homepage instead of quitting.**
-Using ![[TextEdit]], modify extensions/![[KeyBindings]].py. Change ![[GoHome]] to be Ctrl-Shift-H.
+Using TextEdit, modify extensions/KeyBindings.py. Change GoHome to be Ctrl-Shift-H.
 
 **To create a double clickable app to launch wikidpad**
-Using ![[TextEdit]] create a file called wikidpad.sh that contains these three lines (assuming you put your wikidpad folder in <your user directory>/bin:)
+Using TextEdit create a file called wikidpad.sh that contains these three lines (assuming you put your wikidpad folder in <your user directory>/bin:)
 #!/bin/sh
 cd ~/bin/[[WikidPad1]].9beta8/
-python ![[WikidPad]].py
+python WikidPad.py
 
 [Here you may have to launch Terminal.app, navigate to the directory containing wikipad.sh, and enter this:
 chmod a+x wikdpad.sh

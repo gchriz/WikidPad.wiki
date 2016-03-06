@@ -150,7 +150,7 @@ and you'll have to create your .htpasswd file with htdigest instead of htpasswd 
 ```
 # htdigest /somewhere/trac.htpasswd trac admin
 ```
-where the "trac" parameter above is the same as ![[AuthName]] above  ("Realm" in apache-docs). 
+where the "trac" parameter above is the same as AuthName above  ("Realm" in apache-docs). 
 
 ----
 See also:  [[TracGuide]], [[TracInstall]], [[TracFastCgi]], [[TracModPython]]

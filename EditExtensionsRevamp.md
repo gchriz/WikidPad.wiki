@@ -15,7 +15,7 @@ The items above are pretty self-explanatory, as with any menu, you can select di
 
 The default shortcut is Ctrl-Alt-M, but it can be reassigned by adding to your keybindings.py in the user_extensions folder a line like so:
 
-![[EdExRevamp]]="My-Short-Cut"
+EdExRevamp="My-Short-Cut"
 
 Happy edit, and don't forget to select some text first!
 

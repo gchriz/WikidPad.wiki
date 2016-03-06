@@ -13,14 +13,14 @@ To activate syntax coloring, simply install either one (or more) of these packag
 
 If you don't know why trac isnt detecting an installed library, try turning on Trac logging. It actually appears that Trac is broken with [[SilverCity]] 0.9.6. Either use the current 0.9.7 or the older 0.9.5 http://trac.edgewall.org/wiki/[[TracFaq]]#why-is-my-css-code-not-being-highlighted-even-though-i-have-silvercity-installed
 
-When in use, Trac will automatically prioritize ![[SilverCity]] highlighting over Enscript if possible, (see note below). 
+When in use, Trac will automatically prioritize SilverCity highlighting over Enscript if possible, (see note below). 
 
 If neither package is available, Trac will display the data as plain text. 
 
-**Note:** Enscript supports a greater number of languages, however ![[SilverCity]] is generally faster since it is a library and isn't executed in an external process.
+**Note:** Enscript supports a greater number of languages, however SilverCity is generally faster since it is a library and isn't executed in an external process.
 
 ### About [[SilverCity]]
-![[SilverCity]] uses the lexer from [Scintilla](http://www.scintilla.org/). Scintilla supports more languages than ![[SilverCity]] implements. If you want to add a language to ![[SilverCity]] supported by Scintilla, it's not very difficult. See [SilverCityAddLanguage](http://trac.edgewall.org/wiki/[[SilverCityAddLanguage]]) for some information how.
+SilverCity uses the lexer from [Scintilla](http://www.scintilla.org/). Scintilla supports more languages than SilverCity implements. If you want to add a language to SilverCity supported by Scintilla, it's not very difficult. See [SilverCityAddLanguage](http://trac.edgewall.org/wiki/[[SilverCityAddLanguage]]) for some information how.
 
 ### About Pygments
 Starting with trac 0.11 [pygments](http://pygments.org/) will be the new default highlighter. It's a highlighting library implemented in pure python, very fast, easy to extend and [well documented](http://pygments.org/docs/). While it does not support as many languages as Enscript or Scintilla the overall output quality is much better.
@@ -31,7 +31,7 @@ It's very likely that the list below is outdated because the list of supported p
 
 
 ## Syntax Coloring Support
-|| || ![[SilverCity]] || Enscript || Pygments ||
+|| || SilverCity || Enscript || Pygments ||
 || Ada      ||   || X || ||
 || Asm      ||   || X || ||
 || Apache Conf (htaccess)) || || || X ||
@@ -97,7 +97,7 @@ _(*) Supported as inline code blocks in [Wiki text](WikiFormatting) using [[Wiki
 ## Extra Software
 * GNU Enscript -- http://directory.fsf.org/GNU/enscript.html
 * GNU Enscript for Windows -- http://gnuwin32.sourceforge.net/packages/enscript.htm
-* ![[SilverCity]] -- http://silvercity.sf.net/
+* SilverCity -- http://silvercity.sf.net/
 * Pygments -- http://pygments.org/
 
 ----

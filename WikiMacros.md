@@ -75,7 +75,7 @@ class [[HelloWorldMacro]](WikiMacroBase):
 
     The documentation of the class (i.e. what you're reading)
     will become the documentation of the macro, as shown by
-    the ![[MacroList]] macro (usually used in the [[WikiMacros]] page).
+    the MacroList macro (usually used in the [[WikiMacros]] page).
     """
 
     revision = "$Rev$"

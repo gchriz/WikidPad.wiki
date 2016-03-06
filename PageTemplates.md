@@ -8,7 +8,7 @@ The initial content of a new page will simply be the content of the chosen templ
 
 To create a new template, simply create a new page having a name starting with _[[PageTemplates]]/_.
 
-(Hint: one could even create a _![[PageTemplates]]/Template_ for facilitating the creation of new templates!)
+(Hint: one could even create a _PageTemplates/Template_ for facilitating the creation of new templates!)
 
 Available templates:
 [[TitleIndex(PageTemplates/)]]

@@ -1,7 +1,7 @@
 # Scripts and Plugins for [[WikidPad]]
 
 # Plugins
-**How to install:** Put the source file into "user_extensions/[[PluginName]].py" in the ![[WikidPad]] directory and restart [[WikidPad]].
+**How to install:** Put the source file into "user_extensions/[[PluginName]].py" in the WikidPad directory and restart [[WikidPad]].
 
 ## New Plugins, new ones go on top in this section
 Please put new plugins here, because if a plugin is new is much more relevant as a sort criterium than its name.

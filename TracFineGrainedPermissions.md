@@ -4,7 +4,7 @@ Before Trac 0.11, it was only possible to define fine-grained permissions checks
 Since 0.11, there's a general mechanism in place that allows custom permission policy plugins to grant or deny any action on any kind of Trac resources, even at the level of specific versions of such resources.
 
 ## Permission Policies
-### ![[AuthzPolicy]]
+### AuthzPolicy
 An example policy based on an Authz-style system has been added. See
 [source:trunk/sample-plugins/permissions/authz_policy.py] for details. (See also [source:trunk/sample-plugins/permissions] for more samples.)
 
@@ -51,7 +51,7 @@ jack           WIKI_VIEW
 
 Then: 
  - All versions of [[WikiStart]] will be viewable by everybody (including anonymous)
- - ![[PrivatePage]] will be viewable only by john
+ - PrivatePage will be viewable only by john
  - other pages will be viewable only by john and jack
 
 

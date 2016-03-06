@@ -134,7 +134,7 @@ Note 3: The directive "require ldap-group ..."  specifies an AD group whose memb
 
 
 
-### Setting the ![[PythonPath]]
+### Setting the PythonPath
 If the Trac installation isn't installed in your Python path, you'll have to tell Apache where to find the Trac mod_python handler  using the ```[[PythonPath]]``` directive:
 ```xml
 <Location /projects/myproject>
@@ -144,7 +144,7 @@ If the Trac installation isn't installed in your Python path, you'll have to tel
 </Location>
 ```
 
-Be careful about using the ![[PythonPath]] directive, and _not_ ```[[SetEnv]] PYTHONPATH```, as the latter won't work.
+Be careful about using the PythonPath directive, and _not_ ```[[SetEnv]] PYTHONPATH```, as the latter won't work.
 
 ## Setting up multiple projects
 The Trac mod_python handler supports a configuration option similar to Subversion's ```[[SvnParentPath]]```, called ```[[TracEnvParentDir]]```:
@@ -165,7 +165,7 @@ If you don't want to have the subdirectory listing as your projects home page yo
 <[[LocationMatch]] "/.+/">
 ```
 
-This will instruct Apache to use mod_python for all locations different from root while having the possibility of placing a custom home page for root in your ![[DocumentRoot]] folder.
+This will instruct Apache to use mod_python for all locations different from root while having the possibility of placing a custom home page for root in your DocumentRoot folder.
 
 You can also use the same authentication realm for all of the projects using a ```<[[LocationMatch]]>``` directive:
 ```xml
@@ -205,7 +205,7 @@ if you have issues with login try using ```<[[LocationMatch]]>``` instead of ```
 
 For a virtual host that supports multiple projects replace "```[[TracEnv]]```" /var/trac/myproject with "```[[TracEnvParentDir]]```" /var/trac/
 
-Note: ![[DocumentRoot]] should not point to your Trac project env. As Asmodai wrote on #trac: "suppose there's a webserer bug that allows disclosure of ![[DocumentRoot]] they could then leech the entire Trac environment".
+Note: DocumentRoot should not point to your Trac project env. As Asmodai wrote on #trac: "suppose there's a webserer bug that allows disclosure of DocumentRoot they could then leech the entire Trac environment".
 
 ## Troubleshooting
 In general, if you get server error pages, you can either check the Apache error log, or enable the ```[[PythonDebug]]``` option:

@@ -15,13 +15,13 @@ If you want to create a wiki page that doesn't follow [[CamelCase]] rules you ca
 ```
 * [[Wiki_page]], [[ISO9000]]
 * [Matters"]("Space) that page name embeds space characters
-* or simply: ["[[WikiPageName]]"]s (![[MoinMoin]]'s internal free links style)
+* or simply: ["[[WikiPageName]]"]s (MoinMoin's internal free links style)
 ```
 
 This will be rendered as:
 * [[Wiki_page]], [[ISO9000]]
 * [Matters"]("Space) that page name embeds space characters
-* or simply: ["[[WikiPageName]]"]s (![[MoinMoin]]'s internal free links style)
+* or simply: ["[[WikiPageName]]"]s (MoinMoin's internal free links style)
 
 Starting with Trac 0.11, it's also possible to link to a specific _version_ of a Wiki page, as you would do for a specific version of a file, for example: [[WikiStart]]@1.
 

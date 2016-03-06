@@ -65,7 +65,7 @@ Using this method, different projects can be supported by using different
 ```.fcgi``` scripts with different ```[[ScriptAliases]]```, copying and appropriately
 renaming ```trac.fcgi``` and adding the above code to create each such script.
 
-See [this fcgid example config](https://coderanger.net/~coderanger/httpd/fcgi_example.conf) which uses a ![[ScriptAlias]] directive with trac.fcgi with a trailing / like this:
+See [this fcgid example config](https://coderanger.net/~coderanger/httpd/fcgi_example.conf) which uses a ScriptAlias directive with trac.fcgi with a trailing / like this:
 ```
 [[ScriptAlias]] / /srv/tracsite/cgi-bin/trac.fcgi/
 ```

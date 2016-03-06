@@ -5,10 +5,10 @@ In addition, an optional comment is allowed after the mapping.
 
 
 This page is interpreted in a special way by Trac, in order to support
-![[InterWiki]] links in a flexible and dynamic way.
+InterWiki links in a flexible and dynamic way.
 
 The code block after the first line separator in this page
-will be interpreted as a list of ![[InterWiki]] specifications:
+will be interpreted as a list of InterWiki specifications:
 ```
 prefix <space> URL [<space> # comment]
 ```
@@ -19,11 +19,11 @@ The URL itself can be optionally followed by a comment,
 which will subsequently be used for decorating the links 
 using that prefix.
 
-New ![[InterWiki]] links can be created by adding to that list, in real time.
+New InterWiki links can be created by adding to that list, in real time.
 Note however that _deletions_ are also taken into account immediately,
 so it may be better to use comments for disabling prefixes.
 
-Also note that ![[InterWiki]] prefixes are case insensitive.
+Also note that InterWiki prefixes are case insensitive.
 
 
 ## List of Active Prefixes

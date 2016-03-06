@@ -4,7 +4,7 @@ Please note:
 
 [[WikidPad]] is a wiki-like notebook for storing your thoughts, ideas, todo lists, contacts, or anything else you can think of to write down.
 
-What makes [[WikidPad]] different from other notepad applications is the ease with which you can cross-link your information. Links in a wiki are created by typing in ![[WikiWords]]. A [[WikiWord]] is mixed case word. [[TodoList]] or [[JohnDoe]] are example ![[WikiWords]]. 
+What makes [[WikidPad]] different from other notepad applications is the ease with which you can cross-link your information. Links in a wiki are created by typing in WikiWords. A [[WikiWord]] is mixed case word. [[TodoList]] or [[JohnDoe]] are example WikiWords. 
 
 **Real-time wiki** 
 [[WikidPad]] is not a web server, or application server, or groupware solution. [[WikidPad]] is a standalone notepad like application. 

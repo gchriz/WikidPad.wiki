@@ -9,12 +9,12 @@ The list of symbol is user-defined, and can be modified through the _Edit'' menu
 
 The first time it is called, the plugin will create two files in Wikidpad's  _user_extensions_ folder:
 
-  * ![[InsertSymbols]].cfg
-  * ![[InsertSymbols]].dat
+  * InsertSymbols.cfg
+  * InsertSymbols.dat
 
-_![[InsertSymbols]].cfg_ is a text configuration file where you can modify the size of the font for the symbols displayed in the list and the size of the windows displayed by the plugin.
+_InsertSymbols.cfg_ is a text configuration file where you can modify the size of the font for the symbols displayed in the list and the size of the windows displayed by the plugin.
 
-_![[InsertSymbols]].dat_ is a binary file (a Python pickled list), and contains the current list of symbols. If you delete it, it will be recreated  with a standard list of symbols the next  time the plugin is called.
+_InsertSymbols.dat_ is a binary file (a Python pickled list), and contains the current list of symbols. If you delete it, it will be recreated  with a standard list of symbols the next  time the plugin is called.
 
 
 
@@ -36,11 +36,11 @@ _Alt-E_ will open the menu in the Symbols window
 ## Installing and upgrading
 The plugin should work with Wikidpad 1.9 to Wikidpad  2.1betas
 
-To install, copy ![[InsertSymbols]].py to the _user_extensions_ folder and restart Wikidpad.
+To install, copy InsertSymbols.py to the _user_extensions_ folder and restart Wikidpad.
 
-To upgrade replace the old ![[InsertSymbols]].py with the new one and restart Wikidpad. 
+To upgrade replace the old InsertSymbols.py with the new one and restart Wikidpad. 
 
-**(!)**  If you customized the list of symbols contained at the beginning of the ![[InsertSymbols]].py file in v0.2, copy it somewhere before upgrading to v0.3
+**(!)**  If you customized the list of symbols contained at the beginning of the InsertSymbols.py file in v0.2, copy it somewhere before upgrading to v0.3
 
 
 

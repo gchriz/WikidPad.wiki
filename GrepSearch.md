@@ -1,4 +1,4 @@
-# ![[GrepSearch]] Plugin
+# GrepSearch Plugin
 Unfortunately [[WikidPads]] built-in search can be a little slow when searching a large number of files.
 
 The plugin below is a quick hack to allow searching a via grep from within Wikidpad. If you do a large amount of searching you will notice a dramatic speedup (especially on subsequent searches due to caching).

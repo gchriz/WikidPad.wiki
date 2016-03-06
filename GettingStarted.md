@@ -22,7 +22,7 @@ http://geekanddiva.com/archivedwiki/GTD_NA_view.jpg
   * Find the [[ScratchPad]] and on it type a wikiword in [[PascalCase]] 
     * as long as there are two upper-case letters (and at least one lower case letter) in the word, it will work
   * Note that it is automatically underlined
-  * Wait for the auto-save, and take a look at the outline: the new page has appeared as a node under the [[ScratchPad]] (works since ![[WikidPadCompact]] 1.5.5u beta and ![[WikidPad]] 1.20beta2)
+  * Wait for the auto-save, and take a look at the outline: the new page has appeared as a node under the [[ScratchPad]] (works since WikidPadCompact 1.5.5u beta and WikidPad 1.20beta2)
 
   * Click on the newly created link, and you will find yourself on the new page
   * Return to the [[ScratchPad]], highlight the link, and cut it

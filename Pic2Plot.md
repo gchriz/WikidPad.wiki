@@ -24,7 +24,7 @@ The output image has a large canvas. If you want to crop this you will also need
 
 The plugin has an options panel where you can configure the following settings:
 * path to the pic2plot executable (mandatory)
-* path to ![[ImageMagick]] folder
+* path to ImageMagick folder
 * always crop output image
 
 ## Examples

@@ -23,7 +23,7 @@ Some examples:
 * Changesets: **!r1_', '''![1]''', '''!changeset:1''' or (restricted) '''![1/trunk]''', '''!changeset:1/trunk''', '_![2:5/trunk]**
 * Revision log: **!r1:3_', '''![1:3]''' or '''!log:@1:3''', '_!log:trunk@1:3**
 * Diffs (requires [milestone:0.10 0.10]): **!diff:@1:3_', '''!diff:tags/trac-0.9.2/wiki-default//tags/trac-0.9.3/wiki-default''' or '_!diff:trunk/trac@3538//sandbox/vc-refactoring@3539**
-* Wiki pages: **![[CamelCase]]_' or '_!wiki:[[CamelCase]]**
+* Wiki pages: **CamelCase_' or '_!wiki:[[CamelCase]]**
 * Parent page: **![..]**
 * Milestones: **!milestone:1.0**
 * Attachment: **!attachment:ticket:944:attachment.1073.diff**
@@ -149,14 +149,14 @@ Examples:
 * !attachment:"ticket:123:the file.txt" 
 
 ### Escaping Links
-To prevent parsing of a ![[TracLink]], you can escape it by preceding it with a '!' (exclamation mark).
+To prevent parsing of a TracLink, you can escape it by preceding it with a '!' (exclamation mark).
 ```
- ![[NoLinkHere]].
+ NoLinkHere.
  ![42] is not a link either.
 ```
 
 Display:
- ![[NoLinkHere]].
+ NoLinkHere.
  ![42] is not a link either.
 
 
@@ -175,7 +175,7 @@ The following sections describe the individual link types in detail, as well as 
 ### attachment: links
 The link syntax for attachments is as follows:
 * !attachment:the_file.txt creates a link to the attachment the_file.txt of the current object
-* !attachment:wiki:[[MyPage]]:the_file.txt creates a link to the attachment the_file.txt of the ![[MyPage]] wiki page
+* !attachment:wiki:[[MyPage]]:the_file.txt creates a link to the attachment the_file.txt of the MyPage wiki page
 * !attachment:ticket:753:the_file.txt creates a link to the attachment the_file.txt of the ticket 753
 
 ### query: links

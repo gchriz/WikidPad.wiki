@@ -1,4 +1,4 @@
-# ![[WikidMap]] Plugin
+# WikidMap Plugin
 Plugin that uses [[FloatCanvas]] to display a simple mindmap of wikipages
 directly related to the currently opened page.
 

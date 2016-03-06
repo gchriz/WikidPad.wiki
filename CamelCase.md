@@ -1,4 +1,4 @@
-# ![[CamelCase]]
+# CamelCase
 New words created by smashing together capitalized words.
 
 [[CamelCase]] is the original wiki convention for creating hyperlinks, with the additional requirement that the capitals are followed by a lower-case letter; hence “AlabamA” and “ABc” will not be links.
@@ -13,7 +13,7 @@ Some people dislike linking by [[CamelCase]].  While Trac remains faithful to th
 
 See [[TracIni]] for more information on the available options.
 
-## More information on ![[CamelCase]]
+## More information on CamelCase
 * http://c2.com/cgi/wiki?[[WikiCase]]
 * http://en.wikipedia.org/wiki/[[CamelCase]]
 
