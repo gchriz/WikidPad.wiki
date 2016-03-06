@@ -4,10 +4,11 @@ Test with an image
 
 Hmmm, no upload possibility? Just linking to external images?
 
-* WikiStart
-* [WikiStart]()
-* [](WikiStart)
-* [WikiStart](WikiStart)
+* ```WikiStart``` WikiStart
+* ```[[WikiStart]]``` [[WikiStart]]
+* ```[WikiStart]()``` [WikiStart]()
+* ```[](WikiStart)``` [](WikiStart)
+* ```[WikiStart](WikiStart)``` [WikiStart](WikiStart)
 
 Normal
 
