@@ -17,13 +17,13 @@ Might not work on Windows Vista. The grops postprocessor (part of Groff) is not 
 
 ## Install
 
-Save the attached [attachments/Groff/GroffClBridge.py](GroffClBridge.py) to your Wikidpad/user_extensions file.
+Save the attached [GroffClBridge.py](attachments/Groff/GroffClBridge.py) to your Wikidpad/user_extensions file.
 
-Or when using Windows Vista try [attachments/Groff/GroffClBridge.py](GroffClBridgeDvi.py)
+Or when using Windows Vista try [GroffClBridgeDvi.py](attachments/Groff/GroffClBridge.py)
 
 ## Example
 
-[[EquilateralTriangle.png]]
+[[attachments/Groff/EquilateralTriangle.png]]
 
 ```
 [:groff:///

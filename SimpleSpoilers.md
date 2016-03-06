@@ -10,7 +10,7 @@ While it should work with all modern browsers, I have only tested it with Firefo
 
 ## Install
 
-Save the attached [attachments/SimpleSpoilers/SimpleSpoilers.py](SimpleSpoilers.py) to your Wikidpad/user_extensions file.
+Save the attached [SimpleSpoilers.py](attachments/SimpleSpoilers/SimpleSpoilers.py) to your Wikidpad/user_extensions file.
 
 ## Usage
 

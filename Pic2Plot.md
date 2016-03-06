@@ -34,7 +34,7 @@ The images are drawn by the code below it:
 
 **Stick figure**
 
-[[stick.png]]
+[[attachments/Pic2Plot/stick.png]]
 
 ```
 [:pic:'''
@@ -51,7 +51,7 @@ line down .65 right .4
 
 **Simple Shapes**
 
-[[pic_example.png]]
+[[attachments/Pic2Plot/pic_example.png]]
 
 ```
 [:pic:'''
@@ -73,7 +73,7 @@ arc; down; move; "arc"
 
 **Freeform diagram**
 
-[[pic-example-diagram.png]]
+[[attachments/Pic2Plot/pic-example-diagram.png]]
 
 ```
 [:pic:'''
@@ -117,7 +117,7 @@ arrow "ow!"
 ```
 
 ### Super Formula PIC script
-[[superformula.png]]
+[[attachments/Pic2Plot/superformula.png]]
 
 The script below contains a macro for the [SuperFormula](http://en.wikipedia.org/wiki/Superformula) and is used to create the image above:
 
@@ -222,11 +222,11 @@ sf2d(1, 1, 8, 12, -3, 8); {"FUN" at last [].c};
 
 Some other examples:
 
-[[test.png]][[sun.png]][[cog.png]][[star_wire.png]]
+[[attachments/Pic2Plot/test.png]][[attachments/Pic2Plot/sun.png]][[attachments/Pic2Plot/cog.png]][[attachments/Pic2Plot/star_wire.png]]
 
 
 ### UML sequence diagram
-[[sequence_diagram.png]]
+[[attachments/Pic2Plot/sequence_diagram.png]]
 
 ```
 [:pic:'''
@@ -258,7 +258,7 @@ complete(O);
 
 A more complex example from the UMLGraph manual:
 
-[[complex_sequence.png]]
+[[attachments/Pic2Plot/complex_sequence.png]]
 
 ```
 [:pic:'''

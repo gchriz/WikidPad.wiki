@@ -4,7 +4,7 @@ Plugin that uses FloatCanvas to display a simple mindmap of wikipages
 directly related to the currently opened page.
 
 ## Screenshots
-[[map2.png]] [[map3.png]]
+[[attachments/WikidMap/map2.png]] [[attachments/WikidMap/map3.png]]
 
 ## Requirements
 

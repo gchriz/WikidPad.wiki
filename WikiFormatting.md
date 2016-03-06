@@ -270,15 +270,15 @@ Display:
 
 Urls ending with ```.png```, ```.gif``` or ```.jpg``` are no longer automatically interpreted as image links, and converted to ```<img>``` tags.
 
-You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[picture.gif]]```.
+You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[attachments/WikiFormatting/picture.gif]]```.
 
 In addition to the current page, it is possible to refer to other resources:
-* ```[[wiki:WikiFormatting:picture.gif]]``` (referring to attachment on another page)
-* ```[[ticket:1:picture.gif]]``` (file attached to a ticket)
-* ```[[htdocs:picture.gif]]``` (referring to a file inside project htdocs)
-* ```[[source:/trunk/trac/htdocs/trac_logo_mini.png]]``` (a file in repository)
+* ```[[attachments/WikiFormatting/wiki:WikiFormatting:picture.gif]]``` (referring to attachment on another page)
+* ```[[attachments/WikiFormatting/ticket:1:picture.gif]]``` (file attached to a ticket)
+* ```[[attachments/WikiFormatting/htdocs:picture.gif]]``` (referring to a file inside project htdocs)
+* ```[[attachments/WikiFormatting/source:/trunk/trac/htdocs/trac_logo_mini.png]]``` (a file in repository)
 
-Example display: [[htdocs:../common/trac_logo_mini.png]]
+Example display: [[attachments/WikiFormatting/htdocs:../common/trac_logo_mini.png]]
 
 
 See WikiMacros for further documentation on the ```[[Image()]]``` macro.
