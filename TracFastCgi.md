@@ -1,5 +1,4 @@
 # Trac with FastCGI
-
 Since version 0.9, Trac supports being run through the [FastCGI](http://www.fastcgi.com/) interface. Like [wiki:TracModPython mod_python], this allows Trac to remain resident, and is faster than external CGI interfaces which must start a new process for each request. However, unlike mod_python, it is able to support [SuEXEC](http://httpd.apache.org/docs/suexec.html). Additionally, it is supported by much wider variety of web servers.
 
 ```html
@@ -9,7 +8,6 @@ Since version 0.9, Trac supports being run through the [FastCGI](http://www.fast
 ```
 
 ## Simple Apache configuration
-
 There are two FastCGI modules commonly available for Apache: ```mod_fastcgi``` and
 ```mod_fcgid```.  The ```FastCgiIpcDir``` and ```FastCgiConfig``` directives discussed
 below are ```mod_fastcgi``` directives; the ```DefaultInitEnv``` is a ```mod_fcgid```
@@ -73,11 +71,9 @@ ScriptAlias / /srv/tracsite/cgi-bin/trac.fcgi/
 ```
 
 ## Simple Cherokee Configuration
-
 Configuration wanted.
 
 ## Simple Lighttpd Configuration
-
 The FastCGI front-end was developed primarily for use with alternative webservers, such as [lighttpd](http://www.lighttpd.net/).
 
 lighttpd is a secure, fast, compliant and very flexible web-server that has been optimized for high-performance
@@ -258,7 +254,6 @@ Note about running lighttpd with reduced permissions:
 
 
 ## Simple LiteSpeed Configuration
-
 The FastCGI front-end was developed primarily for use with alternative webservers, such as [LiteSpeed](http://www.litespeedtech.com/).
 
 LiteSpeed web server is an event-driven asynchronous Apache replacement designed from the ground-up to be secure, scalable, and operate with minimal resources. LiteSpeed can operate directly from an Apache config file and is targeted for business-critical environments.

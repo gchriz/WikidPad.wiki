@@ -55,7 +55,6 @@ help = disabled
 See also TracNavigation for a more detailed explanation of the mainnav and metanav terms.
 
 ## Site Appearance
-
 Trac is using [Genshi](http://genshi.edgewall.org) as the templating engine. Documentation is yet to be written, in the meantime the following tip should work.
 
 Say you want to add a link to a custom stylesheet, and then your own

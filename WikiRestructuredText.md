@@ -1,5 +1,4 @@
 # reStructuredText Support in Trac
-
 Trac supports using _reStructuredText_ (RST) as an alternative to wiki markup in any context WikiFormatting is used.
 
 From the reStucturedText webpage:
@@ -10,7 +9,6 @@ Note that to activate RST support in Trac, the python docutils package must be i
 If not already available on your operating system, you can download it at the [RST Website](http://docutils.sourceforge.net/rst.html).
 
 ### More information on RST
-
 * reStructuredText Website -- http://docutils.sourceforge.net/rst.html
 * RST Quick Reference -- http://docutils.sourceforge.net/docs/rst/quickref.html
 
@@ -20,7 +18,6 @@ If not already available on your operating system, you can download it at the [R
 To specify that a block of text should be parsed using RST, use the _rst_ processor. 
 
 ### TracLinks in reStructuredText
-
 * Trac provides a custom RST reference-directive 'trac' to allow TracLinks from within RST text.
 
  Example:
@@ -49,7 +46,6 @@ To specify that a block of text should be parsed using RST, use the _rst_ proces
  }}}
 
 ### Syntax highlighting in reStructuredText
-
 There is a directive for doing TracSyntaxColoring in ReST as well. The directive is called
 code-block
 
@@ -82,12 +78,10 @@ Will result in the below.
 ```
 
 ### Wiki Macros in reStructuredText
-
 For doing [WikiMacros Wiki Macros] in ReST you use the same directive as for syntax highlighting i.e
 code-block. To work you must use a version of trac that has #801 applied. 
 
 ### Wiki Macro Example
-
 ```
 ```rst
 

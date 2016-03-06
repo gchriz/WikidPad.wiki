@@ -1,12 +1,9 @@
 # Scripts and Plugins for WikidPad
-
 [[BR]]
 # Plugins
-
 **How to install:** Put the source file into "user_extensions/PluginName.py" in the WikidPad directory and restart WikidPad.
 
 ## New Plugins, new ones go on top in this section
-
 Please put new plugins here, because if a plugin is new is much more relevant as a sort criterium than its name.
 
 * BetterFootNotes: get footnotes also if the "footnotes as wiki words"-option is set
@@ -18,7 +15,6 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 
  
 ## Alphabetized
-
 * AddToBlacklist: Add words to the wiki blacklist with a single keystroke.
 * [wiki:Anchorify Anchorify]: Select any text, press Ctrl-Shift-Z and it will be surrounded with <a href=""></a> HTML tags.
 * AutoEval: Automatically evals the page when opened if marked with autoeval property.
@@ -70,7 +66,6 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 
 [[BR]]
 # Scripts
-
 * WikidPadGlobals - the place to customize WikidPad, e.g. the keyboard, extensions or Wiki-syntax. 
 
 ## Indexes
@@ -96,7 +91,6 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 * UrlToLink : Converts urls dragged to the editor like !file://.../name.txt to [url |name]
 
 ## Miscellaneous
-
 * OutlookLink: VBA macros for Outlook that generate <Outlook:...> style links to individual email messages. These can be pasted in WikidPad pages as clickable links.
 
 ## Wiki syntax changes

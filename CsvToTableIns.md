@@ -1,5 +1,4 @@
 # CsvTableIns
-
 ## Description
 A simple plugin to insert delimited data files as a table.
 

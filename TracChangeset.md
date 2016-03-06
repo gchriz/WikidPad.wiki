@@ -12,7 +12,6 @@ The changeset view consists of two parts, the _header_
 and the _diff views_.
 
 ## Changeset Header
-
 The header shows an overview of the whole changeset.
 Here you will find information such as:
 
@@ -37,7 +36,6 @@ indicates how the file is affected by the changeset.
 The color legend is located below the header as a reminder.
 
 ## Diff Views
-
 Below the header is the main part of the changeset, the diff view. Each file is shown in a separate section, each of which will contain only the regions of the file that are affected by the changeset. There are two different styles of displaying the diffs: _inline'' or ''side-by-side_ (you can switch between those styles using the preferences form):
 
 * The _inline_ style shows the changed regions of a file underneath each other. A region removed from the file will be colored red, an added region will be colored green. If a region was modified, the old version is displayed above the new version. Line numbers on the left side indicate the exact position of the change in both the old and the new version of the file.
@@ -50,9 +48,7 @@ In addition, various advanced options are available in the preferences form for 
 
 
 ## The Different Ways to Get a Diff
-
 ### Examining a Changeset
-
 When viewing a repository check-in, such as when following a
 changeset [wiki:TracLinks link] or a changeset event in the 
 [wiki:TracTimeline timeline], Trac will display the exact changes
@@ -62,7 +58,6 @@ There will be also navigation links to the _Previous Changeset_
 to and _Next Changeset_.
 
 ### Examining Differences Between Revisions
-
 Often you'll want to look at changes made on a file 
 or on a directory spanning multiple revisions. The easiest way
 to get there is from the TracRevisionLog, where you can select
@@ -70,7 +65,6 @@ the _old'' and the ''new_ revisions of the file or directory, and
 then click the _View changes_ button.
 
 ### Examining Differences Between Branches
-
 One of the core features of version control systems is the possibility
 to work simultaneously on different _Lines of Developments_, commonly
 called “branches”. Trac enables you to examine the exact differences
@@ -85,7 +79,6 @@ For convenience, it is possible to invert the roles of the _old'' and the ''new_
 path/revision pairs by clicking the _Reverse Diff_ link on the changeset page.
 
 ### Checking the Last Change
-
 The last possibility for examining changes is to use the _Last Change_
 link provided by the TracBrowser.
 

@@ -4,7 +4,6 @@ New words created by smashing together capitalized words.
 CamelCase is the original wiki convention for creating hyperlinks, with the additional requirement that the capitals are followed by a lower-case letter; hence “AlabamA” and “ABc” will not be links.
 
 ## Customizing the Wiki behavior
-
 Some people dislike linking by CamelCase.  While Trac remains faithful to the original Wiki style, it provides a number of ways to accomodate users with different preferences:
 * There's an option (```ignore_missing_pages``` in ```[wiki]```) to simply ignore links to missing pages when the link is written using the CamelCase style, instead of that word being replaced by a gray link followed by a question mark.[[BR]]
    That can be useful when CamelCase style is used to name code artifacts like class names and there's no corresponding page for them.
@@ -15,7 +14,6 @@ Some people dislike linking by CamelCase.  While Trac remains faithful to the or
 See TracIni for more information on the available options.
 
 ## More information on CamelCase
-
 * http://c2.com/cgi/wiki?WikiCase
 * http://en.wikipedia.org/wiki/CamelCase
 

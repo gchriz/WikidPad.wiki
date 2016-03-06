@@ -1,7 +1,5 @@
 # InterMapTxt
-
 ## This is the place for defining InterWiki prefixes
-
 This page was modelled after the MeatBall:InterMapTxt page.
 In addition, an optional comment is allowed after the mapping.
 
@@ -29,14 +27,12 @@ Also note that InterWiki prefixes are case insensitive.
 
 
 ## List of Active Prefixes
-
 [[InterWiki]]
 
 
 ----
 
 ## Prefix Definitions
-
 ```
 PEP     http://www.python.org/peps/pep-$1.html                                       # Python Enhancement Proposal 
 PythonBug http://bugs.python.org/issue$1                                             # Python Issue #$1

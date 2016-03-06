@@ -1,9 +1,7 @@
 # WikidPad Api
-
 **Q: Which version(s) of WikidPad does this API apply to?**
 
 ## wikidPad functions
-
 ```
 newWiki(wikiName, wikiDir)
     create a new wiki     
@@ -63,7 +61,6 @@ displayErrorMessage(errorStr, exception)
 ```                                     
 
 ## wikidPad variables
-
 ```
 globalConfigDir
     The directory of the wikidPad.config file.
@@ -106,7 +103,6 @@ editor
 ```                                                                              
 
 ## wikiData - The wiki database interface
-
 ```
 getPage(wikiWord, itemsToLoad)
     Get the data for a wiki word. Pass in an array of strings for the items to load.
@@ -162,7 +158,6 @@ getTodos()
 ```
 
 ## wikiPage object
-
 ```
 wikiWord
     The word.
@@ -190,7 +185,6 @@ save()
 ```                                       
 
 ## tree control
-
 ```
 collapse()
     collapse the tree.

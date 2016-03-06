@@ -1,5 +1,4 @@
 # Trac Support
-
 Like in most [open source projects](http://www.opensource.org/), "free" Trac support is available primarily through the community itself, mainly through the [mailing list](http://trac.edgewall.org/wiki/MailingList) and the project wiki.
 
 There is also an [IRC channel](http://trac.edgewall.org/wiki/IrcChannel), where people might be able to help out. Much of the 'live' development discussions also happen there.

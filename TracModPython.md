@@ -6,7 +6,6 @@ Trac supports [mod_python](http://www.modpython.org/), which speeds up Trac's re
 These instructions are for Apache 2; if you are still using Apache 1.3, you may have some luck with [wiki:TracModPython2.7 TracModPython2.7].
 
 ## Simple configuration
-
 If you just installed mod_python, you may have to add a line to load the module in the Apache configuration:
 ```
 LoadModule python_module modules/mod_python.so
@@ -64,7 +63,6 @@ The options available are
 ```
 
 ### Configuring Authentication
-
 Creating password files and configuring authentication works similar to the process for [wiki:TracCgi#AddingAuthentication CGI]:
 ```xml
 <Location /projects/myproject/login>
@@ -137,7 +135,6 @@ Note 3: The directive "require ldap-group ..."  specifies an AD group whose memb
 
 
 ### Setting the PythonPath
-
 If the Trac installation isn't installed in your Python path, you'll have to tell Apache where to find the Trac mod_python handler  using the ```PythonPath``` directive:
 ```xml
 <Location /projects/myproject>
@@ -150,7 +147,6 @@ If the Trac installation isn't installed in your Python path, you'll have to tel
 Be careful about using the PythonPath directive, and _not_ ```SetEnv PYTHONPATH```, as the latter won't work.
 
 ## Setting up multiple projects
-
 The Trac mod_python handler supports a configuration option similar to Subversion's ```SvnParentPath```, called ```TracEnvParentDir```:
 ```xml
 <Location /projects>
@@ -182,7 +178,6 @@ You can also use the same authentication realm for all of the projects using a `
 ```
 
 ## Virtual Host Configuration
-
 Below is the sample configuration required to set up your trac as a virtual server (i.e. when you access it at the URLs like
 !http://trac.mycompany.com):
 
@@ -213,7 +208,6 @@ For a virtual host that supports multiple projects replace "```TracEnv```" /var/
 Note: DocumentRoot should not point to your Trac project env. As Asmodai wrote on #trac: "suppose there's a webserer bug that allows disclosure of DocumentRoot they could then leech the entire Trac environment".
 
 ## Troubleshooting
-
 In general, if you get server error pages, you can either check the Apache error log, or enable the ```PythonDebug``` option:
 ```xml
 <Location /projects/myproject>
@@ -235,17 +229,14 @@ can now hit you even if everything was working fine before with Trac 0.10.
 See Graham Dumpleton's detailed [explanation and workarounds](http://www.dscpl.com.au/wiki/ModPython/Articles/ExpatCausingApacheCrash) for the issue.
 
 ### Form submission problems
-
 If you're experiencing problems submitting some of the forms in Trac (a common problem is that you get redirected to the start page after submission), check whether your `DocumentRoot` contains a folder or file with the same path that you mapped the mod_python handler to. For some reason, mod_python gets confused when it is mapped to a location that also matches a static resource.
 
 ### Problem with virtual host configuration
-
 If the <Location /> directive is used, setting the ```DocumentRoot``` may result in a _403 (Forbidden)_ error. Either remove the ```DocumentRoot``` directive, or make sure that accessing the directory it points is allowed (in a corresponding ```<Directory>``` block).
 
 Using <Location /> together with ```SetHandler``` resulted in having everything handled by mod_python, which leads to not being able download any CSS or images/icons. I used <Location /trac> ```SetHandler None``` </Location> to circumvent the problem, though I do not know if this is the most elegant solution.
 
 ### Using .htaccess
-
 Although it may seem trivial to rewrite the above configuration as a directory in your document root with a ```.htaccess``` file, this does not work. Apache will append a "/" to any Trac URLs, which interferes with its correct operation.
 
 It may be possible to work around this with mod_rewrite, but I failed to get this working. In all, it is more hassle than it is worth. Stick to the provided instructions. :)
@@ -255,11 +246,9 @@ If you run trac with mod_python < 3.2 on Windows, uploading attachments will **n
 
 
 ### OS X issues
-
 When using mod_python on OS X you will not be able to restart Apache using ```apachectl restart```. This is apparently fixed in mod_python 3.2, but there's also a patch available for earlier versions [here](http://www.dscpl.com.au/projects/vampire/patches.html).
 
 ### SELinux issues
-
 If Trac reports something like: _Cannot get shared lock on db.lock_
 The security context on the repository may need to be set:
 
@@ -280,7 +269,6 @@ export LD_PRELOAD=/usr/lib/libc_r.so
 ```
 
 ### Subversion issues
-
 If you get the following Trac Error ```Unsupported version control system "svn"``` only under mod_python, though it works well on the command-line and even with TracStandalone, chances are that you forgot to add the path to the Python bindings with the [TracModPython#ConfiguringPythonPath PythonPath] directive. (The better way is to add a link to the bindings in the Python ```site-packages``` directory, or create a ```.pth``` file in that directory.)
 
 If this is not the case, it's possible that you're using Subversion libraries that are binary incompatible with the apache ones (an incompatibility of the ```apr``` libraries is usually the cause). In that case, you also won't be able to use the svn modules for Apache (```mod_dav_svn```).
@@ -292,7 +280,6 @@ PythonInterpreter main_interpreter
 This is anyway the recommended workaround for other well-known issues seen when using the Python bindings for Subversion within mod_python (#2611, #3455). See in particular Graham Dumpleton's comment in [comment:ticket:3455:9 #3455] explaining the issue.
 
 ### Page layout issues
-
 If the formatting of the Trac pages look weird chances are that the style sheets governing the page layout are not handled properly by the web server. Try adding the following lines to your apache configuration:
 ```xml
 Alias /myproject/css "/usr/share/trac/htdocs/css"
@@ -304,7 +291,6 @@ Alias /myproject/css "/usr/share/trac/htdocs/css"
 Note: For the above configuration to have any effect it must be put after the configuration of your project root location, i.e. `<Location /myproject />`.
 
 ### HTTPS issues
-
 If you want to run Trac fully under https you might find that it tries to redirect to plain http. In this case just add the following line to your apache configuration:
 ```xml
 <VirtualHost * >

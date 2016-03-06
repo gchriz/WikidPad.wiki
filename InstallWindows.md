@@ -3,7 +3,6 @@
 
 
 ## What you will need
-
 * **Python 2.6**,  download from [here](http://www.python.org/download/releases/)
 * **wxPython 2.8**, download from [here](http://www.wxpython.org/)
 * **SQLite3.dll**, download from [here](http://www.sqlite.org/index.html)
@@ -20,7 +19,6 @@ Of course you will also need:
 [[BR]]
 
 ## Install
-
 To make the examples easier, we'll suppose that:
 [[BR]]
 
@@ -44,7 +42,6 @@ Replace the paths above with the corresponding ones in your computer.
 [[BR]]
 
 ## Associate .wiki extension
-
 To associate the .wiki extension with Wikidpad, so that your wikis open automatically in Wikidpad when you double-click on them:
 
 

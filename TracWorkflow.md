@@ -23,11 +23,9 @@ Graphically, it looks like this:
 [[attachments/TracWorkflow/htdocs:../common/guide/basic-workflow.png]]
 
 ## Additional Ticket Workflows
-
 There are several example workflows provided in the Trac source tree; look in ```contrib/workflow``` for ```.ini``` config sections.  One of those may be a good match for what you want. They can be pasted into the ```[ticket-workflow]``` section of your ```trac.ini``` file.
 
 ## Basic Ticket Workflow Customization
-
 Create a ```[ticket-workflow]``` section in ```trac.ini```.
 Within this section, each entry is an action that may be taken on a ticket. 
 For example, consider the ```accept``` action from ```simple-workflow.ini```:
@@ -92,7 +90,6 @@ And then open up the resulting ```trac.pdf``` file created by the script (it wil
 After you have changed a workflow, you need to restart apache for the changes to take effect. This is important, because the changes will still show up when you run your script, but all the old workflow steps will still be there until the server is restarted.
 
 ## Example: Adding optional Testing with Workflow
-
 By adding the following to your [ticket-workflow] section of trac.ini you get optional testing.  When the ticket is in new, accepted or needs_work status you can choose to submit it for testing.  When it's in the testing status the user gets the option to reject it and send it back to needs_work, or pass the testing and send it along to closed.  If they accept it then it gets automatically marked as closed and the resolution is set to fixed.  Since all the old work flow remains, a ticket can skip this entire section.
 
 ```
@@ -110,7 +107,6 @@ pass.set_resolution = fixed
 ```
 
 ## Example: Limit the resolution options for a new ticket
-
 The above resolve_new operation allows you to set the possible resolutions for a new ticket.  By modifying the existing resolve action and removing the new status from before the ```->``` we then get two resolve actions.  One with limited resolutions for new tickets, and then the regular one once a ticket is accepted.
 
 ```
@@ -126,13 +122,11 @@ resolve.permissions = TICKET_MODIFY
 ```
 
 ## Advanced Ticket Workflow Customization
-
 If the customization above is not extensive enough for your needs, you can extend the workflow using plugins.  These plugins can provide additional operations for the workflow (like code_review), or implement side-effects for an action (such as triggering a build) that may not be merely simple state changes.  Look at [trac:source:trunk/sample-plugins/workflow sample-plugins/workflow] for a few simple examples to get started.
 
 But if even that is not enough, you can disable the ConfigurableTicketWorkflow component and create a plugin that completely replaces it.
 
 ## some ideas for next steps
-
 New enhancement ideas for the workflow system should be filed as enhancement tickets against the ```ticket system``` component.  If desired, add a single-line link to that ticket here.
 
 If you have a response to the comments below, create an enhancement ticket, and replace the description below with a link to the ticket.

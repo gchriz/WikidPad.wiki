@@ -1,5 +1,4 @@
 # Proposed Plugin Architecture
-
 I have a plugin architecture enhancement to suggest.  All changes are in WikiPadHooks.py.  First, here's the major points:
 
 * Plugin files are just dropped into user_extensions

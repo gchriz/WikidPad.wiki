@@ -24,7 +24,6 @@ http://www.askderekscruggs.com/images/wikipad_small2.jpg
 Here, Derek has selected a particular project page, "Click Thru Stats", and has entered a long list of todo items, which, in turn, appear under the "Views" portion of the tree pane.
 
 ## WikidPad Features
-
 * On the fly WikiWord linking, as you type
 * WikiWord auto-completion
 * Easy WikiWord navigation

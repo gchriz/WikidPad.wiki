@@ -79,9 +79,7 @@ TracLinks are a very simple idea, but actually allow quite a complex network of 
 
 
 ## Advanced use of TracLinks
-
 ### Relative links
-
 To create a link to a specific anchor in a page, use '#':
 ```
  [#Relativelinks relative links]
@@ -109,11 +107,9 @@ To link from a SubWiki page to a sibling page, use a '../':
 _(Changed in 0.11)_ Note that in Trac 0.10, using e.g. ```[../newticket]```  may have worked for linking to the /newticket top-level URL, but now in 0.11 it will stay in the wiki namespace and link to a sibling page. See [#Server-relativelinks] for the new syntax.
 
 ### InterWiki links
-
 Other prefixes can be defined freely and made to point to resources in other Web applications. The definition of those prefixes as well as the URLs of the corresponding Web applications is defined in a special Wiki page, the InterMapTxt page. Note that while this could be used to create links to other Trac environments, there's a more specialized way to register other Trac environments which offers greater flexibility.
 
 ### InterTrac links
-
 This can be seen as a kind of InterWiki link specialized for targeting other Trac projects.
 
 Any type of Trac links could be written in one Trac environment and actually refer to resources present in another Trac environment, provided the Trac link is prefixed by the name of that other Trac environment followed by a colon. That other Trac environment must be registered, under its name or an alias. See InterTrac for details. 
@@ -121,7 +117,6 @@ Any type of Trac links could be written in one Trac environment and actually ref
 A distinctive advantage of InterTrac links over InterWiki links is that the shorthand form of Trac links usually have a way to understand the InterTrac prefixes. For example, links to Trac tickets can be written #T234 (if T was set as an alias for Trac), links to Trac changesets can be written [trac 1508].
 
 ### Server-relative links
-
 It is often useful to be able to link to objects in your project that
 have no built-in Trac linking mechanism, such as static resources, ```newticket```,
 a shared ```/register``` page on the server, etc.
@@ -145,7 +140,6 @@ To link to another location on the server (outside the project), use the '//loca
 Display: [//register Register Here]
 
 ### Quoting space in TracLinks
-
 Immediately after a TracLinks prefix, targets containing space characters should
 be enclosed in a pair of quotes or double quotes.
 Examples:
@@ -155,7 +149,6 @@ Examples:
 * !attachment:"ticket:123:the file.txt" 
 
 ### Escaping Links
-
 To prevent parsing of a TracLink, you can escape it by preceding it with a '!' (exclamation mark).
 ```
  NoLinkHere.
@@ -168,7 +161,6 @@ Display:
 
 
 ### Parameterized Trac links
-
 The Trac links target Trac resources which have generally more than one way to be rendered, according to some extra parameters. For example, a Wiki page can accept a ```version``` or a ```format``` parameter, a report can make use of dynamic variables, etc.
 
 Any Trac links can support an arbitrary set of parameters, written in the same way as they would be for the corresponding URL. Some examples:
@@ -181,22 +173,18 @@ Any Trac links can support an arbitrary set of parameters, written in the same w
 The following sections describe the individual link types in detail, as well as several notes advanced usage of links.
 
 ### attachment: links
-
 The link syntax for attachments is as follows:
 * !attachment:the_file.txt creates a link to the attachment the_file.txt of the current object
 * !attachment:wiki:MyPage:the_file.txt creates a link to the attachment the_file.txt of the MyPage wiki page
 * !attachment:ticket:753:the_file.txt creates a link to the attachment the_file.txt of the ticket 753
 
 ### query: links
-
 See TracQuery#UsingTracLinks and [#ticket:links].
 
 ### search: links
-
 See TracSearch#SearchLinks 
 
 ### ticket: links
-
 Besides the obvious ```ticket:id``` form, it is also possible to specify a list of tickets or even a range of tickets instead of the ```id```. This generates a link to a custom query view containing this fixed set of tickets.
 
 Example: 
@@ -206,7 +194,6 @@ Example:
 _(since Trac 0.11)_
 
 ### timeline: links
-
 Links to the timeline can be created by specifying a date in the ISO:8601 format. The date can be optionally followed by a time specification. The time is interpreted as being UTC time, but alternatively you can specify your local time, followed by your timezone if you don't want to compute the UTC time.
 
 Examples:
@@ -217,12 +204,10 @@ Examples:
 _(since Trac 0.11)_
 
 ### wiki: links
-
 See WikiPageNames and [#QuotingspaceinTracLinks quoting space in TracLinks] above.
 
 ### Version Control related links
 #### source: links
-
 The default behavior for a source:/some/path link is to open the directory browser 
 if the path points to a directory and otherwise open the log view.
 
@@ -239,7 +224,6 @@ Finally, one can also highlight an arbitrary set of lines:
 _(since 0.11)_
 
 #### export: links
-
 To force the download of a file in the repository, as opposed to displaying it in the browser, use the ```export``` link.  Several forms are available:
 * ```export:/some/file``` - get the HEAD revision of the specified file
 * ```export:123:/some/file``` - get revision 123 of the specified file
@@ -250,7 +234,6 @@ This can be very useful for displaying HTML documentation with correct styleshee
 If the path is to a directory in the repository instead of a specific file, the source browser will be used to display the directory (identical to the result of ```source:/some/dir```.
 
 #### log: links
-
 The ```log:``` links are used to display revision ranges. In its simplest form, it can link to the latest revisions from the specified path, but it can also support displaying an arbitrary set of revisions.
  - ```log:/``` - the latest revisions starting at the root of the repository
  - ```log:/trunk/tools``` - the latest revisions in ```trunk/tools```

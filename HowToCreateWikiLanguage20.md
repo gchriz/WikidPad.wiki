@@ -1,5 +1,4 @@
 # How to create a new wiki language (since 2.0)?
-
 In installation directory copy file "extensions\wikidPadParser\WikidPadParser.py" to directory "user_extensions" (not "user_extensions\wikidPadParser"!). If the directory doesn't exist, create it as sibling of "extensions". 
 
 Rename the file "WikidPadParser.py" in "user_extensions" to something else. 

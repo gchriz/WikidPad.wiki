@@ -1,7 +1,5 @@
 # Issues Under Linux
-
 ## Issues with Images ?
-
 * Using with Debian, it doesn't seem to display images as promised in the help pages. Instead it displays a token image (image with an X in it). It does this even with the example image in the help files.
  
     - Images don't seem to work under Ubuntu Gutsy either.
@@ -21,7 +19,6 @@ to:
 this is only a dirty hack that eliminates the **file:_' prefix that causes the unexpected issue with images, when passed as parameter to FileNameToURL in Ubuntu (this function generates "file:" + the current working dir + content of p, when p is not an usual filesystem path. If p starts with '_file:**, it's not recognized as an usual path) 
 
 ## Issues with space for tree view
-
 There are some issues with the tree view under Debian.
 
 * The default view is too small horizontally. My workaround, and I'm not sure it wasn't voodoo, was to change the line
@@ -36,11 +33,7 @@ There are some issues with the tree view under Debian.
 * If you put the tree on the bottom, the separator line is easy to move, but the actual space used by the tree doesn't change, leaving a large blank area.
 
 ## Issues with workarounds
-
-
- 
-
- * **Help** - the WikidPad help system uses a Windows-only function to launch, and does not work under Linux.  As a workaround, you can use the File/Open menu to navigate to the WikidPadHelp.wiki file, or, edit PersonalWikiFrame.py and replace the openHelp function with the following, substituting the command you use to start WikidPad for "wikidpad" in the sample below :
+* **Help** - the WikidPad help system uses a Windows-only function to launch, and does not work under Linux.  As a workaround, you can use the File/Open menu to navigate to the WikidPadHelp.wiki file, or, edit PersonalWikiFrame.py and replace the openHelp function with the following, substituting the command you use to start WikidPad for "wikidpad" in the sample below :
 
         def openHelp(evt):
             os.popen2("wikidpad %s" %self.wikiPadHelp)
@@ -149,7 +142,6 @@ My wikidpad now opens links in firefox without changing the code. I added
 to the 'File Launcher' section on the Options page
 
 ## Operation of Cut, Paste and Copy
-
 These do not seem to work on the Linux version of WikidPad. The base Cut(), Paste() and Copy() methods seem to have been replaced in the
 derived class WikiTxtCtrl. This could possibly be due to problems associated with wxWidgets under windows. However, simply using the base
 class methods in linux removes the problem. This can be done by commenting out or removing the Cut(), Paste() and Copy() methods in the
@@ -190,9 +182,6 @@ See: http://tech.groups.yahoo.com/group/wikidPad/message/4065 for a workaround
 
 
 ## Issues that seem related to version differences in wxPython
-
 * Infrequent and non-fatal errors with the tree control (show up on the console)
 
 ## Other Issues
-
-

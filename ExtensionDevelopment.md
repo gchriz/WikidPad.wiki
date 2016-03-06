@@ -3,7 +3,6 @@ First, ad-hoc method, not a formal extension: See WikidPad-Menu->Help, Page "Inl
 Second method, "real" extensions: Not much formal documentation, but looking at C:\Programme\WikidPad\extensions\autoNew.py (or its "real OS" equivalent :]) will get you going. But put your own extensions into "WikidPad\user_extensions", otherwise they might be lost when you update WikidPad.
 
 ## FAQ
-
 ### How can I get help?
 * Search through both WikidPad mailing lists referenced on WikidPad's homepage.
 * DeveloperOverview

@@ -1,5 +1,4 @@
 # Using HTML in Wiki Text
-
 Trac supports inserting HTML into any wiki context, accomplished using the HTML [wiki:WikiProcessors WikiProcessor].
 
 HTML support is built-in, and does not require installing any additional packages.
@@ -46,7 +45,6 @@ Results in:
 
 
 ## More Information
-
 * http://www.w3.org/ -- World Wide Web Consortium
 * http://www.w3.org/MarkUp/ -- HTML Markup Home Page
 

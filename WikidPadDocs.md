@@ -1,7 +1,5 @@
 # WikidPad Documentation
-
 ## Table of Contents
-
 [wiki:IntroDuction Introduction]
 
 [wiki:WikidPadFeatures WikidPad Features]
@@ -17,7 +15,6 @@
 [wiki:ForPowerUsers WikidPad for Power Users]
 
 ### Learn more about the Wiki Way
-
 * [Wiki on Wikipedia](http://en.wikipedia.org/wiki/WikiWiki)
 * [C2 where the wiki got started](http://c2.com/cgi/wiki)
 

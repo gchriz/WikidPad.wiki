@@ -1,3 +1,3 @@
 Welcome to the WikidPad wiki!
 
-[[Macros]]
+The original start page is [[WikiStart]].

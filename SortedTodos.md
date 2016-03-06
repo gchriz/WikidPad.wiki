@@ -256,7 +256,6 @@ def openedWikiWord(wikidPad, wikiWord):
 
 
 ### Another version by Christian Ziemski
-
 Loosely based on the above and GettingThingsDone I wrote my own version.
 
 Due to handling issues I stored it on my site and not here in the wiki. 

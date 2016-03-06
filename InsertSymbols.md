@@ -1,5 +1,4 @@
 # Insert Symbols plugin for Wikidpad
-
 _by alessandro orsi, version 0.3.3 - license GPL_
 
 
@@ -20,9 +19,6 @@ _InsertSymbols.dat_ is a binary file (a Python pickled list), and contains the c
 [[BR]]
 
 ## Keyboard navigation
-
-
-
 _Ctrl-Alt-I _ will open the window with the list of symbols
 
 _Up''  and ''Down_ arrows will move through the symbols
@@ -38,7 +34,6 @@ _Alt-E_ will open the menu in the Symbols window
 
 [[BR]]
 ## Installing and upgrading
-
 The plugin should work with Wikidpad 1.9 to Wikidpad  2.1betas
 
 To install, copy InsertSymbols.py to the _user_extensions_ folder and restart Wikidpad.
@@ -50,7 +45,6 @@ To upgrade replace the old InsertSymbols.py with the new one and restart Wikidpa
 
 [[BR]]
 ## Changelog
-
 **v0.3.3** - 31 Jan 2011
 
 Fixed: focus problem on Linux

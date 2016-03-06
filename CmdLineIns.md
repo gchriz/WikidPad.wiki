@@ -1,5 +1,4 @@
 ## Commandline insertion plugin
-
 Very simple plugin that executes a cmdline command and inserts the output in your page. Make sure the command you use does not prompt for userinput otherwise wikidpad will keep waiting for it and you have to kill the wikidpad process.
 
 ## Update 2008-12-02
@@ -12,7 +11,6 @@ See also the forum thread about this: http://tech.groups.yahoo.com/group/wikidPa
 
 
 ## Examples
-
 For example, adding the insertion command below in your page will result in the directory listing being inserted in your page.
 ```
 [:cmdline: "dir /b"]
@@ -27,7 +25,6 @@ Example with an example security token which must have been set in the options p
 
 
 ## Sourcecode
-
 Save the code below to a file called CmdLineIns.py in your user_extensions folder in the wikidpad program folder.
 ```
 """

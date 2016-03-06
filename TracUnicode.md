@@ -16,7 +16,6 @@ You can use [iconv](http://www.gnu.org/software/libiconv/documentation/libiconv/
 
 
 ## Examples
-
 ### Arabic
 تراك يقوم بحفظ كل الكلمات باستخدام صيغة UTF-8، بما في ذلك الكلمات المستخدمة في صفحات  التيكت والويكي.
 
@@ -63,7 +62,6 @@ Trac-Wiki muß auch deutsche Umlaute richtig anzeigen: ö, ä, ü, Ä, Ö, Ü; u
 이번에는 한글로 써보겠습니다. 잘 보이나요? 한글
 
 ### Latvian
-
 Latviešu valoda arī strādā!
 
 ### Lithuanian

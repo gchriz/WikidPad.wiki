@@ -1,5 +1,4 @@
 # WikidPad and Getting Things Done
-
 Getting Things Done is a personal information management system described by **David Allen** in his books "Getting Things Done: The Art of Stress-Free Productivity" and "Ready for Anything: 52 Productivity Principles for Work and Life". Some of the main points are to remain flexible and to keep things simple. In these two issues WikidPad can help you.
 
 * Flexibility with WikiWord automatic linking
@@ -10,7 +9,6 @@ Getting Things Done is a personal information management system described by **D
 Just so that no-one else wastes an hour or two trying to get these scripts working with 1.6beta - work is needed especially with the interface to the editor to make it work properly with 1.6beta.
 
 ### Next Actions by Erik Neumann
-
 * Create **user_extensions** directory under your WikidPad directory
 * Copy there "WikidPadHooks.py" and "WikiSyntax.py" from **extensions** directory
 * Never edit original files in **extensions_', only copies in '_user_extensions** directory
@@ -57,12 +55,10 @@ def openedWikiWord(wikidPad, wikiWord):
 ```
 
 ### Possible Problems
-
 Make sure your python code indentation is correct
 
 
 ### Next Actions (Take Two) -- <icosahedral at gmail dot com>
-
 Thanks Eric!  I've edited the above function to organize by context instead of by project name.  If you were to enter an entry as "todo.work", it will now show up under a header entry of "@work".  Forgive the code, I'm new to python.  (Although -- now that I've played with it -- I do see the appeal!)
 
 ```python
@@ -126,7 +122,6 @@ def openedWikiWord(wikidPad, wikiWord):
 I just do not know where to put "wait" in the python file exactly. Wikipad is giving a syntax error.
 
 ### The location for the added "wait"
-
 I'm new to WikidPad and Python too, but I think it should be added like here:
 
 ToDoREWithContent = re.compile ....
@@ -252,7 +247,6 @@ def openedWikiWord(wikidPad, wikiWord):
 ```
 
 ### Adding Default Icon
-
 I learned quickly using the above script, that since the page is dynamically created every time you open it, any icon assigned to distinguish it disappears.
 
 I added the following line to the end of the above script:
@@ -262,7 +256,6 @@ I added the following line to the end of the above script:
 This adds my preferred icon back into the tree view to assist me in distinguishing it.  (It's simple, but it took me longer than it should have to figure out where to locate it, not knowing Python.)
 
 ### Fix for Mike's Code
-
 As far as I see the following snippet of the code above:
 
 ```python

@@ -1,5 +1,4 @@
 # Installing Trac as CGI
-
 To install Trac as a CGI script, you need to make the ```trac.cgi``` executable as a CGI by your web server.
 
   _Please note that using Trac via CGI is significantly slower than any other deployment method, such as [TracModPython mod_python] or [TracFastCgi FastCGI]._
@@ -53,7 +52,6 @@ If you are using the [Apache suEXEC](http://httpd.apache.org/docs/suexec.html) f
 On some systems, you _may_ need to edit the shebang line in the ```trac.cgi``` file to point to your real Python installation path. On a Windows system you may need to configure Windows to know how to execute a .cgi file (Explorer -> Tools -> Folder Options -> File Types -> CGI).
 
 ## Mapping Static Resources
-
 Out of the box, Trac will serve static resources such as style sheets or images itself. For a CGI setup, though, this is highly undesirable, because it results in the CGI script being invoked for documents that could be much more efficiently served by the web server directly.
 
 Web servers such as [Apache HTTPD](http://httpd.apache.org/) allow you to create “Aliases” to resources, thereby giving them a virtual URL that doesn't necessarily bear any resemblance to the layout of the servers file system. We already used this capability above when defining a ```ScriptAlias``` for the CGI script, and we'll use it now to map requests to the static resources to the directory on the file system that contains them, thereby bypassing the processing of such requests by the CGI script.
@@ -97,7 +95,6 @@ Note that in order to get this ```htdocs``` directory, you need first to extract
 
 
 ## Adding Authentication
-
 The simplest way to enable authentication with Apache is to create a password file. Use the ```htpasswd``` program to create the password file:
 ```
 $ htpasswd -c /somewhere/trac.htpasswd admin

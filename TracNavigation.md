@@ -1,5 +1,4 @@
 # Trac Navigation
-
 Starting with Trac 0.11, it is now possible to customize the main and meta navigation entries in some basic ways.
 
 The new ```[mainnav]``` and ```[metanav]``` configuration sections can now be used to customize the text and link used for the navigation items, or even to disable them.
@@ -11,7 +10,6 @@ The new ```[mainnav]``` and ```[metanav]``` configuration sections can now be us
 Note that it is still not possible to customize the **contextual navigation bar**, i.e. the one usually placed below the main navigation bar.
 
 ### Example
-
 In the following example, we rename the link to the Wiki start "Home", and hide the "Help/Guide" link. 
 We also make the "View Tickets" entry link to a specific report.
 

@@ -1,5 +1,4 @@
 # Power Users
-
 WikidPad has a lot of nice features for customising, scripting and generally improving how things work for a particular person or style.  At it's core WikidPad is written in Python - a full-featured, cross-platform and elegant object-oriented programming language - and it is Python which makes customising WikidPad straightforward and elegant too. It does, however, mean that you want at least a little knowledge of Python and/or programming languages in general.
 
 At least until we have a bunch of user scripts and extensions, of course.

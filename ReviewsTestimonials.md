@@ -1,6 +1,5 @@
-== Reviews and Testimonials ==                     
-
-=== 1. philwilson.org :: a geek commodity === 
+## Reviews and Testimonials
+### 1. philwilson.org :: a geek commodity
 **_Personal desktop wiki for Windows_**   
 (http://philwilson.org/blog/2005/01/personal-desktop-wiki-for-windows.html)
 
@@ -24,11 +23,10 @@ As soon as I realised it was so extensible my mind took off in all kinds of dire
 
 So all of this is why I'm behind. Sorry :)"
 
-=== 2. Entia Multiplicanda - The Online Journal of Wendy A. Shaffer === 
+### 2. Entia Multiplicanda - The Online Journal of Wendy A. Shaffer
 http://journalscape.com/wshaffer/2004-07-10-13:58                       
 
 ### A sticky wiki?
-
 At work, I'm also playing around with a program called WikidPad. This is a notepad type program with a wiki-style interface. This seemed like a rather odd concept to me at first, since the primary use of wikis is to allow multiple people to easily collaborate in creating a set of web pages. What's the point of a one-person wiki? Well, the nice thin about a wiki is that it allows you to very quickly create hyperlinks on the fly. I've long been looking for some kind of note-taking tool that would allow me to sort notes into various separate categories while making links between related items. When I'm working on a project, I tend to be jotting down a constant stream of different items: little brainstorms on things to add to the document, to do items, questions that I need to ask the programmer or the engineer, lists of various kinds, outlines. Keeping all of this organized is difficult.                                                                                                               
 
 The catch is two-fold: that I haven't really found a tool that does exactly what I want. And up until now, all the tools that I have found that do something like what I want have been Mac only. (I know I've rhapsodized more than once about Omni Outliner. I've also been playing around a bit with DEVONthink, which seems flabbergastingly unintuitive, but potentially very very powerful once I get my brain in tune with it.) Normally I'd be intensely smug about the obvious software superiority of Macs in this area, but I have to work on a Windows XP machine 40-50 hours a week, and that puts a different complexion on the whole deal.                                       
@@ -39,7 +37,7 @@ The interface is a bit clunky, and parts of it are really very visually ugly. On
 
 **The program also lets you export your wiki as HTML or XML. I can imagine that that might come in handy**.
 
-=== 3. Le Blog a Ollie === 
+### 3. Le Blog a Ollie
 http://b-spirit.com/blogollie/index.php?p=560 
 
 Grace a Mark, je viens de decouvrir, installer et tester le soft que je cherchais depuis des lustres: WikiPad. En deux mots, il s’agit d’un wiki personnel, installe en local (la plupart des wikis tournent sur un serveur) et qui fonctionne comme un **“two pane outliner”**, c’est-a-dire que chaque page (correspondant a un mot wiki) est automatiquement ajoutae dans l’arborescence du wiki sur la gauche de la fenetre (voir capture d’ecran), de meme que les autres mots wiki qui se trouvent sur cette page. On a donc en permanence une representation structuree du wiki.                                                                                                       
@@ -51,7 +49,7 @@ Plus fort encore, on peut definir, individuellement ou globalement, les attribut
 [Ajout 04.01.2005 16:38] J’oubliais de preciser que **les donnees sont sauvegardees en texte sans codage d’aucune sorte, A raison d’un fichier par page wiki et d’un repertoire par wiki**.                                   
 
  
-=== 4. Andy Roberts' Blog === 
+### 4. Andy Roberts' Blog
 http://blog.ultralab.net/~blogger/andy/archives/000684.html
 
 Via  Contentious Weblog I latched on to Wikidpad.
@@ -85,14 +83,14 @@ Q Ooh. Um, so are there any snags so far with Wikipad?
 
 Yeah, It doesn't run on a Mac. There must be similar systems though - or soon.
 
-=== 5.  Craig Andera's Weblog === 
+### 5.  Craig Andera's Weblog
 http://pluralsight.com/blogs/craig/archive/2003/12/29/1148.aspx
 
 My recent entry about my desire for a Wiki that thinks in XML instead of text/html led me to an interesting application. David Pickett pointed me at WikidPad. I've been trying it out, and **I have to say I really like it_'. It's a desktop application that lets you build a series of linked documents in much the same way that a Wiki does on the web. To me, it's sort of like OneNote, except '_instead of pages and tabs and sections, you get hyperlinks, which is fundamentally more powerful**.                                                                
 
 **I'm definitely going to be shelling out for this one_'. I mean, it's only $12, and the last release was just last month, so I know it's still in active development). Of course there are things about it that I don't like. For example, while the keyboard shortcuts are plentiful, there are a few more I'd like to have. But I imagine the devs will be hearing from me about all the little nits I don't like. :) And '_the app is easily powerful enough to tackle the particular task I have in mind for it**, which is to organize the hundred or so pages of notes I have for a role playing game I'm running. (Vampire, if you must know.)                                      
 
-=== 6. Stuart Eglin === 
+### 6. Stuart Eglin
 http://stuarteglin.blogspot.com/2005/06/wikidpad-wiki-notebookoutliner-for.html
 
 I've spent some time over the last few days experimenting with a new piece of Open Source software called wikidPad. **It's an amazing piece of software_' based on wiki technology. I think it might be '_really useful for managing to do lists in a more flexible way than mainstream software like Microsoft Outlook**. There is also a really helpful discussion group to support the software. It has recently become open source so I guess there will be a lot of development from the group over coming months.                                                     
@@ -103,12 +101,12 @@ It also looks like a **really good outliner, and space for keeping notes_'. I've
 
 One to explore some more.
 
-=== 7. Joshteeters === 
+### 7. Joshteeters
 http://www.joshteeters.org/2005/06/30/wikidpad/
 
 **Pretty neat_'. Think of it as Notepad mixed in with a Wiki. You can create Wiki-words on the fly, and then jump to that Wiki entry by double-clicking it. It '_sounds like an organizer’s dream-come-true**.              
 
-=== 8. Bryce Yehl === 
+### 8. Bryce Yehl
 http://www.ntwizards.net/2004/03/08/wikidpad
 
 I am constantly looking for the ultimate Personal Knowledge Management tool. Most of my work-related KM happens in Outlook Notes. Those little yellow windows suck in so many ways, especially organization, but they have one strong point that is tough to match: the create-edit-save cycle is blazingly fast (Alt-Tab, Ctrl-Shift-N, Paste / Type, Esc).                                                                                                    
@@ -121,7 +119,7 @@ wikidPad comes with a seemingly comprehensive wiki that explains all of the usua
 
 When my 30-day trial expired **I didn't think twice about pay the $12 that the author requests**, and for the right set of features I would happily pay several times that. Give me revision tracking and integration with a collaborative tool that supports authorization, such as a traditional web-based wiki or something like Groove, and I'll be in KM heaven. Bonus points if it can sync with a PDA or smartphone.                                   
 
-=== 9. Brian Carnell === 
+### 9. Brian Carnell
 http://brian.carnell.com/archives/years/2004/10/000004.html
 
 For the past couple of weeks I've been looking for a Windows program that will create a Wiki-like editing environment. I've gone to the trouble in the past of configuring a web server on my machine and using it to run a Wiki, but a) that's more work than I really want to do, and b) I need this to run from multiple machines, which is *really* more work than I want to do going the web server route.                                                 

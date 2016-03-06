@@ -1,5 +1,4 @@
 # How to Report Bugs or Request a Feature
-
 For bugs, please see first the [wiki:TroubleShooting Trouble Shooting WikidPad] page, maybe your problem is already there.
 
 You can post bug reports on the [mailing list](http://groups.yahoo.com/group/wikidPad/) or as private mail to

@@ -1,12 +1,10 @@
 # Wiki Processors
-
 Processors are WikiMacros designed to provide alternative markup formats for the [TracWiki Wiki engine]. Processors can be thought of as _macro functions to process user-edited text_. 
 
 The Wiki engine uses processors to allow using [wiki:WikiRestructuredText Restructured Text], [wiki:WikiHtml raw HTML] and [textile](http://www.textism.com/tools/textile/) in any Wiki text throughout Trac.
 
 
 ## Using Processors
-
 To use a processor on a block of text, use a Wiki code block, selecting a processor by name using _shebang notation_ (#!), familiar to most UNIX users from scripts.
 
 **Example 1** (_inserting raw HTML in a wiki text_):

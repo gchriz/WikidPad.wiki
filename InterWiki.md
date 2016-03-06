@@ -1,9 +1,7 @@
 # Support for InterWiki links
-
 _(since [milestone:0.10])_
 
 ## Definition
-
 An InterWiki link can be used for referring to a Wiki page
 located in another Wiki system, and by extension, to any object
 located in any other Web application, provided a simple URL 
@@ -13,7 +11,6 @@ At the extreme, InterWiki prefixes can even be used to simply introduce
 links to new protocols, such as ```tsvn:``` used by TortoiseSvn.
 
 ## Link Syntax
-
 ```
 <target_wiki>(:<identifier>)+
 ```
@@ -35,13 +32,11 @@ The argument list is formed by splitting the page identifier
 using the ":" separator.
 
 ## Examples
-
 If the following is an excerpt of the InterMapTxt page:
 
 ```
 # InterMapTxt
 ## This is the place for defining InterWiki prefixes
-
 Currently active prefixes: [[InterWiki]]
 
 This page is modelled after the MeatBall:InterMapTxt page.

@@ -1,13 +1,10 @@
 # Fine grained permissions
-
 Before Trac 0.11, it was only possible to define fine-grained permissions checks on the repository browser sub-system.
 
 Since 0.11, there's a general mechanism in place that allows custom permission policy plugins to grant or deny any action on any kind of Trac resources, even at the level of specific versions of such resources.
 
 ## Permission Policies
-
 ### AuthzPolicy
-
 An example policy based on an Authz-style system has been added. See
 [source:trunk/sample-plugins/permissions/authz_policy.py] for details. (See also [source:trunk/sample-plugins/permissions] for more samples.)
 
@@ -59,7 +56,6 @@ Then:
 
 
 ### mod_authz_svn-like permission policy
-
 At the time of this writing, the old fine grained permissions system from Trac 0.10 and before used for restricting access to the repository has not yet been converted to a permission policy component, but from the user point of view, this makes little if no differences.
 
 That kind of fine-grained permission control needs a definition file, which is the one used by Subversion's mod_authz_svn. 
@@ -83,7 +79,6 @@ harry =
 * **/branches/calc/bug-142/secret** = _harry has no access, sally has read access (inherited as a sub folder permission)_
 
 #### Trac Configuration
-
 To activate fine grained permissions you _must_ specify the `authz_file}}} option in the ```[trac]` section of trac.ini. If this option is set to null or not specified the permissions will not be used.
 
 {{{
@@ -102,7 +97,6 @@ where _modulename_ refers to the same repository indicated by the ```repository_
 **Note:** Usernames inside the Authz file _must_ be the same as those used inside trac. 
 
 #### Subversion Configuration
-
 The same access file is typically applied to the corresponding Subversion repository using an Apache directive like this:
 ```
 <Location /repos>

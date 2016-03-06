@@ -11,7 +11,6 @@ An issue is assigned to a person who must resolve it or reassign the ticket to s
 All tickets can be edited, annotated, assigned, prioritized and discussed at any time.
 
 ## Ticket Fields
-
 A  ticket contains the following information attributes:
 
  * **Reporter** - The author of the ticket.
@@ -38,7 +37,6 @@ A  ticket contains the following information attributes:
 **Note:** Description of the builtin _priority_ values is available at [wiki:TicketTypes#Whyistheseverityfieldgone]
 
 ## Changing and Commenting Tickets
-
 Once a ticket has been entered into Trac, you can at any time change the
 information by **annotating** the bug. This means changes and comments to
 the ticket are logged as a part of the ticket itself.
@@ -59,7 +57,6 @@ to understand.
 **Note:** See TracWorkflow for information about the state transitions (ticket lifecycle), and how this workflow can be customized.
 
 ## Default Values for Drop-Down Fields
-
 The option selected by default for the various drop-down fields can be set in [wiki:TracIni trac.ini], in the ```[ticket]``` section:
 
 * ```default_component```: Name of the component selected by default
@@ -73,20 +70,17 @@ If any of these options are omitted, the default value will either be the first 
 
 
 ## Hiding Fields and Adding Custom Fields
-
 Many of the default ticket fields can be hidden from the ticket web interface simply by removing all the possible values through [wiki:TracAdmin trac-admin]. This of course only applies to drop-down fields, such as _type'', ''priority'', ''severity'', ''component'', ''version'' and ''milestone_.
 
 Trac also lets you add your own custom ticket fields. See TracTicketsCustomFields for more information.
 
 
 ## Assign-to as Drop-Down List
-
 If the list of possible ticket owners is finite, you can change the _assign-to_ ticket field from a text input to a drop-down list. This is done by setting the ```restrict_owner``` option of the ```[ticket]``` section in [wiki:TracIni trac.ini] to “true”. In that case, Trac will use the list of all users who have accessed the project to populate the drop-down field.
 
 To appear in the dropdown list, a user needs be registered with the project, _i.e.'' a user session should exist in the database. Such an entry is automatically created in the database the first time the user submits a change in the project, for example when editing the user's details in the ''Settings_ page, or simply by authenticating if the user has a login. Also, the user must have ```TICKET_MODIFY``` [TracPermissions permissions].
 
 ## Preset Values for New Tickets
-
 To create a link to the new-ticket form filled with preset values, you need to call the ```/newticket?``` URL with variable=value separated by &. 
 
 Possible variables are :

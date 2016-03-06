@@ -1,5 +1,4 @@
 # Simple installation instructions for Mac OSX (Intel)
-
 Installing wikidPad is quite easy. You have to install two packages and one application. That's it. The installation has been tested under OS X 10.6 (Snow Leopard), but should also work under OS X 10.5 (Leopard).
 
 The packages are python (a scripting language) and wxPython (a ui library for python). The application is wikidPad itself.

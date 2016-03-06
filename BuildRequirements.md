@@ -1,5 +1,4 @@
 # BuildRequirements
-
 All links go to binary Windows versions of the various components.
 
 **For recent versions of WikidPad (1.8beta5 and later):**

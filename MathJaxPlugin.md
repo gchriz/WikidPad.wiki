@@ -1,11 +1,9 @@
 # MathJax Plugin
-
 [[BR]]
 This plugin provides seamless Latex support for WikidPad. Latex equations are beautifully rendered using the [MathJax](http://www.mathjax.org/) engine.
 
 [[BR]]
 ## Installation
-
 * This plugin requires WikidPad version **2.2beta03** or higher. Recent versions of the plugin require even newer versions of WikidPad - check the changelog below.
 
 * Download a copy of MathJax into a directory of your choice. More detailed information and download links are provided [here](http://www.mathjax.org/download/).
@@ -19,7 +17,6 @@ This plugin provides seamless Latex support for WikidPad. Latex equations are be
 
 [[BR]]
 ## How to use
-
 Latex rendering in the previewer is enabled by turning on the plugin (_Enable MathJax_) on the Options page.
 
 You can now use Latex directly within wiki pages. A large amount of Latex is supported (for more details see the MathJax webpage). A simple example is given below.
@@ -28,7 +25,6 @@ The option _Use $...$ for inline equations_ means that expressions between $...$
 
 
 ### Special characters
-
 Latex requires the backslash character \ for its commands, while WikidPad uses the same character as its escape character. Similarly, Latex formulas will often use _ and * , which are the special characters for italic and bold text in WikidPad. There are two ways to get around these conflicts, depending on whether one wishes to stay closer to the orginial WikidPad syntax or whether on prefers to optimize things for Latex. 
 
 The first option is to escape these characters when they arise in Latex formulas, so WikidPad does not process them. You can escape single characters by prefixing them with a backslash \ , or escape entire passages with angled brackets << ... >> . For example, Latex commands like \sin would be entered as \\sin.
@@ -43,7 +39,6 @@ These changes ensure you can enter most Latex formulas as usual.
 
 
 ### Tips and Tricks
-
 * Because WikidPad renders pages as HTML, indentations and line breaks can sometimes cause problems in multiline Latex expressions. Usually, removing the indentation fixes this issue.
 
 * In rare instances, WikidPad may interpret some part of a formula in ways which prevent the Latex from rendering properly. In this case, try escaping the sequence as described above.
@@ -53,7 +48,6 @@ These changes ensure you can enter most Latex formulas as usual.
 
 [[BR]]
 ## An Example
-
 ```
 A well-known formula: $$\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
 
@@ -75,7 +69,6 @@ Here are a couple of different ways $$\sqrt{3x-1}+(1+x)^2$$ to have equations \(
 
 [[BR]]
 ## Changelog
-
 1.0         Initial release
 
 1.1         Change MathJax parser to better avoid conflicts: escape character is now @ instead of |, italic and bold is encoded by !__ and ** 

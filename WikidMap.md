@@ -1,5 +1,4 @@
 # WikidMap Plugin
-
 Plugin that uses FloatCanvas to display a simple mindmap of wikipages
 directly related to the currently opened page.
 
@@ -7,7 +6,6 @@ directly related to the currently opened page.
 [[attachments/WikidMap/map2.png]] [[attachments/WikidMap/map3.png]]
 
 ## Requirements
-
 [FloatCanvas](http://wiki.wxpython.org/FloatCanvas) (the version included with wxpython is old and does not work correctly)
 Numpy
 

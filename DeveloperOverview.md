@@ -20,8 +20,7 @@ sql_mar.pyc
 sql_mar.pyo 
 ``` 
 
-== Source Overview == 
-
+## Source Overview
 * WikidPad.py (in root): Essentially the "main" method for PersonalWikiFrame.py.
 * PersonalWikiFrame.py: This is the meat of wikidPad. Start here.
 * WikiData.py: 2nd most important class. All data access is mediated through this class.
@@ -33,7 +32,6 @@ sql_mar.pyo
 * Enum.py: Also snagged from somewhere, python enums.
 * Config.py: Default fonts. I think I meant to do more with this file. Actually, I think it did do some registration stuff before.
 
-== API == 
-
+## API
 See WikidPadApi 
 

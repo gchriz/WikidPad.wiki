@@ -2,7 +2,6 @@ This insertion plugin adds links to files or images found in a specific director
 
 
 ## Filefind insertion
-
 The filefind insertion tag has the following form
 ```
 [:filefind:"PATTERN PATH";OPTION]
@@ -31,7 +30,6 @@ List all files ending in pdf or doc in a specific folder and subfolders:
 
 
 ## Imagefind insertion
-
 The imagefind insertion tag has the following form
 ```
 [:imagefind:"PATTERN DIRECTORY";RESIZE;OPTION]

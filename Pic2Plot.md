@@ -1,5 +1,4 @@
 # Pic2Plot plugin
-
 This plugin will convert the **PIC Graphical Language** to an image. See http://en.wikipedia.org/wiki/Pic_language for more info on the PIC language.
 You can use this to create all sorts of **freeform** drawings and diagrams.
 
@@ -19,7 +18,6 @@ You can also use this plugin to create custom shapes to be used with Graphviz. J
 Just for fun I wrote a PIC script to generate [SuperFormula](http://en.wikipedia.org/wiki/Superformula) shapes. See Examples further down the page.
 
 ## Prerequisites
-
 You will need pic2plot which is included in [GNU PlotUtils](http://www.gnu.org/software/plotutils/plotutils.html)
 
 The output image has a large canvas. If you want to crop this you will also need [ImageMagick](http://www.imagemagick.org/script/index.php)
@@ -335,7 +333,6 @@ complete(U);
 Have fun!
 
 ## Sourcecode
-
 Save the code below to a file called pic2plot.py in your user_extensions folder in the wikidpad program folder.
 ```
 """

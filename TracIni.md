@@ -1,9 +1,7 @@
 # The Trac Configuration File
-
 [[TracGuideToc]]
 
 ## Global Configuration
-
 In versions prior to 0.11, the global configuration was by default located in ```$prefix/share/trac/conf/trac.ini``` or sometimes /etc/trac/trac.ini depending on the distribution. If you're upgrading, you may want to specify that file to inherit from.
 
 Global options will be merged with the environment-specific options, where local options override global options. The options file is specified as follows:
@@ -20,7 +18,6 @@ otherwise override those set in the global file.
 
 
 ## Reference
-
 This is a brief reference of available configuration options.
 
 [[TracIni()]]

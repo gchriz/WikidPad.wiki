@@ -1,5 +1,4 @@
 # +Automated installation of wikidpad
-
 ## 2014_01
 After upgrading to MacOS 10.9 (Mavericks), an error "ImportError: cannot import name mbcs_encode" prevented Wikidpad from loading.  Changing line 59 from 'if isOSX():' to 'if True:' in /usr/local/share/wikidpad/lib/pwiki/StringOps.py (version 2.3 beta 11) fixed the problem.  This was with Python 2.7 from Macports, and wxWidgets 2.8.
 
@@ -29,7 +28,6 @@ You can contact me at level323 at theinsideworld d0t net.
 
 
 # Notes as of 2009-10-26
-
 There is a version of installation instructions for those who do not want to mess around with the command line. It can be found [InstallMacosxSimple here].
 
 
@@ -43,8 +41,6 @@ defaults write com.apple.versioner.python Prefer-32-Bit -bool yes
 With this change, Wikidpad appears to work with the Apple-default version of Python - wxWigets installation is not required
 
 # Instructions as of 2008/02/10 for OSX 10.5.1 (Intel) and wikidpad 1.9beta15
-
-
 In response to requests from Mac users who are newbies to the "Terminal", here is some updated instructions on installing wikidpad under Mac OSX. This time I'll go into a little more detail for Terminal newbies. I hope it's enough.
 
 
@@ -219,7 +215,6 @@ As you can probably tell, I've gone to quite a bit of effort to make this a newb
 
 
 ## OS X Wrapper with sources inside bundle
-
 I modified the Platypus wrapper above so that it can run Wikidpad from source files located inside the bundle. Download the modified wrapper [here](http://wikidpad.python-hosting.com/attachment/wiki/InstallMacosx/wikidPad.app-requires-bundled-sources.zip?rev=&format=raw). After you have downloaded and unzipped the wrapper, you still need to do the following:
 
 * Right-click the wrapper's application bundle (should be named wikidPad.app) in the Finder, then select "Show package contents". This opens a new Finder window that lets you browse the insides of the application bundle
@@ -250,7 +245,6 @@ If you experience problems, you might try to modify the shell script. I have tri
 
 
 # Sqlite and MacOSX
-
 **How to use Sqlite in MacOSX**
 
 Note that from 1.9beta15 Michael has integrated Wikidpad Sqlite support for MacOSX so you don't have to change anything.
@@ -324,7 +318,6 @@ Using automator, create a two step process.[[BR]]
 1. Now that you have those two steps on the right side of Automator, choose Save As... and choose type Application. Now you have an app with which to launch wikidpad.
 
 # Instructions as of 2007/07/31 for OSX 10.4.10 (Intel) and wikidpad 1.9beta8
-
 The good news is that I got wikidpad 1.9beta8 to work very easily on OSX 10.4.10 without any modifications to the source code. Congratulations to Michael and the other coders for continually improving the cross-platform issues with wikidpad. It really is a great piece of software.
 
 The following installation procedure worked for me:
@@ -347,7 +340,6 @@ Credits to Alex for his previous notes on installing wikidpad in OSX, upon which
 ----
 
 # Instructions as of 2006/05/12 for Mac OX 10.4.6 on Intel
-
 At the time of this writing, support for Universal binaries for Python and wxPython is still preliminary, however this seems to be enough to get WikidPad working.
 
 * Note that I have a full Xcode 2.2 installed on my machine.  I don't know if this makes a difference.
@@ -382,7 +374,6 @@ python WikidPad.py
 ----
 
 # Instructions as of 2007/07/13 for OSX 10.4.10 (Intel)
-
 The above instructions didn't work for me, I ended up with errors (e.g. 'ImportError: cannot import name wxPlatformInfo').
 
 I have WikiPad 1.7 stable now up and running on my Apple iMac, running OSX 10.4.10. Please excuse any wrong descriptions regarding Python as I have zero knowledge about that language (being a Java developer for more than 8 years now).
@@ -451,7 +442,6 @@ Comments to: Axel.vanLil*AT*LMIS.de (replace *AT* with @).
 
 
 # Much older instructions
-
 The above instructions didn't work for me, I ended up with errors (e.g. 'ImportError: cannot import name wxPlatformInfo').
 
 I have WikiPad 1.7 stable now up and running on my Apple iMac, running OSX 10.4.10. Please excuse any wrong descriptions regarding Python as I have zero knowledge about that language (being a Java developer for more than 8 years now).
@@ -522,7 +512,6 @@ Comments to: Axel.vanLil*AT*LMIS.de (replace *AT* with @).
 
 
 # Previous instructions
-
 The current development version (maybe 1.20beta?) does work on Mac OS X:
 
 * Install python 2.4.1 and wxPython 2.6.1

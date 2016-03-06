@@ -1,5 +1,4 @@
 # Colorizer
-
 Select any text and choose the desired color from Plugins->Color and your selection will be wrapped in font tags with the color attribute. So in preview/eport the tagged text will be shown colorized.
 
 Added by Morphone on 05. July .2010:

@@ -1,17 +1,13 @@
 ## UsingWikidPad
-
 WikidPad is a standalone-desktop application; it is not web-enabled or capable of allowing web viewers or visitors to modify the wiki. Rather it allows an individual computer end user with WikidPad installed the power of a wiki outline and wiki markup for organizing, outlining and linking thoughts on the desktop. WikidPad is really two applications. (1) On the "edit" tab, a text-editor, like Windows Notepad and (2) On the "preview" tab, a specialized wiki browser enabled to interpret the wikidPad (wiki-like) markup language. The program also includes several utilities for exporting and viewing and printing the wiki-like output.
 
 ## "Hidden" Keybindings
-
 The standard keybindings of the editor control used for WikidPad don't seem to be covered in WikidPad's help file. You can find them here: http://www.yellowbrain.com/stc/keymap.html (In the beginning of the table there is only obvious boring stuff, but at the end you will find some useful things.)
 
 
 ----
 
 # Some useful syntax rules
-
-
 WikidPad syntax is similar, but not identical, to wiki syntax found in other wiki applications. The syntax is documented in the WikiPadHelp wiki, that comes with `WikiPad`.
 
 **Escaping The `WikiPad` syntax**
@@ -36,7 +32,6 @@ on this page.
 
 
 ### formatting
-
 WikidPad permits the user to format his text as 
 
 ` *bold* `, **bold**
@@ -71,8 +66,6 @@ For WikiPad hotkeys (keyboard shortcuts), see KeyBindings in WikiPadHelp - that 
 
 
 ### List
-
-
 **Unordered list:**
 ```
 * list item 
@@ -120,7 +113,6 @@ See the WikiPadHelp wiki for more on Bulleted Lists.
 
 
 ### Table
-
 Syntax:
 ```
 <<|

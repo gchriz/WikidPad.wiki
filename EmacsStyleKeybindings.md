@@ -1,5 +1,4 @@
 # Introduction
-
 This plugin is used to enable Emacs-style keyboard shortcuts for editing.
 
 You may need disable mnemonics to use all the Alt shortcuts.

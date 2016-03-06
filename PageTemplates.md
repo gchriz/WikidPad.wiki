@@ -1,5 +1,4 @@
-= Wiki Page Templates = 
-
+# Wiki Page Templates
   _(since [0.11](http://trac.edgewall.org/milestone/0.11))_
 
 The default content for a new wiki page can be chosen from a list of page templates. 

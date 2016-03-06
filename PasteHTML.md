@@ -1,5 +1,4 @@
 # PasteHTML
-
 Add the ability to paste formated text from programs that support copying to HTML.
 
 ## Notes
@@ -16,5 +15,4 @@ Add the ability to paste formated text from programs that support copying to HTM
 As usual save to a file in your user_extensions folder.
 
 ## Code
-
 See attached file below.

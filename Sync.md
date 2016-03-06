@@ -1,5 +1,4 @@
 # Synchronizing WikidPad to between multiple locations
-
 * [Synchro over FTP example](http://www.wynia.org/wordpress/?page_id=123)
 * Under WinXP, you can declare a WebDav folder and declare a new wiki onto that folder. Works great at my side.
 * You can use Subversion

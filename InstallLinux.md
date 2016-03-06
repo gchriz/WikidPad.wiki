@@ -1,6 +1,5 @@
 [[PageOutline]]
 # WikidPad on Linux
-
 Wikidpad runs well under Linux. You will need to make sure Python and the wxpython packages are installed (these will be provided by your distribution - see below e.g. for ubuntu). Then, download the WikidPad source and stick it in your favourite directory. From this directory, start WikidPad with 
 ```
 python WikidPad.py
@@ -33,7 +32,6 @@ Finally create a launcher according to the HowTo on https://help.ubuntu.com/comm
 If you wish you can also copy (or symlink) the script to one of the paths defined in your $PATH, e.g. /usr/bin/, that way you can launch the program from the command line.
 
 ### Webkit renderer for page preview mode
-
 v2.2beta03 and higher have support for using webkit to render the internal HTML preview. This is much more powerful than the built-in render and brings support for CSS/flash/javascript and all the other features webkit provides. It does however have a few additional dependencies which will need to be met before it can be used:
 
 * pygtk
@@ -47,9 +45,7 @@ For Ubuntu users that would prefer a more integrated installation of WikidPad in
 
 [[BR]]
 ## Log of experiences
-
 ### WikidPad 2.x on Ubuntu
-
 On ubuntu lucid and maverick, all you need are the wxpython and wxtools packages available from the [synaptic package manager](https://help.ubuntu.com/community/SynapticHowto) (which will usually already be installed). Then WikidPad 2.x will run perfectly. On lucid, it is worth checking you get wx version 2.8.11, as some annoying bugs were fixed in that version - if the default package is older, there is a PPA linked from the wxPython webpage as far as I recall. 
 
 Alternatively, WikidPad 2.0 also appears to be included this PPA: http://www.ubuntuupdates.org/packages/show/254039
@@ -126,7 +122,6 @@ I was able to get WikidPad running in Wine, after a quick trip to the irc channe
 I have run the installer under Cross Over http://www.codeweavers.com/products/ and it works like a charm.
 
 ### WikidPad as portable application
-
 I used Wididpad 1.9beta for Windows and now changed to Ubuntu Hardy. I had a portable application installed on my usb and I just copied it into Ubuntu and it works fine. January 2009
 
 ### Running WikidPad 2.0 in Ubuntu
@@ -150,7 +145,6 @@ python WikidPad.py
 ```
 
 ## Running WikidPad in Linux using Python (this section appears somewhat out of date)
-
 There may be a few IssuesUnderLinux (many will have been resolved since that wiki page was last edited).  It helps if you are reasonably adept at Linux administration and Python, but you can follow the basic instructions below and have a working installation.
 
 The main python file Wikidpad.py depends on the two packages **gadfly_' and '_pwiki** in the lib directory. There are two ways to get give Wikidpad.py access to these packages.

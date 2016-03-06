@@ -1,5 +1,4 @@
 ### Anchorify
-
 Select any text, press Ctrl-Shift-Z and it will be surrounded with <a href=""></a> HTML tags. If the selection starts with "http", it is interpreted as URL, else as a word.
 
 Added by Bobby Digital on Thu Aug 2 03:31:16 2007.

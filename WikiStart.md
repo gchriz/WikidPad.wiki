@@ -1,5 +1,4 @@
 # Welcome to the _WikidPad_ Wiki
-
 Please note:
 **To write here, you must [register](http://info.wikidpad2.webfactional.com/tracReg/) first.**
 
@@ -23,11 +22,11 @@ For now see WikidPad as a collection of text files. If you want to write somethi
 If you want to see your notes on a topic, press Ctrl+O and type what you are looking for.
 You can insert links from one topic to another by putting the name of a topic in square brackets, like [My software].
 
-== WikidPad Starting Points == 
+## WikidPad Starting Points
 * [wiki:GettingStarted Getting Started] 
 * [WikidPad's Official Homepage](http://wikidpad.sourceforge.net) (Right now you are looking at the homepage of WikidPad's Trac wiki). 
 
-== WikidPad Documentation == 
+## WikidPad Documentation
 * [Yahoo! User Group](http://groups.yahoo.com/group/wikidPad/) 
 * [Google Developer Group](http://groups-beta.google.com/group/wikidpad-devel) 
 * [wiki:WikidPadDocs Documentation for using WikidPad] 
@@ -36,24 +35,24 @@ You can insert links from one topic to another by putting the name of a topic in
 * [wiki:InstallMacosxNew Installation for Mac OS X] 
 * [wiki:InstallWindows Installation for Windows (Wikidpad source)] 
 
-== WikidPad Downloads == 
+## WikidPad Downloads
 http://wikidpad.sourceforge.net/
 
 ## Features
 WikidPad is unicode-based and so is capable to fluently deal with national languages, e. g. cyrillic-based.
 
-== Bugs and Feature Requests == 
+## Bugs and Feature Requests
 * [wiki:TroubleShooting Trouble Shooting WikidPad] 
 * [wiki:ReportBugs How to Report Bugs / Request a feature] 
 
-== How Are People Using WikidPad == 
+## How Are People Using WikidPad
 * [wiki:ListOfUserScripts Plugins and Scripts] More features. Add your scripts here. 
 * [wiki:ReviewsTestimonials Reviews and Testimonials] 
 * [wiki:GettingThingsDone Getting Things Done] and [wiki:SortedTodos Sorted Todos] 
 * [wiki:Sync Synchronizing WikidPad to between multiple locations] 
 * [wiki:GoogleDesktop GoogleDesktop] Search your WikidPad-Wikis with Google Desktop (and optionally access them remotely) + (Tips on Windows Desktop Search - WDS) 
 
-== Developer Starting Points == 
+## Developer Starting Points
 * [Open Source BSD License](http://www.opensource.org/licenses/bsd-license.php) 
 * [wiki:BuildRequirements Build requirements] 
 * [wiki:CheckingOutFromGit Checking source code out from Git]
@@ -65,7 +64,7 @@ WikidPad is unicode-based and so is capable to fluently deal with national langu
 * [wiki:CheckingOutFromSvn Checking source code out from SVN (outdated)] 
 
 
-== Trac Starting Points == 
+## Trac Starting Points
 * TracGuide --  Built-in Documentation 
 * [The Trac project](http://projects.edgewall.com/trac/) -- Trac Open Source Project 
 * [Trac FAQ](http://projects.edgewall.com/trac/wiki/TracFaq) -- Frequently Asked Questions 

@@ -1,7 +1,5 @@
 # Importing ticket data
-
 ## Bugzilla
-
 Ticket data can be imported from Bugzilla using the [bugzilla2trac.py](http://trac.edgewall.org/browser/trunk/contrib/bugzilla2trac.py) script, available in the contrib/ directory of the Trac distribution.
 
 ```
@@ -40,11 +38,9 @@ The script provides a number of features to ease the conversion, such as:
 For more details on the available options, see the configuration section at the top of the script.
 
 ## Sourceforge
-
 Ticket data can be imported from Sourceforge using the [sourceforge2trac.py](http://trac.edgewall.org/browser/trunk/contrib/sourceforge2trac.py) script, available in the contrib/ directory of the Trac distribution.
 
 ## Mantis
-
 NB! The mantis2trac script now lives at http://trac-hacks.org/wiki/MantisImportScript . You can always get the latest version from http://trac-hacks.org/changeset/latest/mantisimportscript?old_path=/&filename=mantisimportscript&format=zip
 
 Mantis bugs can be imported using the attached script.
@@ -76,7 +72,6 @@ Additional configuration options can be defined directly in the script.
 ``` 
 
 ## Other
-
 Since trac uses a SQL database to store the data, you can import from other systems by examining the database tables. Just go into [sqlite](http://www.sqlite.org/sqlite.html) command line to look at the tables and import into them from your application.
 
 ### Using a comma delimited file - CSV

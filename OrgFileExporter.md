@@ -1,5 +1,4 @@
-= OrgFileExporter.py = 
-
+# OrgFileExporter.py
 Download project from github.
 https://github.com/jmones/wikidpad_orgfile_exporter
 

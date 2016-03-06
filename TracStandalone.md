@@ -1,21 +1,17 @@
 # Tracd
-
 Tracd is a lightweight standalone Trac web server. In most cases it's easier to setup and runs faster than the [wiki:TracCgi CGI script].
 
 ## Pros
-
 * Fewer dependencies: You don't need to install apache or any other web-server.
 * Fast: Should be almost as fast as the [wiki:TracModPython mod_python] version (and much faster than the [wiki:TracCgi CGI]).
 * Automatic reloading: For development, Tracd can be used in _auto_reload_ mode, which will automatically restart the server whenever you make a change to the code (in Trac itself or in a plugin).
 
 ## Cons
-
 * Fewer features: Tracd implements a very simple web-server and is not as configurable or as scalable as Apache HTTPD.
 * No native HTTPS support: [sslwrap](http://www.rickk.com/sslwrap/) can be used instead,
    or [stunnel -- a tutorial on how to use stunnel with tracd](http://trac.edgewall.org/wiki/STunnelTracd) or Apache with mod_proxy.
 
 ## Usage examples
-
 A single project on port 8080. (http://localhost:8080/)
 ```
  $ tracd -p 8080 /path/to/project
@@ -41,7 +37,6 @@ To exit the server on Windows, be sure to use `CTRL-BREAK}}} -- using ```CTRL-C`
 
 
 ## Using Authentication
-
 Using tracd with Apache .htpasswd files:
 
 To create a .htpasswd file using htpasswd:
@@ -99,13 +94,11 @@ for the project name:
 ```
 
 ## How to set up an htdigest password file
-
 If you have Apache available, you can use the htdigest command to generate the password file. Type 'htdigest' to get some usage instructions, or read [this page](http://httpd.apache.org/docs/2.0/programs/htdigest.html) from the Apache manual to get precise instructions.  You'll be prompted for a password to enter for each user that you create.  For the name of the password file, you can use whatever you like, but if you use something like ```users.htdigest``` it will remind you what the file contains. As a suggestion, put it in your <projectname>/conf folder along with the [TracIni trac.ini] file.
 
 Note that you can start tracd without the --auth argument, but if you click on the _Login_ link you will get an error.
 
 ## Generating Passwords Without Apache
-
 If you don't have Apache available, you can use this simple Python script to generate your passwords:
 
 ```python
@@ -147,9 +140,7 @@ echo -e "${user}:trac:${password}\c" | md5sum - >>to-file
 and manually delete " -" from the end and add "${user}:trac:" to the start of line from 'to-file'. You can see attachment:trac-digest-corrected.sh for detail.
 
 ## Tips
-
 ### Serving static content
-
 If ```tracd``` is the only webserver used for the project, 
 it can also be used to distribute static content 
 (tarballs, Doxygen documentation, etc.)

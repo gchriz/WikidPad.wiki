@@ -6,7 +6,6 @@
 Access control: On the one hand I want to have all my information accessible within a single search function (most of the time I use WikidPad's CTRL-O to search for Wiki Word names). On the other hand I want to be able to give access to defined parts of my personal Wiki to other people, for example by exporting part of my personal Wiki.
 
 ## Proposed Features
-
 ### Export
 Provide a "Subwiki-Export"-Menu item, which will ask the user which Subwiki
 he wants to export and than takes all [Subwiki:ExampleName]-tagged pages and
@@ -34,7 +33,6 @@ This page is sitting here quite some time I couldn't find the time to do any pro
 Until I get around doing it, I'll just hope that someone else likes the ideas and implements something :).
 
 ### Guidance for implementation by Michael Butcher
-
 > The export should go somehow like
 > someObject.TextExporter(...,pwiki.wikiData.getWordsWithPropertyValue('SubWiki','ExampleName'),...)
 

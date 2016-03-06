@@ -20,11 +20,9 @@ You can safely edit any of the tickets and continue to navigate through the resu
 The query results can be refreshed and cleared of these status indicators by clicking the _Update_ button again.
 
 ## Saving Queries
-
 While Trac does not yet allow saving a named query and somehow making it available in a navigable list, you can save references to queries in Wiki content, as described below.
 
 ### Using TracLinks
-
 You may want to save some queries so that you can come back to them later.  You can do this by making a link to the query from any Wiki page.
 ```
 [query:status=new|assigned|reopened&version=1.0 Active tickets against 1.0]
@@ -46,7 +44,6 @@ Which is displayed as:
   [query:?status=new&status=assigned&status=reopened&group=owner Assigned tickets by owner]
 
 ### Using the ```[[TicketQuery]]``` Macro
-
 The TicketQuery macro lets you display lists of tickets matching certain criteria anywhere you can use WikiFormatting.
 
 Example:
@@ -80,7 +77,6 @@ This is displayed as:
 
 
 ### Query Language
-
 ```query:``` TracLinks and the ```[[TicketQuery]]``` macro both use a mini “query language” for specifying query filters. Basically, the filters are separated by ampersands (```&```). Each filter then consists of the ticket field name, an operator, and one or more values. More than one value are separated by a pipe (```|`), meaning that the filter matches any of the values.
 
 The available operators are:

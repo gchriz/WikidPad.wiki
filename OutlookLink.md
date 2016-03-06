@@ -6,13 +6,10 @@ In Outlook, select one or more messages and execute the macro (using the toolbar
 
 
 ## Note
-
 For Outlook 2007, these links won't work out-of-the-box. That's because Outlook 2007 does not register the "outlook://" protocol handler in Windows. You can configure this yourself using RegEdit, a detailed explanation is available over here: [http://www.slipstick.com/outlook/ol2007/outlookprotocol.asp]. Outlook links in WikidPad should work without problems afterwards.
 
 
 ## The code
-
-
 ```
 Sub CopyItemIDs()
     Dim myOLApp As Application

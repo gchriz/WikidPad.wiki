@@ -66,7 +66,6 @@ All reports support syndication using XML/RSS 2.0. To subscribe to an RSS feed, 
 ----
 
 ## Creating Custom Reports
-
 _Creating a custom report requires a comfortable knowledge of SQL._
 
 A report is basically a single named SQL query, executed and presented by
@@ -237,7 +236,6 @@ SELECT p.value AS _color_,
 ```
 
 ### Reporting on custom fields
-
 If you have added custom fields to your tickets (a feature since v0.8, see TracTicketsCustomFields), you can write a SQL query to cover them. You'll need to make a join on the ticket_custom table, but this isn't especially easy.
 
 If you have tickets in the database _before_ you declare the extra fields in trac.ini, there will be no associated data in the ticket_custom table. To get around this, use SQL's "LEFT OUTER JOIN" clauses. See TracIniReportCustomFieldSample for some examples.

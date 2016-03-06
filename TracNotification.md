@@ -13,7 +13,6 @@ When reporting a new ticket or adding a comment, enter a valid email address in 
 This is useful to keep up-to-date on an issue or enhancement request that interests you.
 
 ## Configuring SMTP Notification
-
 ### Configuration Options
 These are the available options for the _[notification]_ section in trac.ini.
 * **smtp_enabled**: Enable email notification.
@@ -42,7 +41,6 @@ These are the available options for the _[notification]_ section in trac.ini.
 Either **smtp_from_' or '''smtp_replyto** (or both) ''must_ be set, otherwise Trac refuses to send notification mails.
 
 ### Example Configuration
-
 ```
 [notification]
 smtp_enabled = true
@@ -79,7 +77,6 @@ My Project <http://myproj.example.com/>
 ```
 
 ## Using GMail as the SMTP relay host
-
 Use the following configuration snippet
 ```
 [notification]
@@ -107,13 +104,11 @@ from:(<smtp_from>) (("Reporter: <username>" -Changes) OR "Changes (by <username>
 to delete these notifications.
 
 ## Troubleshooting
-
 If you cannot get the notification working, first make sure the log is activated and have a look at the log to find if an error message has been logged. See TracLogging for help about the log feature.
 
 Notification errors are not reported through the web interface, so the user who submit a change or a new ticket never gets notified about a notification failure. The Trac administrator needs to look at the log to find the error trace.
 
 ### _Permission denied_ error
-
 Typical error message:
 ```
   ...
@@ -139,7 +134,6 @@ Relevant ML threads:
 * SELinux: http://article.gmane.org/gmane.comp.version-control.subversion.trac.general/7518
  
 ### _Suspected spam_ error
-
 Some SMTP servers may reject the notification email sent by Trac.
 
 The default Trac configuration uses Base64 encoding to send emails to the recipients. The whole body of the email is encoded, which sometimes trigger _false positive_ SPAM detection on sensitive email servers. In such an event, it is recommended to change the default encoding to "quoted-printable" using the ```mime_encoding``` option.

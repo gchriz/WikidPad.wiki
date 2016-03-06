@@ -11,20 +11,17 @@ Non-authenticated users accessing the system are assigned the name "anonymous". 
 In addition to these privileges, users can be granted additional individual rights in effect when authenticated and logged into the system. All logged in users belong to the virtual group "authenticated", which inherits permissions from "anonymous".
 
 ## Available Privileges
-
 To enable all privileges for a user, use the ```TRAC_ADMIN``` permission. Having ```TRAC_ADMIN``` is like being ```root``` on a *NIX system: it will allow you to perform any operation.
 
 Otherwise, individual privileges can be assigned to users for the various different functional areas of Trac (**note that the privilege names are case-sensitive**):
 
 ### Repository Browser
-
 || ```BROWSER_VIEW``` || View directory listings in the [wiki:TracBrowser repository browser] ||
 || ```LOG_VIEW``` || View revision logs of files and directories in the [wiki:TracBrowser repository browser] ||
 || ```FILE_VIEW``` || View files in the [wiki:TracBrowser repository browser] ||
 || ```CHANGESET_VIEW``` || View [wiki:TracChangeset repository check-ins] ||
 
 ### Ticket System
-
 || ```TICKET_VIEW``` || View existing [wiki:TracTickets tickets] and perform [wiki:TracQuery ticket queries] ||
 || ```TICKET_CREATE``` || Create new [wiki:TracTickets tickets] ||
 || ```TICKET_APPEND``` || Add comments or attachments to [wiki:TracTickets tickets] ||
@@ -37,7 +34,6 @@ Otherwise, individual privileges can be assigned to users for the various differ
 Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permission.
 
 ### Roadmap
-
 || ```MILESTONE_VIEW``` || View a milestone ||
 || ```MILESTONE_CREATE``` || Create a new milestone ||
 || ```MILESTONE_MODIFY``` || Modify existing milestones ||
@@ -47,7 +43,6 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```ROADMAP_ADMIN``` || to be removed with #3022, replaced by MILESTONE_ADMIN ||
 
 ### Reports
-
 || ```REPORT_VIEW``` || View [wiki:TracReports reports], i.e. the "view tickets" link. ||
 || ```REPORT_SQL_VIEW``` || View the underlying SQL query of a [wiki:TracReports report] ||
 || ```REPORT_CREATE``` || Create new [wiki:TracReports reports] ||
@@ -56,7 +51,6 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```REPORT_ADMIN``` || All ```REPORT_*``` permissions ||
 
 ### Wiki System
-
 || ```WIKI_VIEW``` || View existing [wiki:TracWiki wiki] pages ||
 || ```WIKI_CREATE``` || Create new [wiki:TracWiki wiki] pages ||
 || ```WIKI_MODIFY``` || Change [wiki:TracWiki wiki] pages ||
@@ -64,21 +58,18 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```WIKI_ADMIN``` || All ```WIKI_*``` permissions, plus the management of _readonly_ pages. ||
 
 ### Permissions
-
 || ```PERMISSION_GRANT``` || add/grant a permission ||
 || ```PERMISSION_REVOKE``` || remove/revoke a permission ||
 || ```PERMISSION_ADMIN``` || All ```PERMISSION_*``` permissions ||
 
 
 ### Others
-
 || ```TIMELINE_VIEW``` || View the [wiki:TracTimeline timeline] page ||
 || ```SEARCH_VIEW``` || View and execute [wiki:TracSearch search] queries ||
 || ```CONFIG_VIEW``` || Enables additional pages on _About Trac_ that show the current configuration or the list of installed plugins ||
 || ```EMAIL_VIEW``` || Shows email addresses even if [wiki:0.11/TracIni ```trac show_email_addresses``` configuration option is ```false```] ||
 
 ## Granting Privileges
-
 You grant privileges to users using [wiki:TracAdmin trac-admin]. The current set of privileges can be listed with the following command:
 ```
   $ trac-admin /path/to/projenv permission list
@@ -100,7 +91,6 @@ Or add all privileges:
 ```
 
 ## Permission Groups
-
 There are two built-in groups, "authenticated" and "anonymous".[[BR]]
 Any user who has not logged in is automatically in the "anonymous" group.[[BR]]
 Any user who has logged in is also in the "authenticated" group.[[BR]]
@@ -131,7 +121,6 @@ The following will add _bob'' to the new group called ''beta_testers'' and then 
 ```
 
 ## Removing Permissions
-
 Permissions can be removed using the 'remove' command. For example:
 
 This command will prevent the user _bob_ from deleting reports:
@@ -152,7 +141,6 @@ Or one privilege for all users:
 ```
 
 ## Default Permissions
-
 By default on a new Trac installation, the ```anonymous``` user will have _view_ access to everything in Trac, but will not be able to create or modify anything.
 On the other hand, the ```authenticated``` users will have the permissions to _create and modify tickets and wiki pages_.
 

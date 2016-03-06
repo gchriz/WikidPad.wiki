@@ -1,9 +1,7 @@
 # The Trac Environment
-
 Trac uses a directory structure and a database for storing project data. The directory is referred to as the “environment”.
 
 ## Creating an Environment
-
 A new Trac environment is created using  [wiki:TracAdmin trac-admin]:
 ```
 $ trac-admin /path/to/myproject initenv
@@ -21,7 +19,6 @@ as you're not using the BDB file system. Also, it seems that project names
 with spaces can be problematic for authentication (see [trac:#7163]).''
 
 ## Database Connection Strings
-
 Since version 0.9, Trac supports both [SQLite](http://sqlite.org/) and
 [PostgreSQL](http://www.postgresql.org/) database backends.  Preliminary
 support for [MySQL](http://mysql.com/) was added in 0.10.  The default is
@@ -83,7 +80,6 @@ postgres://user:pass@server/database?schema=yourschemaname
 ```
 
 ### MySQL Connection String
-
 If you want to use MySQL instead, you'll have to use a
 different connection string. For example, to connect to a MySQL
 database on the same machine called ```trac```, that allows access to the
@@ -93,7 +89,6 @@ mysql://johndoe:letmein@localhost:3306/trac
 ```
 
 ## Source Code Repository
-
 You'll first have to provide the _type_ of your repository (e.g. ```svn``` for Subversion,
 which is the default), then the _path_ where the repository is located.
 
@@ -120,7 +115,6 @@ repository_dir = /path/to/your/repository/scope/within/repos
 ```
 
 ## Directory Structure
-
 An environment directory will usually consist of the following files and directories:
 
 * ```README``` - Brief description of the environment.

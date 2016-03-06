@@ -73,7 +73,6 @@ test_six.rows = 30
 _Note: To make entering an option for a ```select``` type field optional, specify a leading ```|``` in the ```fieldname.options``` option._
 
 ### Reports Involving Custom Fields
-
 Custom ticket fields are stored in the ```ticket_custom``` table, not in the ```ticket``` table. So to display the values from custom fields in a report, you will need a join on the 2 tables. Let's use an example with a custom ticket field called ```progress```.
 
 ```sql
@@ -105,7 +104,6 @@ SELECT p.value AS _color_,
 Note in particular the ```LEFT OUTER JOIN``` statement here.
 
 ### Updating the database
-
 As noted above, any tickets created before a custom field has been defined will not have a value for that field. Here's a bit of SQL (tested with SQLite) that you can run directly on the Trac database to set an initial value for custom ticket fields. Inserts the default value of 'None' into a custom field called 'request_source' for all tickets that have no existing value:
 
 ```sql

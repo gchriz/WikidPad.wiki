@@ -1,5 +1,4 @@
 # Installation for Max OS X
-
 There are two sets of installation instructions:
 
 * [InstallMacosxSimple for users]

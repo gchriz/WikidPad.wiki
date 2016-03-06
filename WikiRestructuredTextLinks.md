@@ -1,5 +1,4 @@
 # TracLinks in reStructuredText
-
 This document illustrates how to use the ````..trac::`````` directive in reStructureThe page is written like
 
 ```

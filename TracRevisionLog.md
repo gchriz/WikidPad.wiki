@@ -7,7 +7,6 @@ This will display a list of the most recent changesets in which the
 current path or any other path below it has been modified.
 
 ## The Revision Log Form
-
 It's possible to set the revision at which the revision log should
 start, using the _View log starting at_ field. An empty value
 or a value of _head_ is taken to be the newest changeset. 
@@ -44,7 +43,6 @@ which controls whether the full content of the commit log message
 should be displayed for each change, or only a shortened version of it.
 
 ## The Revision Log Information
-
 For each revision log entry, there are 7 columns shown:
 1. The first column contains a pair of radio buttons and should used 
     for selecting the _old'' and the ''new_ revisions that will be 
@@ -65,7 +63,6 @@ For each revision log entry, there are 7 columns shown:
     
 
 ## Inspecting Changes Between Revisions
-
 The _View changes..._ buttons (placed above and below the list
 of changes, on the left side) will show the set of differences
 corresponding to the aggregated changes starting from the _old_
@@ -82,16 +79,13 @@ Finally, if the two revisions are identical, the corresponding
 changeset will be shown (same effect as clicking on column 5).
 
 ## Alternative Formats
-
 ### The ChangeLog Text
-
 At the bottom of the page, there's a _ChangeLog_ link
 that will show the range of revisions as currently shown,
 but as a simple text, matching the usual conventions for
 ChangeLog files.
 
 ### RSS Support
-
 The revision log also provides a RSS feed to monitor the changes.
 To subscribe to a RSS feed for a file or directory, open its
 revision log in the browser and click the orange 'XML' icon at the bottom

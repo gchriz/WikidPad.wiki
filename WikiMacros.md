@@ -1,5 +1,4 @@
 # Trac Macros
-
 [[PageOutline]]
 
 Trac macros are plugins to extend the Trac engine with custom 'functions' written in Python. A macro inserts dynamic HTML data in any context supporting WikiFormatting.
@@ -12,7 +11,6 @@ Macro calls are enclosed in two _square brackets_. Like Python functions, macros
 Trac macros can also be written as TracPlugins. This gives them some capabilities that macros do not have, such as being able to directly access the HTTP request.
 
 ### Example
-
 A list of 3 most recently changed wiki pages starting with 'Trac':
 
 ```
@@ -23,13 +21,11 @@ Display:
  [[RecentChanges(Trac,3)]]
 
 ## Available Macros
-
 _Note that the following list will only contain the macro documentation if you've not enabled ```-OO``` optimizations, or not set the ```PythonOptimize``` option for [wiki:TracModPython mod_python]._
 
 [[MacroList]]
 
 ## Macros from around the world
-
 The [Trac Hacks](http://trac-hacks.org/) site provides a wide collection of macros and other Trac [TracPlugins plugins] contributed by the Trac community. If you're looking for new macros, or have written one that you'd like to share with the world, please don't hesitate to visit that site.
 
 ## Developing Custom Macros
@@ -39,7 +35,6 @@ For more information about developing macros, see the [wiki:TracDev development 
 
 
 ## Implementation
-
 Here are 2 simple examples on how to create a Macro with [wiki:0.11 Trac 0.11] have a look at source:trunk/sample-plugins/Timestamp.py for an example that shows the difference between old style and new style macros and also source:trunk/wiki-macros/README which provides a little more insight about the transition.
 
 ### Macro without arguments
