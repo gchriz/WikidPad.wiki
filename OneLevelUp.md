@@ -2,7 +2,7 @@
 The feature this plugin implements is part of Wikidpad starting with version 2.1beta10.  
 
 
-[[BR]]
+
 
 ```
 # -*- coding: utf-8 -*-

@@ -10,7 +10,7 @@ There's no support for vector images in WikidPad's internal preview renderer, so
 
 It makes no difference which format you use (SVG, WMF, DXF), as long as your external application supports command line conversion to PNG. For sake of clarity, in the following examples I assume you are using SVG format.
 
-To use, configure the plugin options and insert **[:vector: filename.svg]_' where you want image to be displayed. Select '_[:vector: filename.svg]** text and use toolbar and menu items to launch vector image editor.[[BR]]
+To use, configure the plugin options and insert **[:vector: filename.svg]_' where you want image to be displayed. Select '_[:vector: filename.svg]** text and use toolbar and menu items to launch vector image editor.
 Vector image file _filename.svg'' should be located in ''YourWikiFolder\data\_
 
 ## Requirements
@@ -18,7 +18,7 @@ To use this plugin, you'll need external vector image rasterizer and editor.
 So far, the plugin was tested on Windows XP, with either Inkscape or TpX. Both editors can be used for image rasterization without GUI (command line options).
 
 ### Using with Inkscape
-http://www.inkscape.org/ [[BR]]
+http://www.inkscape.org/ 
 Inkscape is popular heavy-weight vector editor.
 
 Set the plugin options (_Wiki -> Options -> Rasterizer_):
@@ -28,7 +28,7 @@ Set the plugin options (_Wiki -> Options -> Rasterizer_):
 * Path to editor: same as **Path to rasterizer**
 
 ### Using with TpX
-http://tpx.sourceforge.net/ [[BR]]
+http://tpx.sourceforge.net/ 
 TpX is a light-weight vector editor, with support for command line options for image conversion. TpX is much faster then Inkscape, but it has some rough edges.
 * Converted images are often too big, to fix this set  _File -> TpX Settings -> BitmapRes_Default_ to value **4000**
 * When saving, tpx also creates .eps and .pdf files. To disable this set _File -> TpX Settings -> TeXFormat_Deafult'' and ''PdfTexFormat_Default_ to **None**

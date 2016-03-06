@@ -1,5 +1,5 @@
 # Scripts and Plugins for WikidPad
-[[BR]]
+
 # Plugins
 **How to install:** Put the source file into "user_extensions/PluginName.py" in the WikidPad directory and restart WikidPad.
 
@@ -64,7 +64,7 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 * OverlayParser: Demo wiki language parser that doesn't need update each time the default parser changes
 
 
-[[BR]]
+
 # Scripts
 * WikidPadGlobals - the place to customize WikidPad, e.g. the keyboard, extensions or Wiki-syntax. 
 

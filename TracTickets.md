@@ -98,7 +98,7 @@ Possible variables are :
 * **owner** - The person responsible for the ticket
 * **cc** - The list of emails for notifying about the ticket change
 
-**Example:** _/trac/newticket?summary=Compile%20Error&version=1.0&component=gui_[[BR]]
+**Example:** _/trac/newticket?summary=Compile%20Error&version=1.0&component=gui_
 
 ----
 See also:  TracGuide, TracWiki, TracTicketsCustomFields, TracNotification, TracReports, TracQuery

@@ -3,7 +3,7 @@ Not every user has a graphic environment with a mouse or other pointing device. 
 
 Trac supports accessibility keys for the most common operations. On Windows and Linux platforms, press any of the keys listed below in combination with the ```<Alt>``` key; on a Mac, use the ```<ctrl>``` key instead.
 
-_Note that when using Internet Explorer on Windows, you need to hit ```<Enter>``` after having used the access key._[[BR]]
+_Note that when using Internet Explorer on Windows, you need to hit ```<Enter>``` after having used the access key._
 _Note that when using Firefox 2.0 on Windows, you need to hit ```<Shift> + <Alt> + <Key>```._
 
 ## Global Access Keys

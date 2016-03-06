@@ -299,20 +299,20 @@ Now you should be able to use sqlite.
 
 
 # Those instructions below worked very well, but you may want to do this as well
-**To fix problem of Command-Q being overloaded to take you to the homepage instead of quitting.**[[BR]]
+**To fix problem of Command-Q being overloaded to take you to the homepage instead of quitting.**
 Using TextEdit, modify extensions/KeyBindings.py. Change GoHome to be Ctrl-Shift-H.
 
-**To create a double clickable app to launch wikidpad**[[BR]]
-Using TextEdit create a file called wikidpad.sh that contains these three lines (assuming you put your wikidpad folder in <your user directory>/bin:)[[BR]]
-#!/bin/sh[[BR]]
-cd ~/bin/WikidPad1.9beta8/[[BR]]
-python WikidPad.py[[BR]]
+**To create a double clickable app to launch wikidpad**
+Using TextEdit create a file called wikidpad.sh that contains these three lines (assuming you put your wikidpad folder in <your user directory>/bin:)
+#!/bin/sh
+cd ~/bin/WikidPad1.9beta8/
+python WikidPad.py
 
-[Here you may have to launch Terminal.app, navigate to the directory containing wikipad.sh, and enter this:[[BR]]
-chmod a+x wikdpad.sh[[BR]]
+[Here you may have to launch Terminal.app, navigate to the directory containing wikipad.sh, and enter this:
+chmod a+x wikdpad.sh
 This makes that file executable in unix.]
 
-Using automator, create a two step process.[[BR]]
+Using automator, create a two step process.
 1. First, click on Finder in the far left and choose Get Specified Finder Items and locate your wikipad.sh file
 1. Your second step is to click Finder, then Open Finder Items as the action, and choose Terminal.app as the Open with program. (Terminal.app is located in /Applications/utilities
 1. Now that you have those two steps on the right side of Automator, choose Save As... and choose type Application. Now you have an app with which to launch wikidpad.

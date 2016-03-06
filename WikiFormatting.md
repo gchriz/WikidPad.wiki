@@ -62,11 +62,11 @@ A new text paragraph is created whenever two blocks of text are separated by one
 
 A forced line break can also be inserted, using:
 ```
-Line 1[[BR]]Line 2
+Line 1Line 2
 ```
 Display:
 
-Line 1[[BR]]Line 2
+Line 1Line 2
 
 
 ## Lists

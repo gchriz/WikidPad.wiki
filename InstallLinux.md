@@ -1,4 +1,6 @@
-[[PageOutline]]
+
+@@Trac's PageOutline isn't implemented yet.@@
+
 # WikidPad on Linux
 Wikidpad runs well under Linux. You will need to make sure Python and the wxpython packages are installed (these will be provided by your distribution - see below e.g. for ubuntu). Then, download the WikidPad source and stick it in your favourite directory. From this directory, start WikidPad with 
 ```
@@ -6,7 +8,7 @@ python WikidPad.py
 ```
 A WikidPad icon can be found in the _WikidPad/icons_ directory.
 
-[[BR]]
+
 See also the tips and experiences reported in the following sections (some of which may be out of date).
 
 ### Simple Script for a WikidPad launcher
@@ -39,11 +41,11 @@ v2.2beta03 and higher have support for using webkit to render the internal HTML 
 
 Once installed you should be able to select Webkit as the preview renderer in the HTML preview/export option panel.
 
-[[BR]]
+
 ### Integrated Instructions for Ubuntu
 For Ubuntu users that would prefer a more integrated installation of WikidPad into the terminal, nautilus actions, and Unity that behaves as expected and better then the simple script above, see the instructions at https://github.com/brianclements/wikidpad-utils.
 
-[[BR]]
+
 ## Log of experiences
 ### WikidPad 2.x on Ubuntu
 On ubuntu lucid and maverick, all you need are the wxpython and wxtools packages available from the [synaptic package manager](https://help.ubuntu.com/community/SynapticHowto) (which will usually already be installed). Then WikidPad 2.x will run perfectly. On lucid, it is worth checking you get wx version 2.8.11, as some annoying bugs were fixed in that version - if the default package is older, there is a PPA linked from the wxPython webpage as far as I recall. 

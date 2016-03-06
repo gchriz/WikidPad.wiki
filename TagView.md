@@ -7,7 +7,7 @@ The functions and plugins below, assume that you use WikidPadAttributes [tag:tag
 
 Copy the code below into a file called Tags.py in your UserExtensionsFolder. 
 
-_20090228: minor adjustments made by wwwald for compatibility with WikidPad 2.0 alpha versions.''[[BR]]''Note: this version also incorporates the code to avoid having to edit WikidPadHooks.py, mentioned near the bottom of this page._
+_20090228: minor adjustments made by wwwald for compatibility with WikidPad 2.0 alpha versions.''''Note: this version also incorporates the code to avoid having to edit WikidPadHooks.py, mentioned near the bottom of this page._
 
 ```
 """ Tags.py

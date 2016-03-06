@@ -2,10 +2,10 @@
 _by alessandro orsi, version 1.1 - license GPL_
 
 
-[[BR]]
+
 **NOTE:** This is version _two_ of the Insert Symbols plugin, and it's compatible only with Wikidpad 2.0 and above. If you are still using Wikidpad 1.9, download the old Insert Symbols plugin from [InsertSymbols here]
-[[BR]]
-[[BR]]
+
+
 
 This plugin displays a window with a list of symbols. Double-clicking any of them will insert the symbol at the current cursor position in the Wikidpad editor.
 
@@ -15,7 +15,7 @@ The symbols window can be moved and resized. Wikidpad will remember its size and
 
 
 
-[[BR]]
+
 ## Options
 The InsertSymbols2 plugin options are accessed by opening Wikidpad Options dialog and selecting _Insert Symbols'' under ''Plugins options_.
 
@@ -31,7 +31,7 @@ If you want the symbols window to close only when closing the window or pressing
 
 
 
-[[BR]]
+
 ## Keyboard navigation and shortcuts
 _Ctrl-Alt-I _ will open the window with the list of symbols or switch the focus to it when it's pinned
 
@@ -42,14 +42,14 @@ _Enter_ will insert the currently selected symbol in Wikidpad's editor
 _Esc_ will close the window without inserting any symbol
 
 
-[[BR]]
+
 **Note:** to define a different shortcut for opening the symbols window create, if it doesn't exist already, the file _KeyBindings.py'' in your ''user_extensions_ folder and add the line:
 
 InsertSymbols="Alt-I"  **<--** substitute Alt-I with the shortcut you want to assign to Insert Symbols
 
 
 
-[[BR]]
+
 ## Installing and upgrading
 If you are installing the plugin for the first time, copy the file InsertSymbols2.py to the _user_extensions_ folder and restart Wikidpad.
 
@@ -67,12 +67,12 @@ If you are upgrading from pre-1.0 versions:
 * restart Wikidpad
 
 
-[[BR]]
+
 ## Known bugs
 On Linux, after inserting a symbol when the symbols window is pinned or is kept open with a modifier key, the focus won't switch to the editor but will stay on the symbols window.
 
 
-[[BR]]
+
 ## Changelog
 **v1.1** - 12 Mar 2011
 

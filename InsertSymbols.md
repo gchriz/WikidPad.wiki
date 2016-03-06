@@ -16,7 +16,7 @@ _InsertSymbols.cfg_ is a text configuration file where you can modify the size o
 
 _InsertSymbols.dat_ is a binary file (a Python pickled list), and contains the current list of symbols. If you delete it, it will be recreated  with a standard list of symbols the next  time the plugin is called.
 
-[[BR]]
+
 
 ## Keyboard navigation
 _Ctrl-Alt-I _ will open the window with the list of symbols
@@ -32,7 +32,7 @@ _Tab_ will cycle through the controls in the Edit Symbols window
 _Alt-E_ will open the menu in the Symbols window
 
 
-[[BR]]
+
 ## Installing and upgrading
 The plugin should work with Wikidpad 1.9 to Wikidpad  2.1betas
 
@@ -43,7 +43,7 @@ To upgrade replace the old InsertSymbols.py with the new one and restart Wikidpa
 **(!)**  If you customized the list of symbols contained at the beginning of the InsertSymbols.py file in v0.2, copy it somewhere before upgrading to v0.3
 
 
-[[BR]]
+
 ## Changelog
 **v0.3.3** - 31 Jan 2011
 

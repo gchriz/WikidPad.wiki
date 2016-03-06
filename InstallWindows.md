@@ -1,5 +1,5 @@
 # Run Wikidpad From Source On Windows
-[[BR]]
+
 
 
 ## What you will need
@@ -16,19 +16,19 @@ The version of each package above is not mandatory, they are the ones that the b
 Of course you will also need:
 
 * **Wikidpad source code**, download from [here](http://wikidpad.sourceforge.net/)
-[[BR]]
+
 
 ## Install
 To make the examples easier, we'll suppose that:
-[[BR]]
+
 
  - Python is installed in _C:\Python_
 
  - Wikidpad source code has been unpacked in _C:\Wikidpad_
 
 Replace the paths above with the corresponding ones in your computer.
-[[BR]]
-[[BR]]
+
+
 
 1. Install Python and wxPython 
 
@@ -36,10 +36,10 @@ Replace the paths above with the corresponding ones in your computer.
 
 1. In _C:\Python\Lib\site-packages'' create a new file named ''Wikidpad_lib.pth''. Open the file with a text editor and add a line with the path to Wikidpad ''lib'' folder, in our example: ''C:\Wikidpad\lib_
 
-1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set'', find the line that starts with ''Path''[[BR]][[BR]]**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file ''WikidPadStarter.py_ thus:[[BR]][[BR]]Find, around line 22:[[BR]][[BR]]`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}[[BR]][[BR]]And just before this line add:[[BR]][[BR]]{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
+1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set'', find the line that starts with ''Path''**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file ''WikidPadStarter.py_ thus:Find, around line 22:`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}And just before this line add:{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
 
 1. If you want to use Internet Explorer as a preview renderer, install _Comtypes_
-[[BR]]
+
 
 ## Associate .wiki extension
 To associate the .wiki extension with Wikidpad, so that your wikis open automatically in Wikidpad when you double-click on them:
@@ -64,7 +64,7 @@ To associate the .wiki extension with Wikidpad, so that your wikis open automati
 
 Now every time you double click on a file with .wiki extension it will open automatically with Wikidpad.
 
-[[BR]]
+
 **NOTE:** these instructions have been tested with a system running Windows XP SP2. In Vista and Windows7 there will probably be some difference. If you own one of those systems, please, feel free to update this page.
 
 

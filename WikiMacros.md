@@ -1,5 +1,7 @@
 # Trac Macros
-[[PageOutline]]
+
+@@Trac's PageOutline isn't implemented yet.@@
+
 
 Trac macros are plugins to extend the Trac engine with custom 'functions' written in Python. A macro inserts dynamic HTML data in any context supporting WikiFormatting.
 

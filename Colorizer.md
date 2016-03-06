@@ -79,7 +79,7 @@ def CreateMyFileName(entryname,wiki):
   return fname
 ```
 will allow it to run on other unix based os' (they don't use windows backslashes)
-[[BR]]
+
 
 Also you may want to use base64 to encode the images as it'll do away with the need for extra files.
 

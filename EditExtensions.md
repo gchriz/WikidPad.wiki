@@ -1,9 +1,9 @@
-[[BR]]
+
 
 # NOTE
 If you don't need all the functions in this plugin, consider using the newer and more user-friendly EditExtensionsRevamp
 
-[[BR]][[BR]]
+
 
 ## Edit Extensions plugin for WikidPad
 By alessandro orsi, license GPL, version 0.4

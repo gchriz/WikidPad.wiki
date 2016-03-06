@@ -1,8 +1,8 @@
 # MathJax Plugin
-[[BR]]
+
 This plugin provides seamless Latex support for WikidPad. Latex equations are beautifully rendered using the [MathJax](http://www.mathjax.org/) engine.
 
-[[BR]]
+
 ## Installation
 * This plugin requires WikidPad version **2.2beta03** or higher. Recent versions of the plugin require even newer versions of WikidPad - check the changelog below.
 
@@ -15,7 +15,7 @@ This plugin provides seamless Latex support for WikidPad. Latex equations are be
 * After restarting WikidPad, the WikidPad Options dialog should now have a _MathJax'' entry under ''Plugin options_. Go to this page and enter the full path of your MathJax directory.
 
 
-[[BR]]
+
 ## How to use
 Latex rendering in the previewer is enabled by turning on the plugin (_Enable MathJax_) on the Options page.
 
@@ -46,7 +46,7 @@ These changes ensure you can enter most Latex formulas as usual.
 * The Webkit renderer allows zooming by holding down CTRL and using the mouse scrollwheel.
 
 
-[[BR]]
+
 ## An Example
 ```
 A well-known formula: $$\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
@@ -67,7 +67,7 @@ Here are a couple of different ways $$\sqrt{3x-1}+(1+x)^2$$ to have equations \(
 ```
 
 
-[[BR]]
+
 ## Changelog
 1.0         Initial release
 
