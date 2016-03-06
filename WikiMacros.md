@@ -21,7 +21,7 @@ Display:
  [[RecentChanges(Trac,3)]]
 
 ## Available Macros
-_Note that the following list will only contain the macro documentation if you've not enabled ```-OO``` optimizations, or not set the ```PythonOptimize``` option for [wiki:TracModPython mod_python]._
+_Note that the following list will only contain the macro documentation if you've not enabled ```-OO``` optimizations, or not set the ```PythonOptimize``` option for [mod_python](TracModPython)._
 
 [[MacroList]]
 
@@ -31,11 +31,11 @@ The [Trac Hacks](http://trac-hacks.org/) site provides a wide collection of macr
 ## Developing Custom Macros
 Macros, like Trac itself, are written in the [Python programming language](http://python.org/).
 
-For more information about developing macros, see the [wiki:TracDev development resources] on the main project site.
+For more information about developing macros, see the [development resources](TracDev) on the main project site.
 
 
 ## Implementation
-Here are 2 simple examples on how to create a Macro with [wiki:0.11 Trac 0.11] have a look at source:trunk/sample-plugins/Timestamp.py for an example that shows the difference between old style and new style macros and also source:trunk/wiki-macros/README which provides a little more insight about the transition.
+Here are 2 simple examples on how to create a Macro with [Trac 0.11](0.11) have a look at source:trunk/sample-plugins/Timestamp.py for an example that shows the difference between old style and new style macros and also source:trunk/wiki-macros/README which provides a little more insight about the transition.
 
 ### Macro without arguments
 It should be saved as ```TimeStamp.py``` as Trac will use the module name as the Macro name

@@ -1,9 +1,9 @@
 # Trac and mod_python
 [[TracGuideToc]]
 
-Trac supports [mod_python](http://www.modpython.org/), which speeds up Trac's response times considerably, especially compared to [TracCgi CGI], and permits use of many Apache features not possible with [wiki:TracStandalone tracd]/mod_proxy.
+Trac supports [mod_python](http://www.modpython.org/), which speeds up Trac's response times considerably, especially compared to [TracCgi CGI], and permits use of many Apache features not possible with [tracd](TracStandalone)/mod_proxy.
 
-These instructions are for Apache 2; if you are still using Apache 1.3, you may have some luck with [wiki:TracModPython2.7 TracModPython2.7].
+These instructions are for Apache 2; if you are still using Apache 1.3, you may have some luck with [TracModPython2.7](TracModPython2.7).
 
 ## Simple configuration
 If you just installed mod_python, you may have to add a line to load the module in the Apache configuration:
@@ -63,7 +63,7 @@ The options available are
 ```
 
 ### Configuring Authentication
-Creating password files and configuring authentication works similar to the process for [wiki:TracCgi#AddingAuthentication CGI]:
+Creating password files and configuring authentication works similar to the process for [CGI](TracCgi#AddingAuthentication):
 ```xml
 <Location /projects/myproject/login>
   AuthType Basic

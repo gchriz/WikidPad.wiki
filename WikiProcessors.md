@@ -1,7 +1,7 @@
 # Wiki Processors
 Processors are WikiMacros designed to provide alternative markup formats for the [TracWiki Wiki engine]. Processors can be thought of as _macro functions to process user-edited text_. 
 
-The Wiki engine uses processors to allow using [wiki:WikiRestructuredText Restructured Text], [wiki:WikiHtml raw HTML] and [textile](http://www.textism.com/tools/textile/) in any Wiki text throughout Trac.
+The Wiki engine uses processors to allow using [Restructured Text](WikiRestructuredText), [raw HTML](WikiHtml) and [textile](http://www.textism.com/tools/textile/) in any Wiki text throughout Trac.
 
 
 ## Using Processors
@@ -81,7 +81,7 @@ The following processors are included in the Trac distribution:
 * **comment** -- Do not process the text in this section (i.e. contents exist only in the plain text - not in the rendered page).
 
 ### Code Highlighting Support
-Trac includes processors to provide inline [wiki:TracSyntaxColoring syntax highlighting] for the following languages:
+Trac includes processors to provide inline [syntax highlighting](TracSyntaxColoring) for the following languages:
 * **c** -- C
 * **cpp** -- C++
 * **python** -- Python

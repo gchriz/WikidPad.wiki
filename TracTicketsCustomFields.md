@@ -2,7 +2,7 @@
 Trac supports adding custom, user-defined fields to the ticket module. Using custom fields, you can add typed, site-specific properties to tickets.
 
 ## Configuration
-Configuring custom ticket fields is done in the [wiki:TracIni trac.ini] file. All field definitions should be under a section named ```[ticket-custom]```.
+Configuring custom ticket fields is done in the [trac.ini](TracIni) file. All field definitions should be under a section named ```[ticket-custom]```.
 
 The syntax of each field definition is:
 ```

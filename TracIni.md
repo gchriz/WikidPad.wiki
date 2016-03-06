@@ -35,9 +35,9 @@ trac.ticket.report.ReportModule = disabled
 webadmin.* = enabled
 ```
 
-The first option tells Trac to disable the [wiki:TracReports report module]. The second option instructs Trac to enable all components in the ```webadmin``` package. Note that the trailing wildcard is required for module/package matching.
+The first option tells Trac to disable the [report module](TracReports). The second option instructs Trac to enable all components in the ```webadmin``` package. Note that the trailing wildcard is required for module/package matching.
 
-See the _Plugins'' page on ''About Trac_ to get the list of active components (requires ```CONFIG_VIEW``` [wiki:TracPermissions permissions].)
+See the _Plugins'' page on ''About Trac_ to get the list of active components (requires ```CONFIG_VIEW``` [permissions](TracPermissions).)
 
 See also: TracPlugins
 

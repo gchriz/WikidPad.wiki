@@ -193,7 +193,7 @@ Display:
 ||Cell 4||Cell 5||Cell 6||
 
 Note that more complex tables can be created using
-[wiki:WikiRestructuredText#BiggerReSTExample reStructuredText].
+[reStructuredText](WikiRestructuredText#BiggerReSTExample).
 
 
 ## Links
@@ -212,13 +212,13 @@ Links can be given a more descriptive title by writing the link followed by a sp
 Example:
 ```
 * [Edgewall Software](http://www.edgewall.com/)
-* [wiki:TitleIndex Title Index]
+* [Title Index](TitleIndex)
 * [wiki:ISO9000]
 ```
 
 Display:
 * [Edgewall Software](http://www.edgewall.com/)
-* [wiki:TitleIndex Title Index]
+* [Title Index](TitleIndex)
 * [wiki:ISO9000]
 
 ## Trac Links
@@ -286,7 +286,7 @@ See WikiMacros for more information, and a list of installed macros.
 
 ## Processors
 Trac supports alternative markup formats using WikiProcessors. For example, processors are used to write pages in 
-[wiki:WikiRestructuredText reStructuredText] or [wiki:WikiHtml HTML]. 
+[reStructuredText](WikiRestructuredText) or [HTML](WikiHtml). 
 
 Example 1:
 ```html

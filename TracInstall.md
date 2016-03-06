@@ -62,17 +62,17 @@ _Note: Users of Mac OS X please take care; the Apple-supplied SQLite contains ad
 * [Apache](http://httpd.apache.org/) with [mod_python 3.1.3+](http://www.modpython.org/) (see TracModPython)
   * When installing mod_python the development versions of Python and Apache are required (actually the libraries and header files)
 
-For those stuck with Apache 1.3, it is also possible to get Trac working with [mod_python 2.7](http://www.modpython.org/) (see [wiki:TracModPython2.7 TracModPython2.7]). This guide hasn't been updated since 0.84, so it may or may not work.
+For those stuck with Apache 1.3, it is also possible to get Trac working with [mod_python 2.7](http://www.modpython.org/) (see [TracModPython2.7](TracModPython2.7)). This guide hasn't been updated since 0.84, so it may or may not work.
 
 #### Other Python Utilities
 * [docutils](http://docutils.sourceforge.net/), version >= 0.3.9 for WikiRestructuredText.
-* [Pygments](http://pygments.pocoo.org) for [wiki:TracSyntaxColoring syntax highlighting], also [SilverCity](http://silvercity.sourceforge.net/) and/or [Enscript](http://gnu.org/software/enscript/enscript.html) may still be used.
+* [Pygments](http://pygments.pocoo.org) for [syntax highlighting](TracSyntaxColoring), also [SilverCity](http://silvercity.sourceforge.net/) and/or [Enscript](http://gnu.org/software/enscript/enscript.html) may still be used.
   * Note that SilverCity 0.9.6 has a [bug](http://sourceforge.net/tracker/index.php?func=detail&aid=1424436&group_id=45693&atid=443739) that breaks Python syntax highlighting in Trac. Until an update is made available, we recommend using version 0.9.5.
 * [pytz](http://pytz.sf.net) to get a complete list of time zones, otherwise Trac will fall back on a shorter list from an internal time zone implementation.
 
 **Attention**: The various available versions of these dependencies are not necessarily interchangable, so please pay attention to the version numbers above. If you are having trouble getting Trac to work please double-check all the dependencies before asking for help on the MailingList or IrcChannel.
 
-Please refer to the documentation of these packages to find out how they are best installed. In addition, most of the [wiki:TracInstallPlatforms platform-specific instructions] also describe the installation of the dependencies. Keep in mind however that the information there _probably concern older versions of Trac than the one you're installing_ (there are even some pages that are still talking about Trac 0.8!).
+Please refer to the documentation of these packages to find out how they are best installed. In addition, most of the [platform-specific instructions](TracInstallPlatforms) also describe the installation of the dependencies. Keep in mind however that the information there _probably concern older versions of Trac than the one you're installing_ (there are even some pages that are still talking about Trac 0.8!).
 
 ## Installing Trac
 One way to install Trac is using ```setuptools```.
@@ -92,7 +92,7 @@ _Note: you'll need root permissions or equivalent for this step._
 This will byte-compile the python source code and install it as an .egg file or folder in the ```site-packages``` directory
 of your Python installation. The .egg will also contain all other resources needed by standard Trac, such as htdocs and templates.
 
-The script will also install the [wiki:TracAdmin trac-admin] command-line tool, used to create and maintain [wiki:TracEnvironment project environments], as well as the [wiki:TracStandalone tracd] standalone server.
+The script will also install the [trac-admin](TracAdmin) command-line tool, used to create and maintain [project environments](TracEnvironment), as well as the [tracd](TracStandalone) standalone server.
 
 ### Advanced Options
 To install Trac to a custom location, or find out about other advanced installation options, run:
@@ -114,14 +114,14 @@ easy_install --prefix=/usr/local --install-dir=/Library/Python/2.5/site-packages
 The above will place your ```tracd``` and ```trac-admin``` commands into ```/usr/local/bin``` and will install the Trac libraries and dependencies into ```/Library/Python/2.5/site-packages```, which is Apple's preferred location for third-party Python application installations.
 
 ## Creating a Project Environment
-A [wiki:TracEnvironment Trac environment] is the backend storage where Trac stores information like wiki pages, tickets, reports, settings, etc. An environment is basically a directory that contains a human-readable configuration file and various other files and directories.
+A [Trac environment](TracEnvironment) is the backend storage where Trac stores information like wiki pages, tickets, reports, settings, etc. An environment is basically a directory that contains a human-readable configuration file and various other files and directories.
 
-A new environment is created using [wiki:TracAdmin trac-admin]:
+A new environment is created using [trac-admin](TracAdmin):
 ```
 $ trac-admin /path/to/myproject initenv
 ```
 
-[wiki:TracAdmin trac-admin] will prompt you for the information it needs to create the environment, such as the name of the project, the type and the path to an existing [wiki:TracEnvironment#SourceCodeRepository source code repository], the [wiki:TracEnvironment#DatabaseConnectionStrings database connection string], and so on. If you're not sure what to specify for one of these options, just leave it blank to use the default value. The database connection string in particular will always work as long as you have SQLite installed. Leaving the path to the source code repository empty will disable any functionality related to version control, but you can always add that back when the basic system is running.
+[trac-admin](TracAdmin) will prompt you for the information it needs to create the environment, such as the name of the project, the type and the path to an existing [source code repository](TracEnvironment#SourceCodeRepository), the [database connection string](TracEnvironment#DatabaseConnectionStrings), and so on. If you're not sure what to specify for one of these options, just leave it blank to use the default value. The database connection string in particular will always work as long as you have SQLite installed. Leaving the path to the source code repository empty will disable any functionality related to version control, but you can always add that back when the basic system is running.
 
 Also note that the values you specify here can be changed later by directly editing the [wiki:TracIni] configuration file.
 
@@ -131,7 +131,7 @@ _Note: The user account under which the web server runs will require write permi
 
 
 ## Running the Standalone Server
-After having created a Trac environment, you can easily try the web interface by running the standalone server [wiki:TracStandalone tracd]:
+After having created a Trac environment, you can easily try the web interface by running the standalone server [tracd](TracStandalone):
 ```
 $ tracd --port 8000 /path/to/myproject
 ```
@@ -143,12 +143,12 @@ $ tracd -s --port 8000 /path/to/myproject
 
 
 ## Running Trac on a Web Server
-Trac provides three options for connecting to a "real" web server: [wiki:TracCgi CGI], [wiki:TracFastCgi FastCGI] and [wiki:TracModPython mod_python]. For decent performance, it is recommended that you use either FastCGI or mod_python.
+Trac provides three options for connecting to a "real" web server: [CGI](TracCgi), [FastCGI](TracFastCgi) and [mod_python](TracModPython). For decent performance, it is recommended that you use either FastCGI or mod_python.
 
-If you're not afraid of running development code, you can also try running Trac on [wiki:TracModWSGI mod_wsgi]. This should deliver even better performance than mod_python, but the module is not considered stable just yet.
+If you're not afraid of running development code, you can also try running Trac on [mod_wsgi](TracModWSGI). This should deliver even better performance than mod_python, but the module is not considered stable just yet.
 
 ## Configuring Authentication
-The process of adding, removing, and configuring user accounts for authentication depends on the specific way you run Trac. The basic procedure is described in the [wiki:TracCgi#AddingAuthentication "Adding Authentication"] section on the TracCgi page. To learn how to setup authentication for the frontend you're using, please refer to one of the following pages:
+The process of adding, removing, and configuring user accounts for authentication depends on the specific way you run Trac. The basic procedure is described in the ["Adding Authentication"](TracCgi#AddingAuthentication) section on the TracCgi page. To learn how to setup authentication for the frontend you're using, please refer to one of the following pages:
 
 * TracStandalone if you use the standalone server, ```tracd```.
 * TracCgi if you use the CGI or FastCGI methods.
@@ -160,11 +160,11 @@ The process of adding, removing, and configuring user accounts for authenticatio
 ## Using Trac
 Once you have your Trac site up and running, you should be able to browse your subversion repository, create tickets, view the timeline, etc.
 
-Keep in mind that anonymous (not logged in) users can by default access most but not all of the features. You will need to configure authentication and grant additional [wiki:TracPermissions permissions] to authenticated users to see the full set of features.
+Keep in mind that anonymous (not logged in) users can by default access most but not all of the features. You will need to configure authentication and grant additional [permissions](TracPermissions) to authenticated users to see the full set of features.
 
 _ Enjoy! _
 
-[wiki:TracTeam The Trac Team]
+[The Trac Team](TracTeam)
 
 ----
 See also:  TracGuide, TracCgi, TracFastCgi, TracModPython, [wiki:TracModWSGI], TracUpgrade, TracPermissions

@@ -16,7 +16,7 @@ Please put new plugins here, because if a plugin is new is much more relevant as
  
 ## Alphabetized
 * AddToBlacklist: Add words to the wiki blacklist with a single keystroke.
-* [wiki:Anchorify Anchorify]: Select any text, press Ctrl-Shift-Z and it will be surrounded with <a href=""></a> HTML tags.
+* [Anchorify](Anchorify): Select any text, press Ctrl-Shift-Z and it will be surrounded with <a href=""></a> HTML tags.
 * AutoEval: Automatically evals the page when opened if marked with autoeval property.
 * BloggerExtension: The Blogger extends the Wikidpad personal wiki to allow creating a simple daily blog entry.
 * CalendarControl: The Calendar Control plug-in provides blog-like date navigation for wikidPad wikis.
@@ -27,7 +27,7 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 * DateFormat : a sample date format used to automatically log my entries.
 * EditExtensions : Add some edit functionality to Wikidpad
 * EmacsStyleKeybindings: Emacs-style keyboard shortcuts for editing.
-* [wiki:EditExtensionsRevamp Edit Extensions Revamp]: A slimmer popup-menu revamp of the [EditExtensions] plugin
+* [Edit Extensions Revamp](EditExtensionsRevamp): A slimmer popup-menu revamp of the [EditExtensions] plugin
 * FileFindIns: Insertion script to insert links to files or images on disk
 * FormatTable: A simple script that allows quick formating of tables within Wikidpad 
 * GrepSearch; Enables searching wikiPad data using grep from within Wikidpad
@@ -45,7 +45,7 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 * [wiki:PasteHTML]: Add the ability to paste formated text directly into Wikidpad
 * PrettyCode : Syntax highlighting for many languages using [Pygments](http://pygments.org/). Done by user sweinst2000 
 * [wiki:Pic2Plot]: Renders PIC graphic language images
-* [wiki:Rasterizer Rasterizer]: display vector image files in HTML preview
+* [Rasterizer](Rasterizer): display vector image files in HTML preview
 * ReversedHeadings: Plugin reverses size of headings so + is smallest
 * SimpleSpoilers: Adds minimal javascript to exported wikis that make portions of a page hidden until a button is pressed.
 * SubpageCreate: Press CTRL-ALT-S to insert a link to a subpage of the current page.

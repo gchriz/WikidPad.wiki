@@ -28,7 +28,7 @@ $ python setup.py bdist_egg
 
 Then you will have a *.egg file. Examine the output of running python to find where this was created.
 
-Once you have the plugin archive, you need to copy it into the ```plugins``` directory of the [wiki:TracEnvironment project environment]. Also, make sure that the web server has sufficient permissions to read the plugin egg.
+Once you have the plugin archive, you need to copy it into the ```plugins``` directory of the [project environment](TracEnvironment). Also, make sure that the web server has sufficient permissions to read the plugin egg.
 
 To uninstall a plugin installed this way, remove the egg from ```plugins``` directory and restart web server.
 
@@ -64,7 +64,7 @@ easy_install http://svn.edgewall.com/repos/trac/sandbox/spam-filter
 ```
 
 #### Enabling the plugin
-Unlike plugins installed per-environment, you'll have to explicitly enable globally installed plugins via [wiki:TracIni trac.ini]. This is done in the ```[components]``` section of the configuration file, for example:
+Unlike plugins installed per-environment, you'll have to explicitly enable globally installed plugins via [trac.ini](TracIni). This is done in the ```[components]``` section of the configuration file, for example:
 ```
 [components]
 tracspamfilter.* = enabled
@@ -96,7 +96,7 @@ To do this from the Apache configuration, use the ```SetEnv``` directive as foll
 SetEnv PYTHON_EGG_CACHE /path/to/dir
 ```
 
-This works whether you are using the [wiki:TracCgi CGI] or the [wiki:TracModPython mod_python] front-end. Put this directive next to where you set the path to the [wiki:TracEnvironment Trac environment], i.e. in the same ```<Location>``` block.
+This works whether you are using the [CGI](TracCgi) or the [mod_python](TracModPython) front-end. Put this directive next to where you set the path to the [Trac environment](TracEnvironment), i.e. in the same ```<Location>``` block.
 
 For example (for CGI):
 ```
@@ -117,9 +117,9 @@ or (for mod_python):
 
  _Note: this requires the ```mod_env``` module_
 
-For [wiki:TracFastCgi FastCGI], you'll need to ```-initial-env``` option, or whatever is provided by your web server for setting environment variables. 
+For [FastCGI](TracFastCgi), you'll need to ```-initial-env``` option, or whatever is provided by your web server for setting environment variables. 
 
- ''Note: that if you already use -initial-env to set the project directory for either a single project or parent you will need to add atleast one environment variable inside trac.fcgi as expressed in the example on [wiki:TracFastCgi TracFastCgi].
+ ''Note: that if you already use -initial-env to set the project directory for either a single project or parent you will need to add atleast one environment variable inside trac.fcgi as expressed in the example on [TracFastCgi](TracFastCgi).
 
 ### About hook scripts
 If you have set up some subversion hook scripts that call the Trac engine - such as the post-commit hook script provided in the ```/contrib``` directory - make sure you define the ```PYTHON_EGG_CACHE``` environment variable within these scripts as well.
@@ -148,7 +148,7 @@ If you install a plugin globally (i.e. _not_ inside the ```plugins``` directory 
 Trac must be able to read the file. 
 
 ### Check the log files
-Enable [wiki:TracLogging logging] and set the log level to ```DEBUG```, then watch the log file for messages about loading plugins.
+Enable [logging](TracLogging) and set the log level to ```DEBUG```, then watch the log file for messages about loading plugins.
 
 ### Verify you have proper permissions
 Some plugins require you have special permissions in order to use them. WebAdmin, for example, requires the user to have TRAC_ADMIN permissions for it to show up on the navigation bar.

@@ -27,5 +27,5 @@ There are a number of ways to set up your WikidPad wiki, for particular work tas
 * Website Management tool(?)
 * Writing documentation (?)
 
-Also, see the [wiki:ExampleApplications list of example applications] for WikidPad.
+Also, see the [list of example applications](ExampleApplications) for WikidPad.
 

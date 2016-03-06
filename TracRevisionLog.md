@@ -46,8 +46,8 @@ should be displayed for each change, or only a shortened version of it.
 For each revision log entry, there are 7 columns shown:
 1. The first column contains a pair of radio buttons and should used 
     for selecting the _old'' and the ''new_ revisions that will be 
-    used for [wiki:TracRevisionLog#viewingtheactualchanges viewing the actual changes].
-1. A color code (similar to the one used for the [wiki:TracChangeset#ChangesetHeader changesets]) 
+    used for [viewing the actual changes](TracRevisionLog#viewingtheactualchanges).
+1. A color code (similar to the one used for the [changesets](TracChangeset#ChangesetHeader)) 
     indicating kind of change.
     Clicking on this column refreshes the revision log so that it restarts
     with this change.

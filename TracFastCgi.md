@@ -1,5 +1,5 @@
 # Trac with FastCGI
-Since version 0.9, Trac supports being run through the [FastCGI](http://www.fastcgi.com/) interface. Like [wiki:TracModPython mod_python], this allows Trac to remain resident, and is faster than external CGI interfaces which must start a new process for each request. However, unlike mod_python, it is able to support [SuEXEC](http://httpd.apache.org/docs/suexec.html). Additionally, it is supported by much wider variety of web servers.
+Since version 0.9, Trac supports being run through the [FastCGI](http://www.fastcgi.com/) interface. Like [mod_python](TracModPython), this allows Trac to remain resident, and is faster than external CGI interfaces which must start a new process for each request. However, unlike mod_python, it is able to support [SuEXEC](http://httpd.apache.org/docs/suexec.html). Additionally, it is supported by much wider variety of web servers.
 
 ```html
 <p style="background: #fdc; border: 2px solid #d00; font-style: italic; padding: 0 .5em; margin: 1em 0;">
@@ -242,7 +242,7 @@ fastcgi.server = ("/trac" =>
 ```
 For details about languages specification see TracFaq question 2.13.
 
-Other important information like [this updated TracInstall page](http://trac.lighttpd.net/trac/wiki/TracInstall), [wiki:TracCgi#MappingStaticResources and this] are useful for non-fastcgi specific installation aspects.
+Other important information like [this updated TracInstall page](http://trac.lighttpd.net/trac/wiki/TracInstall), [and this](TracCgi#MappingStaticResources) are useful for non-fastcgi specific installation aspects.
 
 If you use trac-0.9, read [about small bug](http://lists.edgewall.com/archive/trac/2005-November/005311.html)
 

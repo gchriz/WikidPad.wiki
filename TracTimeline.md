@@ -16,7 +16,7 @@ The timeline lists these kinds of events:
 Each event entry provides a hyperlink to the specific event in question, as well as
 a brief excerpt of the actual comment or text, if available.
 
-See [wiki:TracIni#timeline TracIni] for timeline configuration options.
+See [TracIni](TracIni#timeline) for timeline configuration options.
 
 ## RSS Support
 The Timeline module supports subscription using RSS 2.0 syndication. To subscribe to project events, click the orange **XML** icon at the bottom of the page. See TracRss for more information on RSS support in Trac.

@@ -1,5 +1,5 @@
 # Syntax Coloring of Source Code
-Trac supports language-specific syntax highlighting of source code in [wiki:WikiFormatting wiki formatted] text and the [wiki:TracBrowser repository browser].
+Trac supports language-specific syntax highlighting of source code in [wiki formatted](WikiFormatting) text and the [repository browser](TracBrowser).
 
 To do this, Trac uses external libraries with support for a great number of programming languages.
 
@@ -82,7 +82,7 @@ It's very likely that the list below is outdated because the list of supported p
 || VRML     ||   || X || ||
 || XML      || X ||  || X ||
 
-_(*) Supported as inline code blocks in [wiki:WikiFormatting Wiki text] using WikiProcessors._
+_(*) Supported as inline code blocks in [Wiki text](WikiFormatting) using WikiProcessors._
 
 ''(1) Ruby highlighting is not included in the Enscript distribution.  Highlighting rules for Ruby can be obtained from: http://neugierig.org/software/ruby/
 

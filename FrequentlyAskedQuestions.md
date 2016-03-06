@@ -3,7 +3,7 @@
 Because the documentation in WikidPad's help menu is quite good. :)
 
 ### How do I insert a link to a file?
-[wiki:HowToInsertFile How do I insert a link to a file?]
+[How do I insert a link to a file?](HowToInsertFile)
 
 Note: Some items in Windows XP do not work with wikidPad 1.8rc13_1.  Drag / drop of "My Documents" from the Desktop does not work.  You need to navigate to the actual location on your hard-drive; then that folder can be dropped into wikidPad to create a link to the folder.
 

@@ -5,13 +5,13 @@
 This page is meant to give users suggestions on how they can customize the look of Trac.  Topics on this page cover editing the HTML templates and CSS files, but not the program code itself.  The topics are intended to show users how they can modify the look of Trac to meet their specific needs.  Suggestions for changes to Trac's interface applicable to all users should be filed as tickets, not listed on this page.
 
 ## Project Logo and Icon
-The easiest parts of the Trac interface to customize are the logo and the site icon.  Both of these can be configured with settings in [wiki:TracIni trac.ini].
+The easiest parts of the Trac interface to customize are the logo and the site icon.  Both of these can be configured with settings in [trac.ini](TracIni).
 
 The logo or icon image should be put in a folder named "htdocs" in your project's environment folder.  (_Note: in projects created with a Trac version prior to 0.9 you will need to create this folder_)
 
  _Note: you can actually put the logo and icon anywhere on your server (as long as it's accessible through the web server), and use their absolute or server-relative URLs in the configuration._
 
-Now configure the appropriate section of your [wiki:TracIni trac.ini]:
+Now configure the appropriate section of your [trac.ini](TracIni):
 
 ### Logo
 Change the ```src``` setting to ```site/``` followed by the name of your image file.  The ```width``` and ```height``` settings should be modified to match your image's dimensions (the Trac chrome handler uses "```site/```" for files within the project directory ```htdocs``` and "```common/```" for the common ones).
@@ -145,18 +145,18 @@ The following is the basic template used by Trac to display a list of links to t
 
 Once you've created your custom template you will need to configure the webserver to tell Trac where the template is located (pls verify ... not yet changed to 0.11):
 
-For [wiki:TracFastCgi FastCGI]:
+For [FastCGI](TracFastCgi):
 {{{
 FastCgiConfig -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects \
               -initial-env TRAC_ENV_INDEX_TEMPLATE=/path/to/template
 ```
 
-For [wiki:TracModPython mod_python]:
+For [mod_python](TracModPython):
 ```
 PythonOption TracEnvIndexTemplate /path/to/template
 ```
 
-For [wiki:TracCgi CGI]:
+For [CGI](TracCgi):
 ```
 SetEnv TRAC_ENV_INDEX_TEMPLATE /path/to/template
 ```

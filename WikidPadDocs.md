@@ -1,18 +1,18 @@
 # WikidPad Documentation
 ## Table of Contents
-[wiki:IntroDuction Introduction]
+[Introduction](IntroDuction)
 
-[wiki:WikidPadFeatures WikidPad Features]
+[WikidPad Features](WikidPadFeatures)
 
-[wiki:GettingStarted Getting Started]
+[Getting Started](GettingStarted)
 
-[wiki:ExampleApplications Examples of WikidPad Applications]
+[Examples of WikidPad Applications](ExampleApplications)
 
-[wiki:FrequentlyAskedQuestions Frequently Asked Questions (FAQ)]
+[Frequently Asked Questions (FAQ)](FrequentlyAskedQuestions)
 
-[wiki:UsingWikidPad Using WikidPad]
+[Using WikidPad](UsingWikidPad)
 
-[wiki:ForPowerUsers WikidPad for Power Users]
+[WikidPad for Power Users](ForPowerUsers)
 
 ### Learn more about the Wiki Way
 * [Wiki on Wikipedia](http://en.wikipedia.org/wiki/WikiWiki)

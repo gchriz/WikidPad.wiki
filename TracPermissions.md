@@ -16,17 +16,17 @@ To enable all privileges for a user, use the ```TRAC_ADMIN``` permission. Having
 Otherwise, individual privileges can be assigned to users for the various different functional areas of Trac (**note that the privilege names are case-sensitive**):
 
 ### Repository Browser
-|| ```BROWSER_VIEW``` || View directory listings in the [wiki:TracBrowser repository browser] ||
-|| ```LOG_VIEW``` || View revision logs of files and directories in the [wiki:TracBrowser repository browser] ||
-|| ```FILE_VIEW``` || View files in the [wiki:TracBrowser repository browser] ||
-|| ```CHANGESET_VIEW``` || View [wiki:TracChangeset repository check-ins] ||
+|| ```BROWSER_VIEW``` || View directory listings in the [repository browser](TracBrowser) ||
+|| ```LOG_VIEW``` || View revision logs of files and directories in the [repository browser](TracBrowser) ||
+|| ```FILE_VIEW``` || View files in the [repository browser](TracBrowser) ||
+|| ```CHANGESET_VIEW``` || View [repository check-ins](TracChangeset) ||
 
 ### Ticket System
-|| ```TICKET_VIEW``` || View existing [wiki:TracTickets tickets] and perform [wiki:TracQuery ticket queries] ||
-|| ```TICKET_CREATE``` || Create new [wiki:TracTickets tickets] ||
-|| ```TICKET_APPEND``` || Add comments or attachments to [wiki:TracTickets tickets] ||
-|| ```TICKET_CHGPROP``` || Modify [wiki:TracTickets ticket] properties (priority, assignment, keywords, etc.) except description field, cc field add/remove when logged in or set email to pref ||
-|| ```TICKET_MODIFY``` || Includes both ```TICKET_APPEND``` and ```TICKET_CHGPROP```, and in addition allows resolving [wiki:TracTickets tickets] ||
+|| ```TICKET_VIEW``` || View existing [tickets](TracTickets) and perform [ticket queries](TracQuery) ||
+|| ```TICKET_CREATE``` || Create new [tickets](TracTickets) ||
+|| ```TICKET_APPEND``` || Add comments or attachments to [tickets](TracTickets) ||
+|| ```TICKET_CHGPROP``` || Modify [ticket](TracTickets) properties (priority, assignment, keywords, etc.) except description field, cc field add/remove when logged in or set email to pref ||
+|| ```TICKET_MODIFY``` || Includes both ```TICKET_APPEND``` and ```TICKET_CHGPROP```, and in addition allows resolving [tickets](TracTickets) ||
 || ```TICKET_EDIT_CC``` || Full modify cc field ||
 || ```TICKET_EDIT_DESCRIPTION``` || Modify description field ||
 || ```TICKET_ADMIN``` || All ```TICKET_*``` permissions, plus the deletion of ticket attachments and modification of the description field ||
@@ -39,22 +39,22 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```MILESTONE_MODIFY``` || Modify existing milestones ||
 || ```MILESTONE_DELETE``` || Delete milestones ||
 || ```MILESTONE_ADMIN``` || All ```MILESTONE_*``` permissions ||
-|| ```ROADMAP_VIEW``` || View the [wiki:TracRoadmap roadmap] page, is not (yet) the same as MILESTONE_VIEW, see #4292 ||
+|| ```ROADMAP_VIEW``` || View the [roadmap](TracRoadmap) page, is not (yet) the same as MILESTONE_VIEW, see #4292 ||
 || ```ROADMAP_ADMIN``` || to be removed with #3022, replaced by MILESTONE_ADMIN ||
 
 ### Reports
-|| ```REPORT_VIEW``` || View [wiki:TracReports reports], i.e. the "view tickets" link. ||
-|| ```REPORT_SQL_VIEW``` || View the underlying SQL query of a [wiki:TracReports report] ||
-|| ```REPORT_CREATE``` || Create new [wiki:TracReports reports] ||
-|| ```REPORT_MODIFY``` || Modify existing [wiki:TracReports reports] ||
-|| ```REPORT_DELETE``` || Delete [wiki:TracReports reports] ||
+|| ```REPORT_VIEW``` || View [reports](TracReports), i.e. the "view tickets" link. ||
+|| ```REPORT_SQL_VIEW``` || View the underlying SQL query of a [report](TracReports) ||
+|| ```REPORT_CREATE``` || Create new [reports](TracReports) ||
+|| ```REPORT_MODIFY``` || Modify existing [reports](TracReports) ||
+|| ```REPORT_DELETE``` || Delete [reports](TracReports) ||
 || ```REPORT_ADMIN``` || All ```REPORT_*``` permissions ||
 
 ### Wiki System
-|| ```WIKI_VIEW``` || View existing [wiki:TracWiki wiki] pages ||
-|| ```WIKI_CREATE``` || Create new [wiki:TracWiki wiki] pages ||
-|| ```WIKI_MODIFY``` || Change [wiki:TracWiki wiki] pages ||
-|| ```WIKI_DELETE``` || Delete [wiki:TracWiki wiki] pages and attachments ||
+|| ```WIKI_VIEW``` || View existing [wiki](TracWiki) pages ||
+|| ```WIKI_CREATE``` || Create new [wiki](TracWiki) pages ||
+|| ```WIKI_MODIFY``` || Change [wiki](TracWiki) pages ||
+|| ```WIKI_DELETE``` || Delete [wiki](TracWiki) pages and attachments ||
 || ```WIKI_ADMIN``` || All ```WIKI_*``` permissions, plus the management of _readonly_ pages. ||
 
 ### Permissions
@@ -64,13 +64,13 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 
 
 ### Others
-|| ```TIMELINE_VIEW``` || View the [wiki:TracTimeline timeline] page ||
-|| ```SEARCH_VIEW``` || View and execute [wiki:TracSearch search] queries ||
+|| ```TIMELINE_VIEW``` || View the [timeline](TracTimeline) page ||
+|| ```SEARCH_VIEW``` || View and execute [search](TracSearch) queries ||
 || ```CONFIG_VIEW``` || Enables additional pages on _About Trac_ that show the current configuration or the list of installed plugins ||
-|| ```EMAIL_VIEW``` || Shows email addresses even if [wiki:0.11/TracIni ```trac show_email_addresses``` configuration option is ```false```] ||
+|| ```EMAIL_VIEW``` || Shows email addresses even if [```trac show_email_addresses``` configuration option is ```false```](0.11/TracIni) ||
 
 ## Granting Privileges
-You grant privileges to users using [wiki:TracAdmin trac-admin]. The current set of privileges can be listed with the following command:
+You grant privileges to users using [trac-admin](TracAdmin). The current set of privileges can be listed with the following command:
 ```
   $ trac-admin /path/to/projenv permission list
 ```

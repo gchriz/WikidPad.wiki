@@ -5,11 +5,11 @@ Trac stores all text using UTF-8 encoding, including text in tickets and wiki pa
 
 As such, it supports most (all?) commonly used character encodings.
 
-If your encoding is not UTF-8, you can use [wiki:TracModPython mod_python] to handle it.  For example, if your local encoding is gbk, you can set 
+If your encoding is not UTF-8, you can use [mod_python](TracModPython) to handle it.  For example, if your local encoding is gbk, you can set 
    default_charset = gbk
 in trac.ini.
 
-You also must make sure that your [wiki:DatabaseBackend database backend] stores its data in UTF-8; otherwise strange things will happen.
+You also must make sure that your [database backend](DatabaseBackend) stores its data in UTF-8; otherwise strange things will happen.
 
 To convert your database to UTF-8, the easiest way is to dump the database, convert the dump into UTF-8 and then import the converted dump back into the database.[[BR]]
 You can use [iconv](http://www.gnu.org/software/libiconv/documentation/libiconv/iconv.1.html) to convert the dump.

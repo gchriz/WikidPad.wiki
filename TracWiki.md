@@ -1,9 +1,9 @@
 # The Trac Wiki Engine
 [[TracGuideToc]]
 
-Trac has a built-in wiki engine, used for text and documentation throughout the system. WikiFormatting is used in [wiki:TitleIndex wiki pages], [wiki:TracTickets tickets] and [wiki:TracChangeset check-in log messages].  This allows for formatted text and hyperlinks in and between all Trac modules.
+Trac has a built-in wiki engine, used for text and documentation throughout the system. WikiFormatting is used in [wiki pages](TitleIndex), [tickets](TracTickets) and [check-in log messages](TracChangeset).  This allows for formatted text and hyperlinks in and between all Trac modules.
 
-Editing wiki text is easy, using any web browser and a simple [WikiFormatting formatting system], rather than more complex markup languages like HTML.  The reasoning behind its design is that HTML, with its large collection of nestable tags, is too complicated to allow fast-paced editing, and distracts from the actual content of the pages. Note though that Trac also supports [wiki:WikiHtml HTML], [wiki:WikiRestructuredText reStructuredText] and [Textile](http://www.textism.com/tools/textile/) as alternative markup formats.
+Editing wiki text is easy, using any web browser and a simple [WikiFormatting formatting system], rather than more complex markup languages like HTML.  The reasoning behind its design is that HTML, with its large collection of nestable tags, is too complicated to allow fast-paced editing, and distracts from the actual content of the pages. Note though that Trac also supports [HTML](WikiHtml), [reStructuredText](WikiRestructuredText) and [Textile](http://www.textism.com/tools/textile/) as alternative markup formats.
 
 The main goal of the wiki is to make editing text easier and _encourage_ people to contribute and annotate text content for a project.
 

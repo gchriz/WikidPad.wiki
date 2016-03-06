@@ -2,12 +2,12 @@
 Trac uses a directory structure and a database for storing project data. The directory is referred to as the “environment”.
 
 ## Creating an Environment
-A new Trac environment is created using  [wiki:TracAdmin trac-admin]:
+A new Trac environment is created using  [trac-admin](TracAdmin):
 ```
 $ trac-admin /path/to/myproject initenv
 ```
 
-[wiki:TracAdmin trac-admin] will ask you for the name of the project, the
+[trac-admin](TracAdmin) will ask you for the name of the project, the
 database connection string (explained below), and the type and path to
 your source code repository.
 
@@ -24,7 +24,7 @@ Since version 0.9, Trac supports both [SQLite](http://sqlite.org/) and
 support for [MySQL](http://mysql.com/) was added in 0.10.  The default is
 to use SQLite, which is probably sufficient for most projects. The database
 file is then stored in the environment directory, and can easily be 
-[wiki:TracBackup backed up] together with the rest of the environment.
+[backed up](TracBackup) together with the rest of the environment.
 
 ### Embedded SQLite Connection String
 The connection string for an embedded SQLite database is:
@@ -126,7 +126,7 @@ An environment directory will usually consist of the following files and directo
  * ```trac.db``` - The SQLite database (if you're using SQLite).
 * ```htdocs``` - directory containing web resources, which can be referenced in Genshi templates. **_(0.11 only)_**
 * ```log``` - default directory for log files, if logging is turned on and a relative path is given.
-* ```plugins``` - Environment-specific [wiki:TracPlugins plugins] (Python eggs, since [milestone:0.10])
+* ```plugins``` - Environment-specific [plugins](TracPlugins) (Python eggs, since [milestone:0.10])
 * ```templates``` - Custom ClearSilver environment-specific templates. **_(0.10 only)_**
  * ```site_css.cs``` - Custom CSS rules.
  * ```site_footer.cs``` - Custom page footer.

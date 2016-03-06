@@ -50,8 +50,8 @@ In addition, various advanced options are available in the preferences form for 
 ## The Different Ways to Get a Diff
 ### Examining a Changeset
 When viewing a repository check-in, such as when following a
-changeset [wiki:TracLinks link] or a changeset event in the 
-[wiki:TracTimeline timeline], Trac will display the exact changes
+changeset [link](TracLinks) or a changeset event in the 
+[timeline](TracTimeline), Trac will display the exact changes
 made by the check-in.
 
 There will be also navigation links to the _Previous Changeset_

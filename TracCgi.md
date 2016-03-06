@@ -79,7 +79,7 @@ Alias /trac/chrome/site /path/to/projectenv/htdocs
 </Directory>
 ```
 
-Alternatively, you can set the ```htdocs_location``` configuration option in [wiki:TracIni trac.ini]:
+Alternatively, you can set the ```htdocs_location``` configuration option in [trac.ini](TracIni):
 ```
 [trac]
 htdocs_location = /trac-htdocs

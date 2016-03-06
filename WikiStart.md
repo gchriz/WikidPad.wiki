@@ -23,17 +23,17 @@ If you want to see your notes on a topic, press Ctrl+O and type what you are loo
 You can insert links from one topic to another by putting the name of a topic in square brackets, like [My software].
 
 ## WikidPad Starting Points
-* [wiki:GettingStarted Getting Started] 
+* [Getting Started](GettingStarted) 
 * [WikidPad's Official Homepage](http://wikidpad.sourceforge.net) (Right now you are looking at the homepage of WikidPad's Trac wiki). 
 
 ## WikidPad Documentation
 * [Yahoo! User Group](http://groups.yahoo.com/group/wikidPad/) 
 * [Google Developer Group](http://groups-beta.google.com/group/wikidpad-devel) 
-* [wiki:WikidPadDocs Documentation for using WikidPad] 
-* [wiki:FrequentlyAskedQuestions FAQ (Frequently Asked Questions)] 
-* [wiki:InstallLinux Installation for Linux] 
-* [wiki:InstallMacosxNew Installation for Mac OS X] 
-* [wiki:InstallWindows Installation for Windows (Wikidpad source)] 
+* [Documentation for using WikidPad](WikidPadDocs) 
+* [FAQ (Frequently Asked Questions)](FrequentlyAskedQuestions) 
+* [Installation for Linux](InstallLinux) 
+* [Installation for Mac OS X](InstallMacosxNew) 
+* [Installation for Windows (Wikidpad source)](InstallWindows) 
 
 ## WikidPad Downloads
 http://wikidpad.sourceforge.net/
@@ -42,26 +42,26 @@ http://wikidpad.sourceforge.net/
 WikidPad is unicode-based and so is capable to fluently deal with national languages, e. g. cyrillic-based.
 
 ## Bugs and Feature Requests
-* [wiki:TroubleShooting Trouble Shooting WikidPad] 
-* [wiki:ReportBugs How to Report Bugs / Request a feature] 
+* [Trouble Shooting WikidPad](TroubleShooting) 
+* [How to Report Bugs / Request a feature](ReportBugs) 
 
 ## How Are People Using WikidPad
-* [wiki:ListOfUserScripts Plugins and Scripts] More features. Add your scripts here. 
-* [wiki:ReviewsTestimonials Reviews and Testimonials] 
-* [wiki:GettingThingsDone Getting Things Done] and [wiki:SortedTodos Sorted Todos] 
-* [wiki:Sync Synchronizing WikidPad to between multiple locations] 
-* [wiki:GoogleDesktop GoogleDesktop] Search your WikidPad-Wikis with Google Desktop (and optionally access them remotely) + (Tips on Windows Desktop Search - WDS) 
+* [Plugins and Scripts](ListOfUserScripts) More features. Add your scripts here. 
+* [Reviews and Testimonials](ReviewsTestimonials) 
+* [Getting Things Done](GettingThingsDone) and [Sorted Todos](SortedTodos) 
+* [Synchronizing WikidPad to between multiple locations](Sync) 
+* [GoogleDesktop](GoogleDesktop) Search your WikidPad-Wikis with Google Desktop (and optionally access them remotely) + (Tips on Windows Desktop Search - WDS) 
 
 ## Developer Starting Points
 * [Open Source BSD License](http://www.opensource.org/licenses/bsd-license.php) 
-* [wiki:BuildRequirements Build requirements] 
-* [wiki:CheckingOutFromGit Checking source code out from Git]
-* [wiki:DeveloperGettingStarted Developer Getting Started] 
-* [wiki:DeveloperOverview Developer Overview] 
-* [wiki:WikidPadApi WikidPad API] 
-* [wiki:ExtensionDevelopment PluginDevelopment] (aka Extension development) 
-* [wiki:DevelopmentProjects DevelopmentProjects] 
-* [wiki:CheckingOutFromSvn Checking source code out from SVN (outdated)] 
+* [Build requirements](BuildRequirements) 
+* [Checking source code out from Git](CheckingOutFromGit)
+* [Developer Getting Started](DeveloperGettingStarted) 
+* [Developer Overview](DeveloperOverview) 
+* [WikidPad API](WikidPadApi) 
+* [PluginDevelopment](ExtensionDevelopment) (aka Extension development) 
+* [DevelopmentProjects](DevelopmentProjects) 
+* [Checking source code out from SVN (outdated)](CheckingOutFromSvn) 
 
 
 ## Trac Starting Points

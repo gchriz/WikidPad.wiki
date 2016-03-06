@@ -46,7 +46,7 @@ UnicodeEncodeError: 'ascii' codec can't encode characters in position 26-38: ord
 
 **Related Pages:**
 
-[wiki:UpgradingPre16 Upgrading from pre 1.6 Versions]
+[Upgrading from pre 1.6 Versions](UpgradingPre16)
 
 Some very useful troubleshootind tips are also available at the bottom of [WikidPad homepage](http://wikidpad.sourceforge.net/)
 

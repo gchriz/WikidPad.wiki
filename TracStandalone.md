@@ -1,9 +1,9 @@
 # Tracd
-Tracd is a lightweight standalone Trac web server. In most cases it's easier to setup and runs faster than the [wiki:TracCgi CGI script].
+Tracd is a lightweight standalone Trac web server. In most cases it's easier to setup and runs faster than the [CGI script](TracCgi).
 
 ## Pros
 * Fewer dependencies: You don't need to install apache or any other web-server.
-* Fast: Should be almost as fast as the [wiki:TracModPython mod_python] version (and much faster than the [wiki:TracCgi CGI]).
+* Fast: Should be almost as fast as the [mod_python](TracModPython) version (and much faster than the [CGI](TracCgi)).
 * Automatic reloading: For development, Tracd can be used in _auto_reload_ mode, which will automatically restart the server whenever you make a change to the code (in Trac itself or in a plugin).
 
 ## Cons

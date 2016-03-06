@@ -8,11 +8,11 @@ _Note that when using Firefox 2.0 on Windows, you need to hit ```<Shift> + <Alt>
 
 ## Global Access Keys
 * ```1``` - WikiStart
-* ```2``` - [wiki:TracTimeline Timeline]
-* ```3``` - [wiki:TracRoadmap Roadmap]
-* ```4``` - [wiki:TracSearch Search]
-* ```6``` - [wiki:TracGuide Trac Guide / Documentation]
-* ```7``` - [wiki:TracTickets New Ticket]
+* ```2``` - [Timeline](TracTimeline)
+* ```3``` - [Roadmap](TracRoadmap)
+* ```4``` - [Search](TracSearch)
+* ```6``` - [Trac Guide / Documentation](TracGuide)
+* ```7``` - [New Ticket](TracTickets)
 * ```9``` - [../about About Trac]
 * ```0``` - This page
 * ```e``` - Edit this page
