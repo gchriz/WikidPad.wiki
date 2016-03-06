@@ -31,7 +31,7 @@ The option name is either the fully qualified name of the components or the modu
 Consider the following configuration snippet:
 ```
 [components]
-trac.ticket.report.ReportModule = disabled
+trac.ticket.report.[[ReportModule]] = disabled
 webadmin.* = enabled
 ```
 
@@ -39,19 +39,19 @@ The first option tells Trac to disable the [report module](TracReports). The sec
 
 See the _Plugins'' page on ''About Trac_ to get the list of active components (requires ```CONFIG_VIEW``` [permissions](TracPermissions).)
 
-See also: TracPlugins
+See also: [[TracPlugins]]
 
 == [ticket-custom] == #ticket-custom-section
 
-In this section, you can define additional fields for tickets. See TracTicketsCustomFields for more details.
+In this section, you can define additional fields for tickets. See [[TracTicketsCustomFields]] for more details.
 
 == [ticket-workflow] == #ticket-workflow-section
 _(since 0.11)_
 
 The workflow for tickets is controlled by plugins. 
-By default, there's only a ```ConfigurableTicketWorkflow``` component in charge. 
+By default, there's only a ```[[ConfigurableTicketWorkflow]]``` component in charge. 
 That component allows the workflow to be configured via this section in the trac.ini file.
-See TracWorkflow for more details.
+See [[TracWorkflow]] for more details.
 
 == [milestone-groups] == #milestone-groups-section
 _(since 0.11)_
@@ -85,10 +85,10 @@ selector:  ```table.progress td.<class>```
 == [svn:externals] == #svn:externals-section
 _(since 0.11)_
 
-The TracBrowser for Subversion can interpret the ```svn:externals``` property of folders out of the box.
+The [[TracBrowser]] for Subversion can interpret the ```svn:externals``` property of folders out of the box.
 However, if those externals are _not_ using the ```http:``` protocol, or if a link to a different repository browser (such another Trac or [ViewVC](http://www.viewvc.org/)) is desired, then Trac needs to be able to map an external prefix to this other URL.
 
-This mapping is done in the ```[svn:externals]``` section of the TracIni
+This mapping is done in the ```[svn:externals]``` section of the [[TracIni]]
 
 Example:
 ```
@@ -103,4 +103,4 @@ With the above, the ```svn://anotherserver.com/tools_repository/tags/1.1/tools``
 Note that the number used as a key in the above section is purely used as a place holder, as the URLs themselves can't be used as a key due to various limitations in the configuration file parser.
 
 ----
-See also: TracGuide, TracAdmin, TracEnvironment
+See also: [[TracGuide]], [[TracAdmin]], [[TracEnvironment]]

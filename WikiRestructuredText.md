@@ -1,5 +1,5 @@
 # reStructuredText Support in Trac
-Trac supports using _reStructuredText_ (RST) as an alternative to wiki markup in any context WikiFormatting is used.
+Trac supports using _reStructuredText_ (RST) as an alternative to wiki markup in any context [[WikiFormatting]] is used.
 
 From the reStucturedText webpage:
  "_reStructuredText is an easy-to-read, what-you-see-is-what-you-get plaintext markup syntax and parser   system. It is useful for in-line program documentation (such as Python docstrings), for quickly creating  simple web pages, and for standalone documents. reStructuredText is designed for extensibility for  specific application domains. _"
@@ -17,8 +17,8 @@ If not already available on your operating system, you can download it at the [R
 ## Using RST in Trac
 To specify that a block of text should be parsed using RST, use the _rst_ processor. 
 
-### TracLinks in reStructuredText
-* Trac provides a custom RST reference-directive 'trac' to allow TracLinks from within RST text.
+### [[TracLinks]] in reStructuredText
+* Trac provides a custom RST reference-directive 'trac' to allow [[TracLinks]] from within RST text.
 
  Example:
  ```
@@ -30,10 +30,10 @@ To specify that a block of text should be parsed using RST, use the _rst_ proces
  ```
  }}}
 
- For a complete example of all uses of the _trac_-directive, please see WikiRestructuredTextLinks. 
+ For a complete example of all uses of the _trac_-directive, please see [[WikiRestructuredTextLinks]]. 
 
 
-* Trac allows an even easier way of creating TracLinks in RST, using the custom _:trac:_ link naming scheme.
+* Trac allows an even easier way of creating [[TracLinks]] in RST, using the custom _:trac:_ link naming scheme.
 
  Example:
  ```
@@ -41,12 +41,12 @@ To specify that a block of text should be parsed using RST, use the _rst_ proces
  #!rst
  This is a reference to ticket ```#12```:trac:
 
- To learn how to use Trac, see ```TracGuide```:trac:
+ To learn how to use Trac, see ```[[TracGuide]]```:trac:
  ```
  }}}
 
 ### Syntax highlighting in reStructuredText
-There is a directive for doing TracSyntaxColoring in ReST as well. The directive is called
+There is a directive for doing [[TracSyntaxColoring]] in ReST as well. The directive is called
 code-block
 
 Example
@@ -58,7 +58,7 @@ Example
 
  class Test:
 
-    def TestFunction(self):
+    def [[TestFunction]](self):
         pass
 
 ```
@@ -72,7 +72,7 @@ Will result in the below.
 
  class Test:
 
-    def TestFunction(self):
+    def [[TestFunction]](self):
         pass
 
 ```
@@ -85,7 +85,7 @@ code-block. To work you must use a version of trac that has #801 applied.
 ```
 ```rst
 
-.. code-block:: RecentChanges
+.. code-block:: [[RecentChanges]]
 
    Trac,3
 
@@ -101,7 +101,7 @@ Or a more concise Wiki Macro like syntax is also available:
 ```
 ```rst
 
-:code-block:```RecentChanges:Trac,3```
+:code-block:```[[RecentChanges]]:Trac,3```
 ```
 ```
 
@@ -110,7 +110,7 @@ The example below should be mostly self-explanatory:
 ```html
 <pre class="wiki">```
 #!rst
-FooBar Header
+[[FooBar]] Header
 =============
 reStructuredText is **nice**. It has its own webpage_.
 
@@ -127,7 +127,7 @@ False  True   True
 True   True   True
 =====  =====  ======
 
-RST TracLinks
+RST [[TracLinks]]
 -------------
 
 See also ticket ```#42```:trac:.
@@ -139,7 +139,7 @@ See also ticket ```#42```:trac:.
 
 Results in:
 ```rst
-FooBar Header
+[[FooBar]] Header
 =============
 reStructuredText is **nice**. It has its own webpage_.
 
@@ -156,7 +156,7 @@ False  True   True
 True   True   True
 =====  =====  ======
 
-RST TracLinks
+RST [[TracLinks]]
 -------------
 
 See also ticket ```#42```:trac:.
@@ -166,4 +166,4 @@ See also ticket ```#42```:trac:.
 
 
 ----
-See also: WikiRestructuredTextLinks, WikiProcessors, WikiFormatting
+See also: [[WikiRestructuredTextLinks]], [[WikiProcessors]], [[WikiFormatting]]

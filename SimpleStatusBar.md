@@ -1,23 +1,23 @@
 ```
 """
-SimpleStatusBar
+[[SimpleStatusBar]]
 
-Usage from WikidPad:
+Usage from [[WikidPad]]:
 To create the status bar add a [:status:current_status] in the page content where the marker is desired.
 current_status must be an integer between 0 and 6.
 
 Licence: cc0
 """
-WIKIDPAD_PLUGIN = (('InsertionByKey', 1),)
+WIKIDPAD_PLUGIN = (('[[InsertionByKey]]', 1),)
 COLORLIST = ['#FFFFFF','#FF0000','#FF5500','#FFAA00','#FFFF00','#88FF00','#00FF00']
 BASESTRING = "="
 STARTSTRING = "{"
 ENDSTRING = "}"
 
 def describeInsertionKeys(ver, app):
-    return ((u'status', ('wikidpad_language',), StatusHandler),)
+    return ((u'status', ('wikidpad_language',), [[StatusHandler]]),)
 
-class StatusHandler(object):
+class [[StatusHandler]](object):
     def _init_(self, app):
         self.app = app
 

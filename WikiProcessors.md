@@ -1,5 +1,5 @@
 # Wiki Processors
-Processors are WikiMacros designed to provide alternative markup formats for the [TracWiki Wiki engine]. Processors can be thought of as _macro functions to process user-edited text_. 
+Processors are [[WikiMacros]] designed to provide alternative markup formats for the [TracWiki Wiki engine]. Processors can be thought of as _macro functions to process user-edited text_. 
 
 The Wiki engine uses processors to allow using [Restructured Text](WikiRestructuredText), [raw HTML](WikiHtml) and [textile](http://www.textism.com/tools/textile/) in any Wiki text throughout Trac.
 
@@ -21,7 +21,7 @@ To use a processor on a block of text, use a Wiki code block, selecting a proces
 <h1 style="color: orange">This is raw HTML</h1>
 ```
 
-Note that since 0.11, such blocks of HTML have to be self-contained, i.e. you can't start an HTML element in one block and close it later in a second block. Use div or span processors for achieving similar effect (see WikiHtml).
+Note that since 0.11, such blocks of HTML have to be self-contained, i.e. you can't start an HTML element in one block and close it later in a second block. Use div or span processors for achieving similar effect (see [[WikiHtml]]).
 
 ----
 
@@ -73,10 +73,10 @@ int main(int argc, char *argv[])
 
 ## Available Processors
 The following processors are included in the Trac distribution:
-* **html** -- Insert custom HTML in a wiki page. See WikiHtml.
-* **div** -- Wrap an arbitrary Wiki content in a <div> element (_since 0.11_). See WikiHtml.
-* **span** -- Wrap an arbitrary Wiki content in a <span> element (_since 0.11_). See also WikiHtml.
-* **rst** -- Trac support for Restructured Text. See WikiRestructuredText.
+* **html** -- Insert custom HTML in a wiki page. See [[WikiHtml]].
+* **div** -- Wrap an arbitrary Wiki content in a <div> element (_since 0.11_). See [[WikiHtml]].
+* **span** -- Wrap an arbitrary Wiki content in a <span> element (_since 0.11_). See also [[WikiHtml]].
+* **rst** -- Trac support for Restructured Text. See [[WikiRestructuredText]].
 * **textile** -- Supported if [Textile](http://cheeseshop.python.org/pypi/textile) is installed. See [a Textile reference](http://www.textism.com/tools/textile/).
 * **comment** -- Do not process the text in this section (i.e. contents exist only in the plain text - not in the rendered page).
 
@@ -95,7 +95,7 @@ Trac includes processors to provide inline [syntax highlighting](TracSyntaxColor
 * **xml** -- XML
 * **sh** -- Bourne/Bash shell
 
-**Note:** _Trac relies on external software packages for syntax coloring. See TracSyntaxColoring for more info._
+**Note:** _Trac relies on external software packages for syntax coloring. See [[TracSyntaxColoring]] for more info._
 
 By using the MIME type as processor, it is possible to syntax-highlight the same languages that are supported when browsing source code. For example, you can write:
 ```
@@ -113,14 +113,14 @@ The same is valid for all other mime types supported.
 
 
 For more processor macros developed and/or contributed by users, visit: 
-* [trac:ProcessorBazaar]
-* [trac:MacroBazaar]
-* [th:WikiStart Trac Hacks] community site
+* [trac:[[ProcessorBazaar]]]
+* [trac:[[MacroBazaar]]]
+* [th:[[WikiStart]] Trac Hacks] community site
 
 
 ## Advanced Topics: Developing Processor Macros
-Developing processors is no different from Wiki macros. In fact they work the same way, only the usage syntax differs. See WikiMacros for more information.
+Developing processors is no different from Wiki macros. In fact they work the same way, only the usage syntax differs. See [[WikiMacros]] for more information.
 
 
 ----
-See also: WikiMacros, WikiHtml, WikiRestructuredText, TracSyntaxColoring, WikiFormatting, TracGuide
+See also: [[WikiMacros]], [[WikiHtml]], [[WikiRestructuredText]], [[TracSyntaxColoring]], [[WikiFormatting]], [[TracGuide]]

@@ -4,7 +4,7 @@ Before Trac 0.11, it was only possible to define fine-grained permissions checks
 Since 0.11, there's a general mechanism in place that allows custom permission policy plugins to grant or deny any action on any kind of Trac resources, even at the level of specific versions of such resources.
 
 ## Permission Policies
-### AuthzPolicy
+### ![[AuthzPolicy]]
 An example policy based on an Authz-style system has been added. See
 [source:trunk/sample-plugins/permissions/authz_policy.py] for details. (See also [source:trunk/sample-plugins/permissions] for more samples.)
 
@@ -15,7 +15,7 @@ An example policy based on an Authz-style system has been added. See
 ```
 [trac]
 ...
-permission_policies = AuthzPolicy, DefaultPermissionPolicy, LegacyAttachmentPolicy
+permission_policies = [[AuthzPolicy]], [[DefaultPermissionPolicy]], [[LegacyAttachmentPolicy]]
 
 [authz_policy]
 authz_file = /some/trac/env/conf/authzpolicy.conf
@@ -35,10 +35,10 @@ If no policy explicitly grants the permission, the final result will be ```False
 
 For example, if the ```authz_file``` contains:
 ```
-[wiki:WikiStart@*]
+[[WikiStart@*]]
 * = WIKI_VIEW
 
-[wiki:PrivatePage@*]
+[[PrivatePage@*]]
 john = WIKI_VIEW
 * =
 ```
@@ -50,8 +50,8 @@ jack           WIKI_VIEW
 ```
 
 Then: 
- - All versions of WikiStart will be viewable by everybody (including anonymous)
- - PrivatePage will be viewable only by john
+ - All versions of [[WikiStart]] will be viewable by everybody (including anonymous)
+ - ![[PrivatePage]] will be viewable only by john
  - other pages will be viewable only by john and jack
 
 
@@ -108,7 +108,7 @@ The same access file is typically applied to the corresponding Subversion reposi
 </Location>
 ```
 
-For information about how to restrict access to entire projects in a multiple project environment see [trac:wiki:TracMultipleProjectsSVNAccess]
+For information about how to restrict access to entire projects in a multiple project environment see [trac:wiki:[[TracMultipleProjects]]SVNAccess]
 
 ----
-See also: TracPermissions
+See also: [[TracPermissions]]

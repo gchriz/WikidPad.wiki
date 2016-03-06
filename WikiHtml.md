@@ -46,7 +46,7 @@ Results in:
 
 ## More Information
 * http://www.w3.org/ -- World Wide Web Consortium
-* http://www.w3.org/MarkUp/ -- HTML Markup Home Page
+* http://www.w3.org/[[MarkUp]]/ -- HTML Markup Home Page
 
 ----
-See also:  WikiProcessors, WikiFormatting, WikiRestructuredText
+See also:  [[WikiProcessors]], [[WikiFormatting]], [[WikiRestructuredText]]

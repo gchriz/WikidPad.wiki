@@ -4,7 +4,7 @@ UPDATE:v2 with regex code.
 
 ```
 # -*- coding: utf-8 -*-
-WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
+WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
 
 def describeMenuItems(pwiki):
 
@@ -16,14 +16,14 @@ def describeMenuItems(pwiki):
 import string
 import wx
 
-def PrevHeading(pwiki, evt):
+def [[PrevHeading]](pwiki, evt):
 	import re
 	editor = pwiki.getActiveEditor()
-	full_text = editor.GetText()
+	full_text = editor.[[GetText]]()
 	matches = [i.start() for i in re.finditer(re.compile("^\+",re.MULTILINE), full_text)]
-	curpos=editor.GetCurrentPos()
+	curpos=editor.[[GetCurrentPos]]()
 	if len(matches)>0:
-	    if editor.GetCurrentLine()>0:
+	    if editor.[[GetCurrentLine]]()>0:
 			last=0
 			for i in matches:
 				if curpos>i:
@@ -36,14 +36,14 @@ def PrevHeading(pwiki, evt):
 	    else:
 	    	last=matches.pop()
 
-	    editor.GotoPos(last) 
+	    editor.[[GotoPos]](last) 
 
-def NextHeading(pwiki, evt):
+def [[NextHeading]](pwiki, evt):
 	import re
 	editor = pwiki.getActiveEditor()
-	full_text = editor.GetText()
+	full_text = editor.[[GetText]]()
 	matches = [i.start() for i in re.finditer(re.compile("^\+",re.MULTILINE), full_text)]
-	curpos=editor.GetCurrentPos()
+	curpos=editor.[[GetCurrentPos]]()
 	if len(matches)>0:
 		last=0
 		for i in matches:
@@ -51,7 +51,7 @@ def NextHeading(pwiki, evt):
 				last=i
 				break
 
-		editor.GotoPos(last) 
+		editor.[[GotoPos]](last) 
 				
 		
 		

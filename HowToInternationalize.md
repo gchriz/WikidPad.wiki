@@ -1,6 +1,6 @@
-# How to translate WikidPad into other languages?
-## Be careful when installing WikidPad again over your current version
-For the translation you make changes to files in the WikidPad application directory. These changes may be lost if you install a new or the same WikidPad version over the current one. It is also recommend that you make backups of the original as well as the modified files.
+# How to translate [[WikidPad]] into other languages?
+## Be careful when installing [[WikidPad]] again over your current version
+For the translation you make changes to files in the [[WikidPad]] application directory. These changes may be lost if you install a new or the same [[WikidPad]] version over the current one. It is also recommend that you make backups of the original as well as the modified files.
 
 
 ## Ensure that you have the right version installed
@@ -38,7 +38,7 @@ E.g. for German, the code is "de", especially for German in Switzerland it would
 
 
 ## Step 3: Modify langlist.txt
-In the WikidPad application directory there is a file "langlist.txt". Each line contains a language code and after a (real!) tabulator the name of the language written in the language itself (maybe you can't read some language names because your font does not support the characters, don't worry about that).
+In the [[WikidPad]] application directory there is a file "langlist.txt". Each line contains a language code and after a (real!) tabulator the name of the language written in the language itself (maybe you can't read some language names because your font does not support the characters, don't worry about that).
 
 At the time of this writing, there is only an entry for English (which has the non-standard language code "C" for technical reasons) and a demo entry for German.
 
@@ -46,29 +46,29 @@ Append your language at the end of this list and save the file. This file define
 
 
 ## Step 4: Get language template file
-Retrieve the file "WikidPad.pot", rename it (this file may change with each new beta version of WikidPad, but does normally not change between release candidates of the same minor version) and put the file in the WikidPad application directory.
+Retrieve the file "[[WikidPad]].pot", rename it (this file may change with each new beta version of [[WikidPad]], but does normally not change between release candidates of the same minor version) and put the file in the [[WikidPad]] application directory.
 
-For file of version 2.2 see https://raw.githubusercontent.com/butscher/WikidPad/stable-2.2/WikidPad.pot
+For file of version 2.2 see https://raw.githubusercontent.com/butscher/[[WikidPad]]/stable-2.2/[[WikidPad]].pot
 
-For file of latest alpha/beta version: https://raw.githubusercontent.com/butscher/WikidPad/master/WikidPad.pot
+For file of latest alpha/beta version: https://raw.githubusercontent.com/butscher/[[WikidPad]]/master/[[WikidPad]].pot
 
 
 ## Step 5: Create/update your language file
-If you are starting fresh with a new language, create a copy of "WikidPad.pot" which consists of "WikidPad_", then the language code, then suffix ".po" (no 't'), e.g. for German in Switzerland, it would be "WikidPad_de_CH.po". Put the copy in the application directory.
+If you are starting fresh with a new language, create a copy of "[[WikidPad]].pot" which consists of "[[WikidPad]]_", then the language code, then suffix ".po" (no 't'), e.g. for German in Switzerland, it would be "[[WikidPad]]_de_CH.po". Put the copy in the application directory.
 
-If you have already a language file and want to update it with a new version of "WikidPad.pot", first make a copy of your language file (just to be sure), then call WikidPad from command line with parameter "--updtrans", then the name (and maybe path) of the language file, then with name (and path) of "WikidPad.pot" (if this is in the WikidPad application directory, you can omit the last parameter).
+If you have already a language file and want to update it with a new version of "![[WikidPad]].pot", first make a copy of your language file (just to be sure), then call [[WikidPad]] from command line with parameter "--updtrans", then the name (and maybe path) of the language file, then with name (and path) of "![[WikidPad]].pot" (if this is in the [[WikidPad]] application directory, you can omit the last parameter).
 
-Example (for Windows binary) if everything is in the right place and WikidPad is called from inside the WikidPad application directory:
+Example (for Windows binary) if everything is in the right place and [[WikidPad]] is called from inside the [[WikidPad]] application directory:
 
 ```
-WikidPad --updtrans WikidPad_de_CH.po
+[[WikidPad]] --updtrans [[WikidPad]]_de_CH.po
 ```
 
 
 ## Step 6: Edit the language file
 The .po file consists of three components:
 
-  * Comment lines beginning with "#". It makes no sense to create or modify them as they are overwritten with the next update from a "WikidPad.pot" file.
+  * Comment lines beginning with "#". It makes no sense to create or modify them as they are overwritten with the next update from a "[[WikidPad]].pot" file.
   * Message ids. These begin with the keyword "msgid" and contain in double quotes the English text of the message.
   * Message strings. These begin with the keyword "msgstr" and contain the translated text of the message id above it. For not yet translated messages this is an empty pair of double quotes.
 
@@ -87,10 +87,10 @@ These are special inside all messages. A backslash plus one other character repr
   * \" represents a double quote
 
 
-The following example is the entry for the help message you get when running WikidPad from command line with the "--help" parameter. Each line is terminated by \n:
+The following example is the entry for the help message you get when running [[WikidPad]] from command line with the "--help" parameter. Each line is terminated by \n:
 
 ```
-#: lib\pwiki\CmdLineAction.py:173
+#: lib\pwiki\[[CmdLineAction]].py:173
 msgid ""
 "Options:\n"
 "\n"
@@ -125,7 +125,7 @@ Percentage signs followed by a letter (normally 's', 'i' or 'd') are placeholder
 Example:
 
 ```
-#: lib\pwiki\AdditionalDialogs.py:177
+#: lib\pwiki\[[AdditionalDialogs]].py:177
 msgid "'%s' is not an existing wikiword. Create?"
 msgstr ""
 ```
@@ -155,18 +155,18 @@ Do not add the '??' and the comment to the translated message!
 
 
 ## Step 7: Testing the language file
-Now run WikidPad. If it gives an error message on startup, there may be a syntax error in your translation file. You can get a vague hint (unfortunately not more) where to search for it by opening the "WikidPad_Error.log" file, if present. The directory (= configuration directory) of this file can be found by using "Help"->"About" in the menu and scrolling the info text down to the end (you should do this of course before placing the translation file which can cause the error).
+Now run [[WikidPad]]. If it gives an error message on startup, there may be a syntax error in your translation file. You can get a vague hint (unfortunately not more) where to search for it by opening the "[[WikidPad]]_Error.log" file, if present. The directory (= configuration directory) of this file can be found by using "Help"->"About" in the menu and scrolling the info text down to the end (you should do this of course before placing the translation file which can cause the error).
 
-If WikidPad starts your file it is either OK or WikidPad does not use it yet.
+If [[WikidPad]] starts your file it is either OK or [[WikidPad]] does not use it yet.
 
-In the second case open the options dialog, page "User interface", entry "UI language". The list there is fed by the "langlist.txt" file and should contain your language as well. Choose your language, then terminate and restart WikidPad. It may now give an error message as described above.
+In the second case open the options dialog, page "User interface", entry "UI language". The list there is fed by the "langlist.txt" file and should contain your language as well. Choose your language, then terminate and restart [[WikidPad]]. It may now give an error message as described above.
 
 
 ## Step 8: Transferring translation back to the project
-You need an account to WikidPad's [Yahoo group](http://tech.groups.yahoo.com/group/wikidPad/) to place your translation [here](http://tech.groups.yahoo.com/group/wikidPad/files/translations/).
+You need an account to [[WikidPad]]'s [Yahoo group](http://tech.groups.yahoo.com/group/wikidPad/) to place your translation [here](http://tech.groups.yahoo.com/group/wikidPad/files/translations/).
 
-It is important to include the WikidPad version in the filename. E.g. the name for language German in Switzerland for version 1.9beta13 would be "WikidPad_de_CH_1.9beta13.po".
+It is important to include the [[WikidPad]] version in the filename. E.g. the name for language German in Switzerland for version 1.9beta13 would be "[[WikidPad]]_de_CH_1.9beta13.po".
 
 
 ## When asking for help
-Especially when you want to know the precise meaning or context of a message and you want to [mailto:mbutscher@gmx.de ask me], it is important that you include the line(s) beginning with '#:' directly above the "msgid" and to tell me the version of WikidPad you are currently translating. These lines contain often file names and line numbers in the code where the message appears, so I can look there and tell you about the message.
+Especially when you want to know the precise meaning or context of a message and you want to [mailto:mbutscher@gmx.de ask me], it is important that you include the line(s) beginning with '#:' directly above the "msgid" and to tell me the version of [[WikidPad]] you are currently translating. These lines contain often file names and line numbers in the code where the message appears, so I can look there and tell you about the message.

@@ -1,7 +1,7 @@
 This plugin automatically evals wikipages when opened. To allow a wikipage to be automatically loaded you should set the property autoeval to "true" or "1"
 
 ```
-"""AutoEval.py
+"""[[AutoEval]].py
 	Automatically evals the page when opened if marked with autoeval property. 
 	v0.1 by chaosct, 28 Apr 2009
 """

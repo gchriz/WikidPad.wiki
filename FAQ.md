@@ -1,1 +1,1 @@
-See FrequentlyAskedQuestions.
+See [[FrequentlyAskedQuestions]].

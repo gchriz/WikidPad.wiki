@@ -42,4 +42,4 @@ log_format = Trac[$(basename)s:$(module)s] $(levelname)s: $(message)s
 ```
 
 ----
-See also: TracIni, TracGuide, TracEnvironment
+See also: [[TracIni]], [[TracGuide]], [[TracEnvironment]]

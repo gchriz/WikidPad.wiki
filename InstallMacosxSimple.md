@@ -7,7 +7,7 @@ The packages are python (a scripting language) and wxPython (a ui library for py
 Download:
 1. download python version 2.6.x from http://www.python.org  (direct link to version 2.6.3: http://python.org/ftp/python/2.6.3/python-2.6.3-macosx.dmg)
 1. download wxPython for python 2.6 unicode version from http://www.wxpython.org (direct link to version 2.8.10.1: http://downloads.sourceforge.net/wxpython/wxPython2.8-osx-unicode-2.8.10.1-universal-py2.6.dmg)
-1. download wikidPad for OS X (direct link to version 2.0beta09_1: http://downloads.sourceforge.net/wikidpad/WikidPad-2.0beta09_1.dmg)
+1. download wikidPad for OS X (direct link to version 2.0beta09_1: http://downloads.sourceforge.net/wikidpad/[[WikidPad]]-2.0beta09_1.dmg)
 
 Install:
 1. open python dmg and install the package

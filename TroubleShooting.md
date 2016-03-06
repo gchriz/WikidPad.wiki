@@ -16,30 +16,30 @@
 **SECTION : Startup Problems:**
 
 * In General:
- If there is a directory "user_extensions" in your WikidPad installation directory then rename it and restart WikidPad. If it works now then one of the installed user extensions causes the problem.
+ If there is a directory "user_extensions" in your [[WikidPad]] installation directory then rename it and restart [[WikidPad]]. If it works now then one of the installed user extensions causes the problem.
 
 * Symptom:
- On WikidPad application startup, the following message appears:
+ On [[WikidPad]] application startup, the following message appears:
  "Error starting wikidPad. global name 'FootnoteRE' is not defined"
  The application closes.
 
 * Cause:
- The file "WikiSyntax.py" was changed in 1.20beta. Your own old modified version is not compatible.
+ The file "[[WikiSyntax]].py" was changed in 1.20beta. Your own old modified version is not compatible.
 
 * Fix:
- Go to your "user_extensions" directory and rename file "WikiSyntax.py" with some other filename extension, for example "WikiSyntax.py.do_not_load". Restart WikidPad and everything should be ok. Next compare the two WikiSyntax.py files and copy your modifications from old to new.
+ Go to your "user_extensions" directory and rename file "[[WikiSyntax]].py" with some other filename extension, for example "[[WikiSyntax]].py.do_not_load". Restart [[WikidPad]] and everything should be ok. Next compare the two [[WikiSyntax]].py files and copy your modifications from old to new.
 
 * Symptom:
 ```
 Version: 'wikidPad 1.8beta1' Session start: 2006-09-09 14:00:17
 Traceback (most recent call last):
-  File "WikidPadStarter.pyo", line 427, in ?
-  File "WikidPadStarter.pyo", line 181, in _init_
+  File "[[WikidPadStarter]].pyo", line 427, in ?
+  File "[[WikidPadStarter]].pyo", line 181, in _init_
   File "wx\_core.pyo", line 7668, in _init_
-  File "wx\_core.pyo", line 7320, in _BootstrapApp
-  File "WikidPadStarter.pyo", line 194, in OnInit
-  File "WikidPadStarter.pyo", line 127, in findDirs
-UnicodeEncodeError: 'ascii' codec can't encode characters in position 26-38: ordinal not in range(128)
+  File "wx\_core.pyo", line 7320, in _[[BootstrapApp]]
+  File "[[WikidPadStarter]].pyo", line 194, in [[OnInit]]
+  File "[[WikidPadStarter]].pyo", line 127, in findDirs
+[[UnicodeEncodeError]]: 'ascii' codec can't encode characters in position 26-38: ordinal not in range(128)
 ```
 
 

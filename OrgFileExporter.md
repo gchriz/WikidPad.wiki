@@ -1,16 +1,16 @@
-# OrgFileExporter.py
+# [[OrgFileExporter]].py
 Download project from github.
 https://github.com/jmones/wikidpad_orgfile_exporter
 
 ## Description
-WikidPad exporter to emacs org-mode files (http://orgmode.org).
+[[WikidPad]] exporter to emacs org-mode files (http://orgmode.org).
 
 ## Features
 This exporter lacks a lot of features. It's just a quick hack to export some data
-from WikidPad. Feel free to improved. Current supported features:
+from [[WikidPad]]. Feel free to improved. Current supported features:
 * Exporting data to a unique file, each word in a node.
-* It uses WikidPad parser classes to get WikidPad data.
-* It uses PyOrgMode library to generate org files.
+* It uses [[WikidPad]] parser classes to get [[WikidPad]] data.
+* It uses [[PyOrgMode]] library to generate org files.
 * It set ups links from wiki words in pages to actual nodes (inserting CUSTOM_ID properties).
 * It processes bold and italics.
 * It processes tables (only simple ones).
@@ -28,14 +28,14 @@ However this features known to be missing:
 
 
 ## Requirements
-* WikidPad version >= 2.2.
-* PyOrgMode (included).
+* [[WikidPad]] version >= 2.2.
+* [[PyOrgMode]] (included).
 
 
 ## Installation
-1. If user_extensions/ folder in WikidPad installation doesn't exist, create it as a sibling of extensions/
-1. Copy OrgFileExporter.py to user_extensions/
-1. Copy PyOrgMode.py to user_extensions/
+1. If user_extensions/ folder in [[WikidPad]] installation doesn't exist, create it as a sibling of extensions/
+1. Copy [[OrgFileExporter]].py to user_extensions/
+1. Copy [[PyOrgMode]].py to user_extensions/
 
 ## Usage
 1. Select Extra/Export

@@ -1,7 +1,7 @@
-# BuildRequirements
+# [[BuildRequirements]]
 All links go to binary Windows versions of the various components.
 
-**For recent versions of WikidPad (1.8beta5 and later):**
+**For recent versions of [[WikidPad]] (1.8beta5 and later):**
 
 Download and install in this order:
 
@@ -12,7 +12,7 @@ Download and install in this order:
 * [ISTool](http://www.istool.org/default.aspx/downloads), a graphical front-end to Inno Setup
 
 
-**For versions of WikidPad 1.2beta1 and later:**
+**For versions of [[WikidPad]] 1.2beta1 and later:**
 
 Download and install in this order:
 
@@ -23,7 +23,7 @@ Download and install in this order:
 * [ISTool](http://www.istool.org/default.aspx/downloads), a graphical front-end to Inno Setup
 
 
-**Up to and including WikidPad 1.16:**
+**Up to and including [[WikidPad]] 1.16:**
 
 * [Python-2.3.4.exe](http://www.python.org/2.3.4/)
 * [wxPythonWIN32-2.4.2.4-Py23.exe](http://prdownloads.sourceforge.net/wxpython/wxPythonWIN32-2.4.2.4-Py23.exe?download) 

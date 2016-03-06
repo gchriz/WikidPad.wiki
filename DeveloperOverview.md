@@ -8,7 +8,7 @@
 * icons - wikidPad icons.
 * installer - The NSIS installer script lives here.
 * tobuild - Required software for wikidPad dev.
-* WikidPadHelp - Help wiki distributed with wikidPad.
+* [[WikidPadHelp]] - Help wiki distributed with wikidPad.
 * build.bat - Builds a wikidPad exe using py2exe.
 * setup.py - The py2exe script.
 The sql_mar files in the root are the gadfly grammar, and compiled grammar. The included
@@ -21,17 +21,17 @@ sql_mar.pyo
 ``` 
 
 ## Source Overview
-* WikidPad.py (in root): Essentially the "main" method for PersonalWikiFrame.py.
-* PersonalWikiFrame.py: This is the meat of wikidPad. Start here.
-* WikiData.py: 2nd most important class. All data access is mediated through this class.
-* WikiTxtCtrl.py: This is the code dealing with Scintilla.
-* WikiTreeCtrl.py: Tree control code.
-* WikiFormatting.py: Container for regex's, and styles.
+* [[WikidPad]].py (in root): Essentially the "main" method for [[PersonalWikiFrame]].py.
+* [[PersonalWikiFrame]].py: This is the meat of wikidPad. Start here.
+* [[WikiData]].py: 2nd most important class. All data access is mediated through this class.
+* [[WikiTxtCtrl]].py: This is the code dealing with Scintilla.
+* [[WikiTreeCtrl]].py: Tree control code.
+* [[WikiFormatting]].py: Container for regex's, and styles.
 * Exporters.py: html/xml export code.
-* TextWrapper.py: I snagged this from somewhere. This runs when you press Ctrl-W.
+* [[TextWrapper]].py: I snagged this from somewhere. This runs when you press Ctrl-W.
 * Enum.py: Also snagged from somewhere, python enums.
 * Config.py: Default fonts. I think I meant to do more with this file. Actually, I think it did do some registration stuff before.
 
 ## API
-See WikidPadApi 
+See [[WikidPadApi]] 
 

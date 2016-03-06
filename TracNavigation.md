@@ -13,7 +13,7 @@ Note that it is still not possible to customize the **contextual navigation bar*
 In the following example, we rename the link to the Wiki start "Home", and hide the "Help/Guide" link. 
 We also make the "View Tickets" entry link to a specific report.
 
-Relevant excerpt from the TracIni:
+Relevant excerpt from the [[TracIni]]:
 ```
 [mainnav]
 wiki.label = Home
@@ -24,4 +24,4 @@ help = disabled
 ```
 
 ----
-See also: TracInterfaceCustomization, the TracHacks:NavAddPlugin (still needed for adding entries)
+See also: [[TracInterfaceCustomization]], the [[TracHacks]]:[[NavAddPlugin]] (still needed for adding entries)

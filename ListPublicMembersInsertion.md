@@ -3,11 +3,11 @@ import os, urllib
 import wx
 
 ''' 
-A Insertion plugin for WikidPad to show the members of WikidPad objects 
+A Insertion plugin for [[WikidPad]] to show the members of [[WikidPad]] objects 
 
 Written by Eric Tolman (tolmaneric@gmail.com)
 '''
-WIKIDPAD_PLUGIN = (("InsertionByKey", 1),)
+WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1),)
 
 def describeInsertionKeys(ver, app):
 	"""
@@ -18,13 +18,13 @@ def describeInsertionKeys(ver, app):
 	Examples
 	[:listmembers:]			Would output the default set (wiki, editor, exporter, exporttype, insToken
 	[:listmembers:wiki;2] 	Would output the members of wiki and the members of each of wiki's data members
-	[:listmembers:wiki.BackgroundColour]	Would output the members of wiki.BackgroundColour
+	[:listmembers:wiki.[[BackgroundColour]]]	Would output the members of wiki.[[BackgroundColour]]
 	
 	"""
-	return ((u"listmembers", ("wikidpad_language",), ListMembersHandler),)
+	return ((u"listmembers", ("wikidpad_language",), [[ListMembersHandler]]),)
 
 
-class ListMembersHandler:
+class [[ListMembersHandler]]:
 	"""
 	Class fulfilling the "insertion by key" protocol.
 	"""

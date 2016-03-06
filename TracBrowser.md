@@ -13,7 +13,7 @@ header again.
 The browser can be used to navigate through the directory structure 
 by clicking on the directory names. Clicking on a file name will show
 the contents of the file. Clicking on the revision number of a file or
-directory will take you to the TracRevisionLog for that file.
+directory will take you to the [[TracRevisionLog]] for that file.
 Note that there's also a _Revision Log_ navigation link that will do
 the same for the path currently being examined.
 
@@ -37,4 +37,4 @@ For the Subversion backend, some additional features are available:
  - support for ```svn:externals``` property (which can be [TracIni#svn:externals-section configured])
 
 ----
-See also: TracGuide, TracChangeset, TracFineGrainedPermissions
+See also: [[TracGuide]], [[TracChangeset]], [[TracFineGrainedPermissions]]

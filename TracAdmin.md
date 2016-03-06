@@ -1,9 +1,9 @@
-# TracAdmin
+# [[TracAdmin]]
 [[TracGuideToc]]
 
 Trac is distributed with a powerful command-line configuration tool. This tool can be used  to configure and customize your Trac-installation to better fit your needs.
 
-Some of those operations can also be performed via the _Admin_ web interface, an updated version of the [WebAdmin](http://trac.edgewall.org/wiki/WebAdmin) plugin now integrated within Trac (since version 0.11).
+Some of those operations can also be performed via the _Admin_ web interface, an updated version of the [WebAdmin](http://trac.edgewall.org/wiki/[[WebAdmin]]) plugin now integrated within Trac (since version 0.11).
 
 ## Usage
 You can get a comprehensive list of the available options, commands and sub-commands by invoking ```trac-admin``` with the ```help``` command:.
@@ -11,7 +11,7 @@ You can get a comprehensive list of the available options, commands and sub-comm
 trac-admin help
 ```
 
-Unless you're executing the ```help```, ```about``` or ```version``` sub-commands, you'll need to specify the path to the TracEnvironment that you want to administer as the first argument, for example:
+Unless you're executing the ```help```, ```about``` or ```version``` sub-commands, you'll need to specify the path to the [[TracEnvironment]] that you want to administer as the first argument, for example:
 ```
 trac-admin /path/to/projenv wiki list
 ```
@@ -38,6 +38,6 @@ To get help on all the Wiki-related commands, run:
 
 ### Notes
 The ```initenv``` also supports an extra ```--inherit``` option, which can be used to specify the ```[inherit] file``` option at environment creation time so that only the options _not_ already specified in the global configuration file will be written in the conf/trac.ini file of the newly created environment.
-See TracIni#GlobalConfiguration.
+See [[TracIni]]#[[GlobalConfiguration]].
 ----
-See also: TracGuide, TracBackup, TracPermissions, TracEnvironment, TracIni, TracMigrate
+See also: [[TracGuide]], [[TracBackup]], [[TracPermissions]], [[TracEnvironment]], [[TracIni]], [[TracMigrate]]

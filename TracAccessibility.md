@@ -7,7 +7,7 @@ _Note that when using Internet Explorer on Windows, you need to hit ```<Enter>``
 _Note that when using Firefox 2.0 on Windows, you need to hit ```<Shift> + <Alt> + <Key>```._
 
 ## Global Access Keys
-* ```1``` - WikiStart
+* ```1``` - [[WikiStart]]
 * ```2``` - [Timeline](TracTimeline)
 * ```3``` - [Roadmap](TracRoadmap)
 * ```4``` - [Search](TracSearch)
@@ -20,4 +20,4 @@ _Note that when using Firefox 2.0 on Windows, you need to hit ```<Shift> + <Alt>
 
 
 ----
-See also: TracGuide
+See also: [[TracGuide]]

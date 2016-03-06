@@ -52,7 +52,7 @@ tickets.href = /report/24
 help = disabled
 ```
 
-See also TracNavigation for a more detailed explanation of the mainnav and metanav terms.
+See also [[TracNavigation]] for a more detailed explanation of the mainnav and metanav terms.
 
 ## Site Appearance
 Trac is using [Genshi](http://genshi.edgewall.org) as the templating engine. Documentation is yet to be written, in the meantime the following tip should work.
@@ -100,7 +100,7 @@ Example snippet of adding introduction text to the new ticket form (hide when pr
 </form>
 ```
 
-If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file already exists, it can actually be loaded by using a workaroud - providing it contains no ClearSilver processing. In addition, as only one element can be imported, the content needs some sort of wrapper such as a ```<div>``` block or other similar parent container. The XInclude namespace must be specified to allow includes, but that can be moved to document root along with the others:
+If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file already exists, it can actually be loaded by using a workaroud - providing it contains no [[ClearSilver]] processing. In addition, as only one element can be imported, the content needs some sort of wrapper such as a ```<div>``` block or other similar parent container. The XInclude namespace must be specified to allow includes, but that can be moved to document root along with the others:
 ```xml
 <form py:match="div[@id='content' and @class='ticket']/form" py:attrs="select('@*')"
         xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -147,21 +147,21 @@ Once you've created your custom template you will need to configure the webserve
 
 For [FastCGI](TracFastCgi):
 {{{
-FastCgiConfig -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects \
+[[FastCgiConfig]] -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects \
               -initial-env TRAC_ENV_INDEX_TEMPLATE=/path/to/template
 ```
 
 For [mod_python](TracModPython):
 ```
-PythonOption TracEnvIndexTemplate /path/to/template
+[[PythonOption]] [[TracEnvIndexTemplate]] /path/to/template
 ```
 
 For [CGI](TracCgi):
 ```
-SetEnv TRAC_ENV_INDEX_TEMPLATE /path/to/template
+[[SetEnv]] TRAC_ENV_INDEX_TEMPLATE /path/to/template
 ```
 
-For [wiki:TracStandalone], you'll need to set up the ```TRAC_ENV_INDEX_TEMPLATE` environment variable in the shell used to launch tracd:
+For [[TracStandalone]], you'll need to set up the ```TRAC_ENV_INDEX_TEMPLATE` environment variable in the shell used to launch tracd:
  - Unix
    ```sh
 $ export TRAC_ENV_INDEX_TEMPLATE=/path/to/template
@@ -172,4 +172,4 @@ $ set TRAC_ENV_INDEX_TEMPLATE=/path/to/template
    ```
 
 ----
-See also TracGuide, TracIni
+See also [[TracGuide]], [[TracIni]]

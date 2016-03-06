@@ -1,8 +1,8 @@
-# CsvTableIns
+# ![[CsvTableIns]]
 ## Description
 A simple plugin to insert delimited data files as a table.
 
-Save the attached [CsvTableIns.py](attachments/CsvToTableIns/CsvTableIns.py) file to your WikidPad/user_extensions folder.
+Save the attached [CsvTableIns.py](attachments/[[CsvToTableIns]]/[[CsvTableIns]].py) file to your [[WikidPad]]/user_extensions folder.
 
 ## Usage
 put this tag in your page for comma separated files

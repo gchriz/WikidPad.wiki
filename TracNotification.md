@@ -104,7 +104,7 @@ from:(<smtp_from>) (("Reporter: <username>" -Changes) OR "Changes (by <username>
 to delete these notifications.
 
 ## Troubleshooting
-If you cannot get the notification working, first make sure the log is activated and have a look at the log to find if an error message has been logged. See TracLogging for help about the log feature.
+If you cannot get the notification working, first make sure the log is activated and have a look at the log to find if an error message has been logged. See [[TracLogging]] for help about the log feature.
 
 Notification errors are not reported through the web interface, so the user who submit a change or a new ticket never gets notified about a notification failure. The Trac administrator needs to look at the log to find the error trace.
 
@@ -128,7 +128,7 @@ The trouble is that a regular user may connect to the SMTP server, but the web s
 sudo -u www-data telnet localhost 25
 ```
 
-In such a case, you need to configure your server so that the web server is authorize to post to the SMTP server. The actual settings depend on your Linux distribution and current security policy. You may find help browsing the Trac MailingList archive.
+In such a case, you need to configure your server so that the web server is authorize to post to the SMTP server. The actual settings depend on your Linux distribution and current security policy. You may find help browsing the Trac [[MailingList]] archive.
 
 Relevant ML threads:
 * SELinux: http://article.gmane.org/gmane.comp.version-control.subversion.trac.general/7518
@@ -141,4 +141,4 @@ The default Trac configuration uses Base64 encoding to send emails to the recipi
 Quoted printable encoding works better with languages that use one of the Latin charsets. For Asian charsets, it is recommended to stick with the Base64 encoding.
 
 ----
-See also: TracTickets, TracIni, TracGuide
+See also: [[TracTickets]], [[TracIni]], [[TracGuide]]

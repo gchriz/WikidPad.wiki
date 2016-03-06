@@ -9,7 +9,7 @@ Environment upgrades are not necessary for minor version releases unless otherwi
 Typically, there are four steps involved in upgrading to a newer version of Trac:
 
 ### Update the Trac Code
-Get the new version as described in TracInstall, or your operating system specific procedure.
+Get the new version as described in [[TracInstall]], or your operating system specific procedure.
 
 If you do a manual (not operating system specific) upgrade, you may also later on want to remove the existing Trac code by deleting the ```trac``` directory from the Python ```lib/site-packages``` directory.
 
@@ -35,7 +35,7 @@ Note that if you are using a PostgreSQL database, this command will fail with th
 trac-admin /path/to/projenv upgrade --no-backup
 ```
 
-If you are using custom CSS styles or modified templates in the templates directory of the TracEnvironment, you will need to convert them to the Genshi way of doing things. To continue to use your style sheet, follow the instructions at TracInterfaceCustomization#SiteAppearance.
+If you are using custom CSS styles or modified templates in the templates directory of the [[TracEnvironment]], you will need to convert them to the Genshi way of doing things. To continue to use your style sheet, follow the instructions at [[TracInterfaceCustomization]]#[[SiteAppearance]].
 
 ### Update the Trac Documentation
 Every [TracEnvironment Trac environment] includes a copy of the Trac documentation for the installed version. As you probably want to keep the included documentation in sync with the installed version of Trac, [TracAdmin trac-admin] provides a command to upgrade the documentation:
@@ -43,10 +43,10 @@ Every [TracEnvironment Trac environment] includes a copy of the Trac documentati
 trac-admin /path/to/projenv wiki upgrade
 ```
 
-Note that this procedure will of course leave your ```WikiStart``` page intact.
+Note that this procedure will of course leave your ```[[WikiStart]]``` page intact.
 
 ### Trac Macros, Plugins
-The Trac macros will need to be adapted, as the old-style wiki-macros are not supported anymore (due to the drop of ClearSilver and the HDF); they need to be converted to the new-style macros, see WikiMacros. When they are converted to the new style, they need to be placed into the plugins directory instead and not wiki-macros, which is no longer scanned for macros or plugins.
+The Trac macros will need to be adapted, as the old-style wiki-macros are not supported anymore (due to the drop of [[ClearSilver]] and the HDF); they need to be converted to the new-style macros, see [[WikiMacros]]. When they are converted to the new style, they need to be placed into the plugins directory instead and not wiki-macros, which is no longer scanned for macros or plugins.
 
 ### Restart the Web Server
 If you are not running [CGI](TracCgi), reload the new Trac code by restarting your web server.
@@ -62,14 +62,14 @@ ERROR: Skipping "trac.about = trac.about": (can't import "No module named about"
 ```
 Remove the ```Lib/site-packages/trac``` folder and reinstall.
 ### Wiki Upgrade
-```trac-admin``` will not delete or remove pages that were in version 0.10 but now are not in version 0.11, such as WikiMacros.
+```trac-admin``` will not delete or remove pages that were in version 0.10 but now are not in version 0.11, such as [[WikiMacros]].
 
 ## Changing Database Backend
 ## SQLite to PostgreSQL
-The [sqlite2pg](http://trac-hacks.org/wiki/SqliteToPgScript) script on [trac-hacks.org](http://trac-hacks.org) has been written to assist in migrating a SQLite database to a PostgreSQL database
+The [sqlite2pg](http://trac-hacks.org/wiki/[[SqliteToPgScript]]) script on [trac-hacks.org](http://trac-hacks.org) has been written to assist in migrating a SQLite database to a PostgreSQL database
 
 ## Older Versions
-For upgrades from former versions refer to wiki:0.10/TracUpgrade.
+For upgrades from former versions refer to wiki:0.10/[[TracUpgrade]].
 
 -----
-See also: TracGuide, TracInstall
+See also: [[TracGuide]], [[TracInstall]]

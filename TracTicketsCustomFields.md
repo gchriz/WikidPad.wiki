@@ -135,4 +135,4 @@ INSERT INTO ticket_custom
 ```
 
 ----
-See also: TracTickets, TracIni
+See also: [[TracTickets]], [[TracIni]]

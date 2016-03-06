@@ -5,7 +5,7 @@ The Trac ticket database provides simple but effective tracking of issues and bu
 
 As the central project management element of Trac, tickets are used for **project tasks_', '''feature requests''', '''bug reports''' and '_software support issues**. 
 
-As with the TracWiki, this subsystem has been designed with the goal of making user contribution and participation as simple as possible. It should be as easy as possible to report bugs, ask questions and suggest improvements.
+As with the [[TracWiki]], this subsystem has been designed with the goal of making user contribution and participation as simple as possible. It should be as easy as possible to report bugs, ask questions and suggest improvements.
 
 An issue is assigned to a person who must resolve it or reassign the ticket to someone else.
 All tickets can be edited, annotated, assigned, prioritized and discussed at any time.
@@ -32,9 +32,9 @@ A  ticket contains the following information attributes:
 
 **Note:** Versions of Trac prior to 0.9 did not have the _type'' field, but instead provided a ''severity'' field and different default values for the ''priority'' field. This change was done to simplify the ticket model by removing the somewhat blurry distinction between ''priority'' and ''severity''. However, the old model is still available if you prefer it: just add/modify the default values of the ''priority'' and ''severity'', and optionally hide the ''type_ field by removing all the possible values through [trac-admin](TracAdmin).
 
-**Note:** the [type](TicketTypes), [component](TicketComponent), version, priority and severity fields can be managed with [trac-admin](TracAdmin) or with the WebAdmin plugin.
+**Note:** the [type](TicketTypes), [component](TicketComponent), version, priority and severity fields can be managed with [trac-admin](TracAdmin) or with the [[WebAdmin]] plugin.
 
-**Note:** Description of the builtin _priority_ values is available at [wiki:TicketTypes#Whyistheseverityfieldgone]
+**Note:** Description of the builtin _priority_ values is available at [[TicketTypes#Whyistheseverityfieldgone]]
 
 ## Changing and Commenting Tickets
 Once a ticket has been entered into Trac, you can at any time change the
@@ -47,14 +47,14 @@ When viewing a ticket, the history of changes will appear below the main ticket 
 understanding the motivation behind a design- or implementation choice easier,
 when returning to it later.''
 
-**Note:** An important feature is being able to use TracLinks and
-WikiFormatting in ticket descriptions and comments. Use TracLinks to refer to
+**Note:** An important feature is being able to use [[TracLinks]] and
+[[WikiFormatting]] in ticket descriptions and comments. Use [[TracLinks]] to refer to
 other issues, changesets or files to make your ticket more specific and easier
 to understand.
 
-**Note:** See TracNotification for how to configure email notifications of ticket changes.
+**Note:** See [[TracNotification]] for how to configure email notifications of ticket changes.
 
-**Note:** See TracWorkflow for information about the state transitions (ticket lifecycle), and how this workflow can be customized.
+**Note:** See [[TracWorkflow]] for information about the state transitions (ticket lifecycle), and how this workflow can be customized.
 
 ## Default Values for Drop-Down Fields
 The option selected by default for the various drop-down fields can be set in [trac.ini](TracIni), in the ```[ticket]``` section:
@@ -72,7 +72,7 @@ If any of these options are omitted, the default value will either be the first 
 ## Hiding Fields and Adding Custom Fields
 Many of the default ticket fields can be hidden from the ticket web interface simply by removing all the possible values through [trac-admin](TracAdmin). This of course only applies to drop-down fields, such as _type'', ''priority'', ''severity'', ''component'', ''version'' and ''milestone_.
 
-Trac also lets you add your own custom ticket fields. See TracTicketsCustomFields for more information.
+Trac also lets you add your own custom ticket fields. See [[TracTicketsCustomFields]] for more information.
 
 
 ## Assign-to as Drop-Down List
@@ -101,4 +101,4 @@ Possible variables are :
 **Example:** _/trac/newticket?summary=Compile%20Error&version=1.0&component=gui_
 
 ----
-See also:  TracGuide, TracWiki, TracTicketsCustomFields, TracNotification, TracReports, TracQuery
+See also:  [[TracGuide]], [[TracWiki]], [[TracTicketsCustomFields]], [[TracNotification]], [[TracReports]], [[TracQuery]]

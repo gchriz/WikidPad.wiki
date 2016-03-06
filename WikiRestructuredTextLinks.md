@@ -1,4 +1,4 @@
-# TracLinks in reStructuredText
+# [[TracLinks]] in reStructuredText
 This document illustrates how to use the ````..trac::`````` directive in reStructureThe page is written like
 
 ```
@@ -11,7 +11,7 @@ Examples:
 * Changesets: :trac:```r1```, :trac:```[1]``` or :trac:```changeset:1```
 * Revision log: :trac:```r1:3```, :trac:```[1:3]``` or :trac:```log:@1:3```, :trac:```log:trunk@1:3```
 * Diffs (since version 0.10): :trac:```diff:@20:30```, :trac:```diff:tags/trac-0.9.2/wiki-default//tags/trac-0.9.3/wiki-default``` or :trac:```diff:trunk/trac@3538//sandbox/vc-refactoring/trac@3539```
-* Wiki pages: :trac:```CamelCase``` or :trac:```wiki:CamelCase```
+* Wiki pages: :trac:```[[CamelCase]]``` or :trac:```wiki:[[CamelCase]]```
 * Milestones: :trac:```milestone:1.0```
 * Attachment: :trac:```attachment:ticket:944:attachment.1073.diff```
 * Files: :trac:```source:trunk/COPYING```
@@ -32,7 +32,7 @@ Examples:
 * Changesets: :trac:```r1```, :trac:```[1]``` or :trac:```changeset:1```
 * Revision log: :trac:```r1:3```, :trac:```[1:3]``` or :trac:```log:@1:3```, :trac:```log:trunk@1:3```
 * Diffs (since version 0.10): :trac:```diff:@20:30```, :trac:```diff:tags/trac-0.9.2/wiki-default//tags/trac-0.9.3/wiki-default``` or :trac:```diff:trunk/trac@3538//sandbox/vc-refactoring/trac@3539```
-* Wiki pages: :trac:```CamelCase``` or :trac:```wiki:CamelCase```
+* Wiki pages: :trac:```[[CamelCase]]``` or :trac:```wiki:[[CamelCase]]```
 * Milestones: :trac:```milestone:1.0```
 * Attachment: :trac:```attachment:ticket:944:attachment.1073.diff```
 * Files: :trac:```source:trunk/COPYING```
@@ -63,4 +63,4 @@ See _```ticket:123`
 The above form has the additional benefit of allowing you to specify an explicit label for the link.
 
 ----
-See also: WikiRestructuredText, TracLinks
+See also: [[WikiRestructuredText]], [[TracLinks]]

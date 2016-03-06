@@ -121,18 +121,18 @@ An environment directory will usually consist of the following files and directo
 * ```VERSION``` - Contains the environment version identifier.
 * ```attachments``` - Attachments to wiki pages and tickets are stored here.
 * ```conf```
- * ```trac.ini``` - Main configuration file. See TracIni.
+ * ```trac.ini``` - Main configuration file. See [[TracIni]].
 * ```db```
  * ```trac.db``` - The SQLite database (if you're using SQLite).
 * ```htdocs``` - directory containing web resources, which can be referenced in Genshi templates. **_(0.11 only)_**
 * ```log``` - default directory for log files, if logging is turned on and a relative path is given.
 * ```plugins``` - Environment-specific [plugins](TracPlugins) (Python eggs, since [milestone:0.10])
-* ```templates``` - Custom ClearSilver environment-specific templates. **_(0.10 only)_**
+* ```templates``` - Custom [[ClearSilver]] environment-specific templates. **_(0.10 only)_**
  * ```site_css.cs``` - Custom CSS rules.
  * ```site_footer.cs``` - Custom page footer.
  * ```site_header.cs``` - Custom page header.
 * ```templates``` - Custom Genshi environment-specific templates. **_(0.11 only)_**
- * ```site.html``` - method to customize header, footer, and style, described in TracInterfaceCustomization#SiteAppearance
+ * ```site.html``` - method to customize header, footer, and style, described in [[TracInterfaceCustomization]]#[[SiteAppearance]]
 * ```wiki-macros``` - Environment-specific [WikiMacros Wiki macros]. **_(0.10 only)_**
 
   '''Note: don't confuse a Trac environment directory with the source code repository directory.
@@ -140,4 +140,4 @@ It happens that the above structure is loosely modelled after the Subversion rep
 structure, but they are not and _must not'' be located at the same place.'_
 
 ----
-See also: TracAdmin, TracBackup, TracIni, TracGuide
+See also: [[TracAdmin]], [[TracBackup]], [[TracIni]], [[TracGuide]]

@@ -83,7 +83,7 @@ While creating or modifying a ticket workfow, ```contrib/workflow/workflow_parse
 This can be done as follows (your install path may be different).
 ```
 cd /var/local/trac_devel/contrib/workflow/
-sudo ./showworkflow /srv/trac/PlannerSuite/conf/trac.ini
+sudo ./showworkflow /srv/trac/[[PlannerSuite]]/conf/trac.ini
 ```
 And then open up the resulting ```trac.pdf``` file created by the script (it will be in the same directory as the ```trac.ini``` file).
 
@@ -124,7 +124,7 @@ resolve.permissions = TICKET_MODIFY
 ## Advanced Ticket Workflow Customization
 If the customization above is not extensive enough for your needs, you can extend the workflow using plugins.  These plugins can provide additional operations for the workflow (like code_review), or implement side-effects for an action (such as triggering a build) that may not be merely simple state changes.  Look at [trac:source:trunk/sample-plugins/workflow sample-plugins/workflow] for a few simple examples to get started.
 
-But if even that is not enough, you can disable the ConfigurableTicketWorkflow component and create a plugin that completely replaces it.
+But if even that is not enough, you can disable the ![[ConfigurableTicketWorkflow]] component and create a plugin that completely replaces it.
 
 ## some ideas for next steps
 New enhancement ideas for the workflow system should be filed as enhancement tickets against the ```ticket system``` component.  If desired, add a single-line link to that ticket here.

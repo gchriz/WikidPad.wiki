@@ -1,4 +1,4 @@
-This is a keyword plugin to render formulas with LaTex becaus mimetex isn't so nice (but mimetex doesn't need dependencies).
+This is a keyword plugin to render formulas with [[LaTex]] becaus mimetex isn't so nice (but mimetex doesn't need dependencies).
 Dependencies:
 * dvipng (usually included in latex distributions, like texlive)
 * latex 
@@ -6,7 +6,7 @@ You have to set the latex and dvipng executables (in Linux usually installed in 
 the keyword is eq.
 [:eq:"H \Psi = E \Psi"]
 
-(Note: Another Latex rendering plugin you may wish to consider is the MathJaxPlugin.)
+(Note: Another Latex rendering plugin you may wish to consider is the [[MathJaxPlugin]].)
 
 
 
@@ -18,29 +18,29 @@ import subprocess
 
 import wx
 
-from pwiki.StringOps import mbcsEnc
+from pwiki.[[StringOps]] import mbcsEnc
 
-WIKIDPAD_PLUGIN = (("InsertionByKey", 1), ("Options", 1))
+WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1), ("Options", 1))
 
 def describeInsertionKeys(ver, app):
     """
-    API function for "InsertionByKey" plugins
+    API function for "[[InsertionByKey]]" plugins
     Returns a sequence of tuples describing the supported
     insertion keys. Each tuple has the form (insKey, exportTypes, handlerFactory)
     where insKey is the insertion key handled, exportTypes is a sequence of
     strings describing the supported export types and handlerFactory is
     a factory function (normally a class) taking the wxApp object as
     parameter and returning a handler object fulfilling the protocol
-    for "insertion by key" (see EqnHandler as example).
+    for "insertion by key" (see [[EqnHandler]] as example).
 
     ver -- API version (can only be 1 currently)
     app -- wxApp object
     """
     return ((u"eq", ("html_single", "html_previewWX", "html_preview",
-            "html_multi"), EqnHandler),)
+            "html_multi"), [[EqnHandler]]),)
 
 
-class EqnHandler:
+class [[EqnHandler]]:
     """
     Class fulfilling the "insertion by key" protocol.
     """
@@ -96,7 +96,7 @@ class EqnHandler:
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
         
-        For HtmlExporter a unistring is returned with the HTML code
+        For [[HtmlExporter]] a unistring is returned with the HTML code
         to insert instead of the insertion.        
         """
         bstr = urllib.quote(mbcsEnc(insToken.value, "replace")[0])
@@ -107,8 +107,8 @@ class EqnHandler:
             return u""
         
         if self.extAppExe == "":
-            # No path to LaTeX executable -> show message
-            return u"<pre>" + _(u"[Please set path to LaTeX executable]") + \
+            # No path to [[LaTe]]X executable -> show message
+            return u"<pre>" + _(u"[Please set path to [[LaTe]]X executable]") + \
                     "</pre>"
         if self.extConvExe == "":
             # No path to dvipng executable -> show message
@@ -135,7 +135,7 @@ class EqnHandler:
         texfile=open(urltex, "w")
         texfile.write(template)
         texfile.close()
-        # Run LaTeX process
+        # Run [[LaTe]]X process
         options="-output-directory="+os.path.dirname(urltex)
         proc=subprocess.Popen((self.extAppExe, options, "-halt-on-error",  urltex), stdout=subprocess.PIPE)
         trash=proc.communicate() # Eating the stdout > /dev/null
@@ -184,10 +184,10 @@ def registerOptions(ver, app):
     app.getDefaultGlobalConfigDict()[("main", "plugin_laTex_exePath")] = u""
     app.getDefaultGlobalConfigDict()[("main", "plugin_dvipng_exePath")] = u""
     # Register panel in options dialog
-    app.addOptionsDlgPanel(LaTexOptionsPanel, u"  LaTeX")
+    app.addOptionsDlgPanel(LaTexOptionsPanel, u"  [[LaTe]]X")
 
 
-class LaTexOptionsPanel(wx.Panel):
+class [[LaTexOptionsPanel]](wx.Panel):
     def _init_(self, parent, optionsDlg, app):
         """
         Called when "Options" dialog is opened to show the panel.
@@ -199,23 +199,23 @@ class LaTexOptionsPanel(wx.Panel):
         
         pt = self.app.getGlobalConfig().get("main", "plugin_laTex_exePath", "")
         dp= self.app.getGlobalConfig().get("main", "plugin_dvipng_exePath", "")
-        self.tfPath = wx.TextCtrl(self, -1, pt)
-        self.dpPath= wx.TextCtrl(self, -1, dp)
-        mainsizer = wx.BoxSizer(wx.VERTICAL)
+        self.tfPath = wx.[[TextCtrl]](self, -1, pt)
+        self.dpPath= wx.[[TextCtrl]](self, -1, dp)
+        mainsizer = wx.[[BoxSizer]](wx.VERTICAL)
 
-        inputsizer = wx.BoxSizer(wx.HORIZONTAL)
-        inputsizer.Add(wx.StaticText(self, -1, _(u"Path to LaTeX:")), 0,
+        inputsizer = wx.[[BoxSizer]](wx.HORIZONTAL)
+        inputsizer.Add(wx.[[StaticText]](self, -1, _(u"Path to [[LaTe]]X:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer.Add(self.tfPath, 1, wx.ALL | wx.EXPAND, 5)
         
-        inputsizer1 = wx.BoxSizer(wx.HORIZONTAL)
-        inputsizer1.Add(wx.StaticText(self, -1, _(u"Path to dvipng:")), 0,
+        inputsizer1 = wx.[[BoxSizer]](wx.HORIZONTAL)
+        inputsizer1.Add(wx.[[StaticText]](self, -1, _(u"Path to dvipng:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer1.Add(self.dpPath, 1, wx.ALL | wx.EXPAND, 5)
         
         mainsizer.Add(inputsizer, 0, wx.EXPAND)
         mainsizer.Add(inputsizer1, 0, wx.EXPAND)
-        self.SetSizer(mainsizer)
+        self.[[SetSizer]](mainsizer)
         self.Fit()
 
     def setVisible(self, vis):
@@ -247,8 +247,8 @@ class LaTexOptionsPanel(wx.Panel):
         all values from text fields, checkboxes, ... into the configuration
         file.
         """
-        pt = self.tfPath.GetValue()
-        dp = self.dpPath.GetValue()
+        pt = self.tfPath.[[GetValue]]()
+        dp = self.dpPath.[[GetValue]]()
         
         self.app.getGlobalConfig().set("main", "plugin_laTex_exePath", pt)
         self.app.getGlobalConfig().set("main", "plugin_dvipng_exePath", dp)

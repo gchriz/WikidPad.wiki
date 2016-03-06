@@ -37,7 +37,7 @@ etc....
 
 ---
 
-Comment / Suggestions welcome (post to the WikidPad group)
+Comment / Suggestions welcome (post to the [[WikidPad]] group)
 
 -----
 

@@ -4,7 +4,7 @@
 The Trac reports module provides a simple, yet powerful reporting facility
 to present information about tickets in the Trac database.
 
-Rather than have its own report definition format, TracReports relies on standard SQL
+Rather than have its own report definition format, [[TracReports]] relies on standard SQL
 ```SELECT``` statements for custom report definition. 
 
 **Note:** _The report module is being phased out in its current form because it seriously limits the ability of the Trac team to make adjustments to the underlying database schema. We believe that the [query module](TracQuery) is a good replacement that provides more flexibility and better usability. While there are certain reports that cannot yet be handled by the query module, we intend to further enhance it so that at some point the reports module can be completely removed. This also means that there will be no major enhancements to the report module anymore._
@@ -21,7 +21,7 @@ Rather than have its own report definition format, TracReports relies on standar
 A report consists of these basic parts:
 * **ID** -- Unique (sequential) identifier 
 * **Title**  -- Descriptive title
-* **Description**  -- A brief description of the report, in WikiFormatting text.
+* **Description**  -- A brief description of the report, in [[WikiFormatting]] text.
 * **Report Body** -- List of results from report query, formatted according to the methods described below.
 * **Footer** -- Links to alternative download formats for this report.
 
@@ -46,7 +46,7 @@ Keep in mind that the integrity has to be maintained (i.e., ID has to be unique,
 ## Navigating Tickets
 Clicking on one of the report results will take you to that ticket. You can navigate through the results by clicking the _Next Ticket'' or ''Previous Ticket'' links just below the main menu bar, or click the ''Back to Report_ link to return to the report page.
 
-You can safely edit any of the tickets and continue to navigate through the results using the Next/Previous/Back to Report links after saving your results, but when you return to the report, there will be no hint about what has changed, as would happen if you were navigating a list of tickets obtained from a query (see TracQuery#NavigatingTickets). _(since 0.11)_
+You can safely edit any of the tickets and continue to navigate through the results using the Next/Previous/Back to Report links after saving your results, but when you return to the report, there will be no hint about what has changed, as would happen if you were navigating a list of tickets obtained from a query (see [[TracQuery]]#[[NavigatingTickets]]). _(since 0.11)_
 
 ## Alternative Download Formats
 Aside from the default HTML view, reports can also be exported in a number of alternative formats.
@@ -61,7 +61,7 @@ Export the report as plain text, each row on its own line, columns separated by 
 Like above, but uses tabs (\t) instead of comma.
 
 ### RSS - XML Content Syndication
-All reports support syndication using XML/RSS 2.0. To subscribe to an RSS feed, click the orange 'XML' icon at the bottom of the page. See TracRss for general information on RSS support in Trac.
+All reports support syndication using XML/RSS 2.0. To subscribe to an RSS feed, click the orange 'XML' icon at the bottom of the page. See [[TracRss]] for general information on RSS support in Trac.
 
 ----
 
@@ -95,7 +95,7 @@ The _ticket_ table has the following columns:
 * description
 * keywords
 
-See TracTickets for a detailed description of the column fields.
+See [[TracTickets]] for a detailed description of the column fields.
 
 **all active tickets, sorted by priority and time**
 
@@ -158,7 +158,7 @@ result grouping and user-defined CSS styles. To create such reports, we'll use
 specialized SQL statements to control the output of the Trac report engine.
 
 ## Special Columns
-To format reports, TracReports looks for 'magic' column names in the query
+To format reports, [[TracReports]] looks for 'magic' column names in the query
 result. These 'magic' names are processed and affect the layout and style of the 
 final report.
 
@@ -236,11 +236,11 @@ SELECT p.value AS _color_,
 ```
 
 ### Reporting on custom fields
-If you have added custom fields to your tickets (a feature since v0.8, see TracTicketsCustomFields), you can write a SQL query to cover them. You'll need to make a join on the ticket_custom table, but this isn't especially easy.
+If you have added custom fields to your tickets (a feature since v0.8, see [[TracTicketsCustomFields]]), you can write a SQL query to cover them. You'll need to make a join on the ticket_custom table, but this isn't especially easy.
 
-If you have tickets in the database _before_ you declare the extra fields in trac.ini, there will be no associated data in the ticket_custom table. To get around this, use SQL's "LEFT OUTER JOIN" clauses. See TracIniReportCustomFieldSample for some examples.
+If you have tickets in the database _before_ you declare the extra fields in trac.ini, there will be no associated data in the ticket_custom table. To get around this, use SQL's "LEFT OUTER JOIN" clauses. See [[TracIniReportCustomFieldSample]] for some examples.
 
 **Note that you need to set up permissions in order to see the buttons for adding or editing reports.**
 
 ----
-See also: TracTickets, TracQuery, TracGuide, [Query Language Understood by SQLite](http://www.sqlite.org/lang_expr.html)
+See also: [[TracTickets]], [[TracQuery]], [[TracGuide]], [Query Language Understood by SQLite](http://www.sqlite.org/lang_expr.html)

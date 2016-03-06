@@ -4,13 +4,13 @@
 The roadmap provides a view on the [ticket system](TracTickets) that helps planning and managing the future development of a project.
 
 ## The Roadmap View
-Basically, the roadmap is just a list of future milestones. You can add a description to milestones (using WikiFormatting) describing main objectives, for example. In addition, tickets targeted for a milestone are aggregated, and the ratio between active and resolved tickets is displayed as a milestone progress bar.
+Basically, the roadmap is just a list of future milestones. You can add a description to milestones (using [[WikiFormatting]]) describing main objectives, for example. In addition, tickets targeted for a milestone are aggregated, and the ratio between active and resolved tickets is displayed as a milestone progress bar.
 
 ## The Milestone View
 It is possible to drill down into this simple statistic by viewing the individual milestone pages. By default, the active/resolved ratio will be grouped and displayed by component. You can also regroup the status by other criteria, such as ticket owner or severity. Ticket numbers are linked to [custom queries](TracQuery) listing corresponding tickets.
 
 ## Roadmap Administration
-It is possible to add, modify and remove milestones using either TracAdmin or the web interface. 
+It is possible to add, modify and remove milestones using either [[TracAdmin]] or the web interface. 
 
 **Note:** Milestone descriptions can currently only be edited from the web interface. With appropriate permissions, you'll see buttons for milestone management on the roadmap and milestone pages.
 
@@ -23,4 +23,4 @@ To subscribe to the roadmap, copy the iCalendar link from the roadmap (found at 
 
 More information about iCalendar can be found at [Wikipedia](http://en.wikipedia.org/wiki/ICalendar).
 ----
-See also: TracTickets, TracReports, TracQuery, TracGuide
+See also: [[TracTickets]], [[TracReports]], [[TracQuery]], [[TracGuide]]

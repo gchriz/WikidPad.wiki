@@ -102,12 +102,12 @@ Note that you can start tracd without the --auth argument, but if you click on t
 If you don't have Apache available, you can use this simple Python script to generate your passwords:
 
 ```python
-from optparse import OptionParser
+from optparse import [[OptionParser]]
 import md5
 
 # build the options
 usage = "usage: %prog [options]"
-parser = OptionParser(usage=usage)
+parser = [[OptionParser]](usage=usage)
 parser.add_option("-u", "--username",action="store", dest="username", type = "string",
                   help="the username for whom to generate a password")
 parser.add_option("-p", "--password",action="store", dest="password", type = "string",
@@ -153,7 +153,7 @@ the corresponding relative URL would be ```/<project_name>/chrome/site/software-
 which in turn can be written using the relative link syntax
 in the Wiki: ```[/<project_name>/chrome/site/software-0.1.tar.gz]``` 
 
-The development version of Trac supports a new ```htdocs:``` TracLinks 
+The development version of Trac supports a new ```htdocs:``` [[TracLinks]] 
 syntax for the above. With this, the example link above can be written simply 
 ```htdocs:software-0.1.tar.gz```. 
 
@@ -167,4 +167,4 @@ tracd --base-path=/some/path
 ```
 
 ----
-See also: TracInstall, TracCgi, TracModPython, TracGuide
+See also: [[TracInstall]], [[TracCgi]], [[TracModPython]], [[TracGuide]]

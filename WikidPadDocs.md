@@ -1,4 +1,4 @@
-# WikidPad Documentation
+# [[WikidPad]] Documentation
 ## Table of Contents
 [Introduction](IntroDuction)
 
@@ -6,15 +6,15 @@
 
 [Getting Started](GettingStarted)
 
-[Examples of WikidPad Applications](ExampleApplications)
+[Examples of [[WikidPad]] Applications](ExampleApplications)
 
 [Frequently Asked Questions (FAQ)](FrequentlyAskedQuestions)
 
-[Using WikidPad](UsingWikidPad)
+[Using [[WikidPad]]](UsingWikidPad)
 
 [WikidPad for Power Users](ForPowerUsers)
 
 ### Learn more about the Wiki Way
-* [Wiki on Wikipedia](http://en.wikipedia.org/wiki/WikiWiki)
+* [Wiki on Wikipedia](http://en.wikipedia.org/wiki/[[WikiWiki]])
 * [C2 where the wiki got started](http://c2.com/cgi/wiki)
 

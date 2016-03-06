@@ -1,8 +1,8 @@
-# FormatTable Plugin
+# ![[FormatTable]] Plugin
 ```
 ########################################################################
 #
-# FormatTable.py
+# [[FormatTable]].py
 # ------------
 # v0.1 by xkjq@ymail.com
 # ------------
@@ -75,7 +75,7 @@
 import urllib, wx, wx.stc, re
 import collections
 
-WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
+WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
 
 # NOTE: Some of the code below is specific for my custom parser
 #       it should however be fully backwards compatible with the
@@ -87,26 +87,26 @@ USE_PLUS_FORMATTING = True
 def describeMenuItems(wiki):
     return ((buildTable, "Format Table\tCtrl+Alt+T", "Format a table."),)
 
-class TableDlg(wx.Dialog):
+class [[TableDlg]](wx.Dialog):
 
     def _init_(self, *args, **kwds):
 
         kwds["style"] = wx.DEFAULT_DIALOG_STYLE
         wx.Dialog._init_(self, *args, **kwds)
 
-    def TableNo(self, no):
+    def [[TableNo]](self, no):
 
         pos = []
         for i in range(2, no/2+1):
             if not no % i:
                 pos.append(str(i))
 
-        dlg = wx.TextEntryDialog(self,
+        dlg = wx.[[TextEntryDialog]](self,
         'How many columns? (N = {0}, pos = {1})'.format(no, ",".join(pos)),
         )
 
-        if dlg.ShowModal() == wx.ID_OK:
-            return int(dlg.GetValue())
+        if dlg.[[ShowModal]]() == wx.ID_OK:
+            return int(dlg.[[GetValue]]())
 
         dlg.Destroy()
 
@@ -127,23 +127,23 @@ def splitLineIntoColumns(sep, line):
 def buildTable(wiki, evt):
     editor = wiki.getActiveEditor()
     
-    beginSel=editor.GetSelectionStart()
-    endSel=editor.GetSelectionEnd()
+    beginSel=editor.[[GetSelectionStart]]()
+    endSel=editor.[[GetSelectionEnd]]()
 
-    oldPos=editor.GetCurrentPos()
-    editor.GotoPos(beginSel)
-    editor.CmdKeyExecute(wx.stc.STC_CMD_HOMEEXTEND)
-    beginSel = editor.GetSelectionStart()
-    editor.GotoPos(endSel)
-    editor.CmdKeyExecute(wx.stc.STC_CMD_LINEENDEXTEND)
-    endSel = editor.GetSelectionEnd()
-    editor.SetSelection(beginSel, endSel)
-    text = wiki.getActiveEditor().GetSelectedText()
+    oldPos=editor.[[GetCurrentPos]]()
+    editor.[[GotoPos]](beginSel)
+    editor.[[CmdKeyExecute]](wx.stc.STC_CMD_HOMEEXTEND)
+    beginSel = editor.[[GetSelectionStart]]()
+    editor.[[GotoPos]](endSel)
+    editor.[[CmdKeyExecute]](wx.stc.STC_CMD_LINEENDEXTEND)
+    endSel = editor.[[GetSelectionEnd]]()
+    editor.[[SetSelection]](beginSel, endSel)
+    text = wiki.getActiveEditor().[[GetSelectedText]]()
     
     if not text.strip()[:3] == "<<|" or not text.strip()[-2:] == ">>":
 
         a = text.split("\n")
-        no = TableDlg(wiki).TableNo(len(a))
+        no = [[TableDlg]](wiki).[[TableNo]](len(a))
 
         if not no:
             return
@@ -321,9 +321,9 @@ def buildTable(wiki, evt):
 
     new_text_len = len(text)
 
-    editor.ReplaceSelection(text)
-    editor.SetCurrentPos(beginSel)
-    editor.SetAnchor(beginSel)
+    editor.[[ReplaceSelection]](text)
+    editor.[[SetCurrentPos]](beginSel)
+    editor.[[SetAnchor]](beginSel)
 ```
 
 -----

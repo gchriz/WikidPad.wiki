@@ -1,4 +1,4 @@
-What is this about? - Search your WikidPad-Wikis with Google Desktop (and optionally access them remotely)
+What is this about? - Search your [[WikidPad]]-Wikis with Google Desktop (and optionally access them remotely)
 
 You can obtain Google Desktop here, for free: http://desktop.google.com
 

@@ -5,7 +5,7 @@ Trac uses a simple, case sensitive, permission system to control what users can 
 
 Permission privileges are managed using the [TracAdmin trac-admin] tool or the _General / Permissions'' panel in the ''Admin_ web interface.
 
-In addition to the default permission policy described in this page, it is possible to activate additional permission policies by enabling plugins and listing them in the ```[trac] permission_policies``` configuration entry in the TracIni. See TracFineGrainedPermissions for more details.
+In addition to the default permission policy described in this page, it is possible to activate additional permission policies by enabling plugins and listing them in the ```[trac] permission_policies``` configuration entry in the [[TracIni]]. See [[TracFineGrainedPermissions]] for more details.
 
 Non-authenticated users accessing the system are assigned the name "anonymous". Assign permissions to the "anonymous" user to set privileges for anonymous/guest users. The parts of Trac that a user does not have the privileges for will not be displayed in the navigation.
 In addition to these privileges, users can be granted additional individual rights in effect when authenticated and logged into the system. All logged in users belong to the virtual group "authenticated", which inherits permissions from "anonymous".
@@ -67,7 +67,7 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```TIMELINE_VIEW``` || View the [timeline](TracTimeline) page ||
 || ```SEARCH_VIEW``` || View and execute [search](TracSearch) queries ||
 || ```CONFIG_VIEW``` || Enables additional pages on _About Trac_ that show the current configuration or the list of installed plugins ||
-|| ```EMAIL_VIEW``` || Shows email addresses even if [```trac show_email_addresses``` configuration option is ```false```](0.11/TracIni) ||
+|| ```EMAIL_VIEW``` || Shows email addresses even if [```trac show_email_addresses``` configuration option is ```false```](0.11/[[TracIni]]) ||
 
 ## Granting Privileges
 You grant privileges to users using [trac-admin](TracAdmin). The current set of privileges can be listed with the following command:
@@ -165,4 +165,4 @@ On the other hand, the ```authenticated``` users will have the permissions to _c
  WIKI_MODIFY  
 
 ----
-See also: TracAdmin, TracGuide and TracFineGrainedPermissions
+See also: [[TracAdmin]], [[TracGuide]] and [[TracFineGrainedPermissions]]

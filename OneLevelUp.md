@@ -21,11 +21,11 @@ import re
     
 # === Menu items ===
 
-# descriptor for EditorFunctions plugin type
-WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
+# descriptor for [[EditorFunctions]] plugin type
+WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
 
 def describeMenuItems(wiki):
-    return ((up_one_level, u'MyUtils|Up one level\tAlt-1' , ''),)
+    return ((up_one_level, u'[[MyUtils]]|Up one level\tAlt-1' , ''),)
 
     
 
@@ -46,7 +46,7 @@ def up_one_level(wiki, evt):
         one_level_up = match.group(1)[:-1]
         
         wiki.openWikiPage(one_level_up)
-        wiki.getActiveEditor().SetFocus()
+        wiki.getActiveEditor().[[SetFocus]]()
    
 
 #EOF

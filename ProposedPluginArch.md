@@ -1,5 +1,5 @@
 # Proposed Plugin Architecture
-I have a plugin architecture enhancement to suggest.  All changes are in WikiPadHooks.py.  First, here's the major points:
+I have a plugin architecture enhancement to suggest.  All changes are in ![[WikiPadHooks]].py.  First, here's the major points:
 
 * Plugin files are just dropped into user_extensions
 * Plugin files are named plugin_*.py
@@ -12,25 +12,25 @@ from os.path import join
   
 def plugin_init():
     # Attach to "openedWikiWord" call.  Function can be named anything.
-    return ['openedWikiWord',openedWikiWord_BackReference]
+    return ['openedWikiWord',openedWikiWord_[[BackReference]]]
 
-def openedWikiWord_BackReference(wikidPad, wikiWord):
+def openedWikiWord_[[BackReference]](wikidPad, wikiWord):
     # Note:  Same parameters as the original function.
     #clean the page code - and insert the harvested todos after placemark = '++ auto-harvested todos:'
     editor = wikidPad.getActiveEditor()
-    st = editor.FindText(0, editor.GetLength(), "Back-References:", 0)
-    editor.SetSelection(st, editor.GetLength())
-    editor.ReplaceSelection("\n")
+    st = editor.[[FindText]](0, editor.[[GetLength]](), "Back-References:", 0)
+    editor.[[SetSelection]](st, editor.[[GetLength]]())
+    editor.[[ReplaceSelection]]("\n")
 
-    editor.AddText("Back-References:\n")
+    editor.[[AddText]]("Back-References:\n")
     parents = wikidPad.wikiData.getParentRelationships(wikiWord)
     outText = ",".join("[%s]" % x for x in parents)
-    editor.AddText(outText)
+    editor.[[AddText]](outText)
 ```
 
 This plugin places a Back Reference trail at the bottom of every page (lists all the pages calling it).
 
-Here's the main changes to WikiPadHooks.py (just initialization and first function):
+Here's the main changes to ![[WikiPadHooks]].py (just initialization and first function):
 ```python
 from os.path import *
 
@@ -62,7 +62,7 @@ def newWiki(wikidPad, wikiName, wikiDir):
     """
     Called when a new wiki is about to be created.
 
-    wikiName -- name of the wiki (already checked to be a proper CamelCase word)
+    wikiName -- name of the wiki (already checked to be a proper [[CamelCase]] word)
     wikiDir -- directory to create the wiki in (more precisely the .wiki config
            file). This directory may already exist
     """
@@ -85,8 +85,8 @@ So, here's what is happening:
 * If any functions are initialized, they are called.
 
 ## Advantages
-1. The WikidPadHelp.py file no longer changes
-1. New plugins can be installed just by dropping into user_extensions and restarting WikidPad
+1. The ![[WikidPadHelp]].py file no longer changes
+1. New plugins can be installed just by dropping into user_extensions and restarting [[WikidPad]]
 
 Please let me know via the forums what you think
 Mike
@@ -94,21 +94,21 @@ Mike
 (mike at mikeandkellycrowe dot com)
 
 Attachments:  
-* New WikidPadHooks.py.  No longer need to be changed
+* New ![[WikidPadHooks]].py.  No longer need to be changed
 * My todo plugin.  When opening a page named "Todo*", looks for **++ auto-harvested todos:** on a page and replaces from there to the end with "harvested" todo's from other pages.  Heavily plagarized from other code here.
 * My Back-Reference plugin.  It puts a list at the bottom of each page of all the pages referencing this page.
 
 
 ## It works already similar
-This can be done in a similar way already. You can make a copy of the default "WikidPadHooks.py" file, edit the functions as you like and put it under a new name in "user_extensions". After a restart WikidPad checks all Python scripts in "user_extensions" for hook scripts which are identified by the line
+This can be done in a similar way already. You can make a copy of the default "![[WikidPadHooks]].py" file, edit the functions as you like and put it under a new name in "user_extensions". After a restart [[WikidPad]] checks all Python scripts in "user_extensions" for hook scripts which are identified by the line
 
 ```python
 WIKIDPAD_PLUGIN = (("hooks", 1),)
 ```
 
 
-For demonstration I have rewritten your "plugin_BackReference.py" and "plugin_Todo.py" as 
-"std_BackReference.py" and "std_PluginTodo.py" (see attachments, the "std_" prefix is not necessary) which can be put in "user_extensions" without any changes to "WikidPadHooks.py".  -- MichaelButscher
+For demonstration I have rewritten your "plugin_![[BackReference]].py" and "plugin_Todo.py" as 
+"std_![[BackReference]].py" and "std_![[PluginTodo]].py" (see attachments, the "std_" prefix is not necessary) which can be put in "user_extensions" without any changes to "![[WikidPadHooks]].py".  -- [[MichaelButscher]]
 
 
 

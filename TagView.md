@@ -1,13 +1,13 @@
-TagView adds functions, scripts and plugins for using the TagMetaphor in WikidPad. To use this additional view, add the Tags.py file to your UserExtensionsFolder. Its working well, but still in progress - i'm cleaning it up and introducing TagExpressions, and thinking about CombiningTagsAndCategoryLookups  
+TagView adds functions, scripts and plugins for using the [[TagMetaphor]] in [[WikidPad]]. To use this additional view, add the Tags.py file to your [[UserExtensionsFolder]]. Its working well, but still in progress - i'm cleaning it up and introducing [[TagExpressions]], and thinking about [[CombiningTagsAndCategoryLookups]]  
 
-The functions and plugins below, assume that you use WikidPadAttributes [tag:tagname] (comment from Helge: "tagname" must be all lowercase I think.)
+The functions and plugins below, assume that you use [[WikidPadAttributes]] [tag:tagname] (comment from Helge: "tagname" must be all lowercase I think.)
 
 * to quick enter '[tag:' to your wikipages, press Ctrl-F3
 * to print list of pages tagged with user-entered list of tags, Ctrl-F1
 
-Copy the code below into a file called Tags.py in your UserExtensionsFolder. 
+Copy the code below into a file called Tags.py in your [[UserExtensionsFolder]]. 
 
-_20090228: minor adjustments made by wwwald for compatibility with WikidPad 2.0 alpha versions.''''Note: this version also incorporates the code to avoid having to edit WikidPadHooks.py, mentioned near the bottom of this page._
+_20090228: minor adjustments made by wwwald for compatibility with [[WikidPad]] 2.0 alpha versions.''''Note: this version also incorporates the code to avoid having to edit [[WikidPadHooks]].py, mentioned near the bottom of this page._
 
 ```
 """ Tags.py
@@ -19,16 +19,16 @@ _20090228: minor adjustments made by wwwald for compatibility with WikidPad 2.0 
 """
 jaysen naidoo 2007/03/20
 changelog:
-    v1.2 - 20080303: add [import_scripts:ScriptsForTagPages] statement to bottom of any gen'd Tag page.to genTags()
+    v1.2 - 20080303: add [import_scripts:[[ScriptsForTagPages]]] statement to bottom of any gen'd Tag page.to genTags()
     
 todo:
-    #TODO: a FindPagesByTags form with a TagCloud
+    #TODO: a [[FindPagesByTags]] form with a [[TagCloud]]
     #TODO: include negative tags here. eg. tag1+tag2-tag3
-    #TODO: combine CategoryPages with Tags?? showing all pages with tags
+    #TODO: combine [[CategoryPages]] with Tags?? showing all pages with tags
 """
 
 import string, wx
-from WikidPadStarter import VERSION_STRING        # e.g. "wikidPad 1.8beta6"
+from [[WikidPadStarter]] import VERSION_STRING        # e.g. "wikidPad 1.8beta6"
 version = VERSION_STRING[9:12]
 
 def setArea(ed,headerStr = 'auto',showTime=True):
@@ -38,35 +38,35 @@ def setArea(ed,headerStr = 'auto',showTime=True):
     """
     sectBegin = '+++ %s' %headerStr
     sectEnd   = '+++ end of %s' %headerStr
-    endpos = ed.GetLength()
-    pos1 = ed.FindText(0, endpos, sectBegin, 0)
-    pos2 = ed.FindText(0, endpos, sectEnd,   0)
+    endpos = ed.[[GetLength]]()
+    pos1 = ed.[[FindText]](0, endpos, sectBegin, 0)
+    pos2 = ed.[[FindText]](0, endpos, sectEnd,   0)
 
     if pos1<0:  #opening header not found
-        ed.AppendText('\n\n%s\n'%sectBegin)
-        ed.AppendText('\n%s\n'%sectEnd)
-        pos1 = ed.PositionFromLine(ed.LineFromPosition(ed.GetLength())-3)
-        pos2 = ed.PositionFromLine(ed.LineFromPosition(ed.GetLength())-2)
+        ed.[[AppendText]]('\n\n%s\n'%sectBegin)
+        ed.[[AppendText]]('\n%s\n'%sectEnd)
+        pos1 = ed.[[PositionFromLine]](ed.[[LineFromPosition]](ed.[[GetLength]]())-3)
+        pos2 = ed.[[PositionFromLine]](ed.[[LineFromPosition]](ed.[[GetLength]]())-2)
     else:       #opening header found, but...
         if pos2<0:  #closing header not found
-            ed.GotoPos(ed.PositionFromLine(ed.LineFromPosition(pos1)+1))
-            ed.AddText('\n\n%s\n'%sectEnd)
-            pos2 = ed.PositionFromLine(ed.LineFromPosition(pos1)+2)
+            ed.[[GotoPos]](ed.[[PositionFromLine]](ed.[[LineFromPosition]](pos1)+1))
+            ed.[[AddText]]('\n\n%s\n'%sectEnd)
+            pos2 = ed.[[PositionFromLine]](ed.[[LineFromPosition]](pos1)+2)
         else:       #both found
             pos2 = pos2-1
-    pos1 = ed.PositionFromLine(ed.LineFromPosition(pos1)+1)
-    ed.SetSelection(pos1, pos2)
-    ed.ReplaceSelection("\n\n")
-    ed.GotoPos(pos1)
+    pos1 = ed.[[PositionFromLine]](ed.[[LineFromPosition]](pos1)+1)
+    ed.[[SetSelection]](pos1, pos2)
+    ed.[[ReplaceSelection]]("\n\n")
+    ed.[[GotoPos]](pos1)
     if showTime:         # write date and time of generation:
         from time import strftime
-        ed.ReplaceSelection(strftime("..Generated at %Y.%m.%d - %X:\n"))  
+        ed.[[ReplaceSelection]](strftime("..Generated at %Y.%m.%d - %X:\n"))  
 
 #---wikiword functions---#000000#FEC849------------------------------------------
 def getEditorControl(wikidPad):
     """ returns the editor control"""
 ##    ##check version no for changing API:
-##    from WikidPadStarter import VERSION_STRING # e.g. "wikidPad 1.8beta6"
+##    from [[WikidPadStarter]] import VERSION_STRING # e.g. "wikidPad 1.8beta6"
 ##    version=VERSION_STRING[9:12] # e.g. "1.8"
 ##    if version < "1.9":
 ##        return wikidPad.getActiveEditor()
@@ -81,8 +81,8 @@ def isWikiWord(wikidPad,str):
         # Retrieve internal name of current wiki language
         wikiLang = wikidPad.getWikiDocument().getWikiDefaultWikiLanguage()
 
-        # Get language helper (an instance of WikidPadParser._TheHelper)
-        langHelper = wx.GetApp().createWikiLanguageHelper(wikiLang)
+        # Get language helper (an instance of [[WikidPadParser]]._[[TheHelper]])
+        langHelper = wx.[[GetApp]]().createWikiLanguageHelper(wikiLang)
 
         # For the newly published 2.0alpha01_03 it is then:
         #langHelper.isCcWikiWord(...)
@@ -110,7 +110,7 @@ def getWikiPageTitle(wikiWord):   # static
     title = re.sub(ur'([a-z\xdf-\xff])([A-Z\xc0-\xde])', r'\1 \2', title)
     return title
 
-#---TagView functions---#000000#FEC849------------------------------------------
+#---[[TagView]] functions---#000000#FEC849------------------------------------------
 
 def getPagesByAllTags(wikidPad,tags):
     """ returns a list of pages that have ALL the tags in taglist (Tag-Intersection)
@@ -126,7 +126,7 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
         if heading is supplied its used instead of the default
     """
     ed = getEditorControl(wikidPad)
-    #ed.AppendText(str(wikidPad))    
+    #ed.[[AppendText]](str(wikidPad))    
     pages = getPagesByAllTags(wikidPad,tags) 
 
     #set area and display pages:    
@@ -136,7 +136,7 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
         setArea(ed,heading)
     else:
         setArea(ed,heading)
-        ed.AddText('pages with TAGS = %s\n' %tagnames)
+        ed.[[AddText]]('pages with TAGS = %s\n' %tagnames)
     
     if sorted:
         pages.sort()
@@ -144,8 +144,8 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
         # Retrieve internal name of current wiki language
         wikiLang = wikidPad.getWikiDocument().getWikiDefaultWikiLanguage()
 
-        # Get language helper (an instance of WikidPadParser._TheHelper)
-        format = wx.GetApp().createWikiLanguageHelper(wikiLang)
+        # Get language helper (an instance of [[WikidPadParser]]._[[TheHelper]])
+        format = wx.[[GetApp]]().createWikiLanguageHelper(wikiLang)
 
         # For the newly published 2.0alpha01_03 it is then:
         #langHelper.isCcWikiWord(...)
@@ -154,16 +154,16 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
     #format = wikidPad.getFormatting()
     for pagename in pages:
         if format.isCcWikiWord(pagename):
-            ed.AddText("* %s\n" % pagename)
+            ed.[[AddText]]("* %s\n" % pagename)
         else:
-            ed.AddText("* [%s]\n" % pagename)
+            ed.[[AddText]]("* [%s]\n" % pagename)
 
 
 def genTags(wikidPad,wikiWord):
     """ Dynamically generates list of pages Tagged with tags embedded in wikiname
-        of the form TagDevPython (tags = dev,python)
+        of the form [[TagDevPython]] (tags = dev,python)
     """
-    if wikiWord[3].isupper(): #check if the wikiname is TagSomething instead of say, TaggingSomething..
+    if wikiWord[3].isupper(): #check if the wikiname is [[TagSomething]] instead of say, [[TaggingSomething]]..
         if isWikiWord(wikidPad,wikiWord[3:]):
             tags = splitCamelCase(wikiWord[3:])
         else:
@@ -171,10 +171,10 @@ def genTags(wikidPad,wikiWord):
         ed = wikidPad.getActiveEditor()
         showPagesByAllTags(wikidPad,tags)
         
-        # add [import_scripts: ScriptsForTagPages]
-        ##importStr = "[import_scripts:ScriptsForTagPages]"
-        ##if ed.FindText(0, ed.GetLength(), importStr,   0)<0:
-        ##    ed.AppendText(importStr)
+        # add [import_scripts: [[ScriptsForTagPages]]]
+        ##importStr = "[import_scripts:[[ScriptsForTagPages]]]"
+        ##if ed.[[FindText]](0, ed.[[GetLength]](), importStr,   0)<0:
+        ##    ed.[[AppendText]](importStr)
 
 def clearPageList(wikidPad,wikiWord):
     ed = getEditorControl(wikidPad)
@@ -182,7 +182,7 @@ def clearPageList(wikidPad,wikiWord):
 
 
 #---Tag Plugins---#000000#FEC849------------------------------------------------
-WIKIDPAD_PLUGIN = (("hooks", 1),("MenuFunctions",1),)
+WIKIDPAD_PLUGIN = (("hooks", 1),("[[MenuFunctions]]",1),)
 
 def openedWikiWord(docPagePresenter, wikiWord):
     if wikiWord[:3] == "Tag" and wikiWord[3].isupper():
@@ -208,16 +208,16 @@ def addTag(wiki,evt):
     """ prints the text needed to create a tag '[tag:' at the cursor
     """ 
     ed = getEditorControl(wiki)
-    ed.AddText('[tag:')
-    tagNamePos = ed.GetCurrentPos()
-    ed.AddText(']\n')
-    ed.GotoPos(tagNamePos)
+    ed.[[AddText]]('[tag:')
+    tagNamePos = ed.[[GetCurrentPos]]()
+    ed.[[AddText]](']\n')
+    ed.[[GotoPos]](tagNamePos)
 ```
 
-Auto-generated lists of pages can be placed into a page named with the form TagTag1Tag2Tag3 (comment from Helge: Each Tag must begin with a capital letter). for example TagWikidpadScripts will automatically list all pages tagged with 'wikidpad' and 'scripts'. To use this, paste the following into the your WikidPadHooks.py file
+Auto-generated lists of pages can be placed into a page named with the form [[TagTag1Tag2Tag3]] (comment from Helge: Each Tag must begin with a capital letter). for example [[TagWikidpadScripts]] will automatically list all pages tagged with 'wikidpad' and 'scripts'. To use this, paste the following into the your [[WikidPadHooks]].py file
 ```
 import sys
-userextpath = 'C:\\Program Files\\WikidPad\\user_extensions' #replace this path with your wikidpad location if different
+userextpath = 'C:\\Program Files\\[[WikidPad]]\\user_extensions' #replace this path with your wikidpad location if different
 if userextpath not in sys.path:
     sys.path.append(userextpath) 
 import Tags
@@ -229,37 +229,37 @@ if wikiWord[:3] == "Tag" and wikiWord[3].isupper():
 ```
 
 
-Note: You can avoid changing the file WikidPadHooks.py only for making the above automatic.
+Note: You can avoid changing the file [[WikidPadHooks]].py only for making the above automatic.
 
-Just change the following line in the TagsView.py (or Tags.py, however you named it):
+Just change the following line in the [[TagsView]].py (or Tags.py, however you named it):
 ```
-WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
+WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
 ```
 
 to the lines:
 
 ```
-WIKIDPAD_PLUGIN = (("hooks", 1),("MenuFunctions",1),)
+WIKIDPAD_PLUGIN = (("hooks", 1),("[[MenuFunctions]]",1),)
 
 def openedWikiWord(docPagePresenter, wikiWord):
     if wikiWord[:3] == "Tag" and wikiWord[3].isupper():
         genTags(docPagePresenter, wikiWord)
 ```
 
-That works in WikidPad 1.9.
+That works in [[WikidPad]] 1.9.
 Perhaps it's needed to change "docPagePresenter" to "wikidPad" in version 1.8.
 
-## If you have CamelCase-linking turned off
+## If you have [[CamelCase]]-linking turned off
 You should replace
 ```
     for pagename in pages:
         if format.isWikiWord(pagename):
-            ed.AddText("* %s\n" % pagename)
+            ed.[[AddText]]("* %s\n" % pagename)
         else:
-            ed.AddText("* [%s]\n" % pagename)
+            ed.[[AddText]]("* [%s]\n" % pagename)
 ```
 by
 ```
     for pagename in pages:
-         ed.AddText("* [%s]\n" % pagename)
+         ed.[[AddText]]("* [%s]\n" % pagename)
 ```

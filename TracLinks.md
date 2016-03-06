@@ -1,20 +1,20 @@
 # Trac Links
 [[TracGuideToc]]
 
-TracLinks are a fundamental feature of Trac, because they allow easy hyperlinking between the various entities in the system—such as tickets, reports, changesets, Wiki pages, milestones, and source files—from anywhere WikiFormatting is used.
+[[TracLinks]] are a fundamental feature of Trac, because they allow easy hyperlinking between the various entities in the system—such as tickets, reports, changesets, Wiki pages, milestones, and source files—from anywhere [[WikiFormatting]] is used.
 
-TracLinks are generally of the form **type:id** (where _id_ represents the
+[[TracLinks]] are generally of the form **type:id** (where _id_ represents the
 number, name or path of the item) though some frequently used kinds of items
 also have short-hand notations.
 
-## Where to use TracLinks
-You can use TracLinks in:
+## Where to use [[TracLinks]]
+You can use [[TracLinks]] in:
 
 * Source code (Subversion) commit messages
 * Wiki pages
 * Full descriptions for tickets, reports and milestones
 
-and any other text fields explicitly marked as supporting WikiFormatting.
+and any other text fields explicitly marked as supporting [[WikiFormatting]].
 
 Some examples:
 * Tickets: **!#1_' or '_!ticket:1**
@@ -23,7 +23,7 @@ Some examples:
 * Changesets: **!r1_', '''![1]''', '''!changeset:1''' or (restricted) '''![1/trunk]''', '''!changeset:1/trunk''', '_![2:5/trunk]**
 * Revision log: **!r1:3_', '''![1:3]''' or '''!log:@1:3''', '_!log:trunk@1:3**
 * Diffs (requires [milestone:0.10 0.10]): **!diff:@1:3_', '''!diff:tags/trac-0.9.2/wiki-default//tags/trac-0.9.3/wiki-default''' or '_!diff:trunk/trac@3538//sandbox/vc-refactoring@3539**
-* Wiki pages: **CamelCase_' or '_!wiki:CamelCase**
+* Wiki pages: **![[CamelCase]]_' or '_!wiki:[[CamelCase]]**
 * Parent page: **![..]**
 * Milestones: **!milestone:1.0**
 * Attachment: **!attachment:ticket:944:attachment.1073.diff**
@@ -37,7 +37,7 @@ Display:
 * Changesets: r1, [1], changeset:1, or (restricted) [1/trunk], changeset:1/trunk, [2:5/trunk]
 * Revision log: r1:3, [1:3] or log:@1:3, log:trunk@1:3
 * Diffs (requires [milestone:0.10 0.10]): diff:@20:30, diff:tags/trac-0.9.2/wiki-default//tags/trac-0.9.3/wiki-default or diff:trunk/trac@3538//sandbox/vc-refactoring/trac@3539
-* Wiki pages: CamelCase or wiki:CamelCase
+* Wiki pages: [[CamelCase]] or wiki:[[CamelCase]]
 * Parent page: **[..]**
 * Milestones: milestone:1.0
 * Attachment: attachment:ticket:944:attachment.1073.diff
@@ -45,9 +45,9 @@ Display:
 * A specific file revision: source:/trunk/COPYING@200
 * A particular line of a specific file revision: source:/trunk/COPYING@200#L25
 
-**Note:** The wiki:CamelCase form is rarely used, but it can be convenient to refer to
-pages whose names do not follow WikiPageNames rules, i.e., single words,
-non-alphabetic characters, etc. See WikiPageNames for more about features specific
+**Note:** The wiki:[[CamelCase]] form is rarely used, but it can be convenient to refer to
+pages whose names do not follow [[WikiPageNames]] rules, i.e., single words,
+non-alphabetic characters, etc. See [[WikiPageNames]] for more about features specific
 to links to Wiki page names.
 
 Trac links using the full (non-shorthand) notation can also be given a custom
@@ -75,10 +75,10 @@ Display: [ticket:1]
 
 Display: [SandBox the sandbox]
 
-TracLinks are a very simple idea, but actually allow quite a complex network of information. In practice, it's very intuitive and simple to use, and we've found the "link trail" extremely helpful to better understand what's happening in a project or why a particular change was made.
+[[TracLinks]] are a very simple idea, but actually allow quite a complex network of information. In practice, it's very intuitive and simple to use, and we've found the "link trail" extremely helpful to better understand what's happening in a project or why a particular change was made.
 
 
-## Advanced use of TracLinks
+## Advanced use of [[TracLinks]]
 ### Relative links
 To create a link to a specific anchor in a page, use '#':
 ```
@@ -89,32 +89,32 @@ Displays:
 
 Hint: when you move your mouse over the title of a section, a '¶' character will be displayed. This is a link to that specific section and you can use this to copy the ```#...``` part inside a relative link to an anchor.
 
-To create a link to a SubWiki-page just use a '/':
+To create a link to a [[SubWiki]]-page just use a '/':
 ```
- WikiPage/SubWikiPage or ./SubWikiPage
+ [[WikiPage]]/[[SubWikiPage]] or ./[[SubWikiPage]]
 ```
 
-To link from a SubWiki page to a parent, simply use a '..':
+To link from a [[SubWiki]] page to a parent, simply use a '..':
 ```
   [..]
 ```
 
-To link from a SubWiki page to a sibling page, use a '../':
+To link from a [[SubWiki]] page to a sibling page, use a '../':
 ```
   [../Sibling see next sibling]
 ```
 
 _(Changed in 0.11)_ Note that in Trac 0.10, using e.g. ```[../newticket]```  may have worked for linking to the /newticket top-level URL, but now in 0.11 it will stay in the wiki namespace and link to a sibling page. See [#Server-relativelinks] for the new syntax.
 
-### InterWiki links
-Other prefixes can be defined freely and made to point to resources in other Web applications. The definition of those prefixes as well as the URLs of the corresponding Web applications is defined in a special Wiki page, the InterMapTxt page. Note that while this could be used to create links to other Trac environments, there's a more specialized way to register other Trac environments which offers greater flexibility.
+### [[InterWiki]] links
+Other prefixes can be defined freely and made to point to resources in other Web applications. The definition of those prefixes as well as the URLs of the corresponding Web applications is defined in a special Wiki page, the [[InterMapTxt]] page. Note that while this could be used to create links to other Trac environments, there's a more specialized way to register other Trac environments which offers greater flexibility.
 
-### InterTrac links
-This can be seen as a kind of InterWiki link specialized for targeting other Trac projects.
+### [[InterTrac]] links
+This can be seen as a kind of [[InterWiki]] link specialized for targeting other Trac projects.
 
-Any type of Trac links could be written in one Trac environment and actually refer to resources present in another Trac environment, provided the Trac link is prefixed by the name of that other Trac environment followed by a colon. That other Trac environment must be registered, under its name or an alias. See InterTrac for details. 
+Any type of Trac links could be written in one Trac environment and actually refer to resources present in another Trac environment, provided the Trac link is prefixed by the name of that other Trac environment followed by a colon. That other Trac environment must be registered, under its name or an alias. See [[InterTrac]] for details. 
 
-A distinctive advantage of InterTrac links over InterWiki links is that the shorthand form of Trac links usually have a way to understand the InterTrac prefixes. For example, links to Trac tickets can be written #T234 (if T was set as an alias for Trac), links to Trac changesets can be written [trac 1508].
+A distinctive advantage of [[InterTrac]] links over [[InterWiki]] links is that the shorthand form of Trac links usually have a way to understand the [[InterTrac]] prefixes. For example, links to Trac tickets can be written #T234 (if T was set as an alias for Trac), links to Trac changesets can be written [trac 1508].
 
 ### Server-relative links
 It is often useful to be able to link to objects in your project that
@@ -139,8 +139,8 @@ To link to another location on the server (outside the project), use the '//loca
 
 Display: [//register Register Here]
 
-### Quoting space in TracLinks
-Immediately after a TracLinks prefix, targets containing space characters should
+### Quoting space in [[TracLinks]]
+Immediately after a [[TracLinks]] prefix, targets containing space characters should
 be enclosed in a pair of quotes or double quotes.
 Examples:
 * !wiki:"The whitespace convention"
@@ -149,14 +149,14 @@ Examples:
 * !attachment:"ticket:123:the file.txt" 
 
 ### Escaping Links
-To prevent parsing of a TracLink, you can escape it by preceding it with a '!' (exclamation mark).
+To prevent parsing of a ![[TracLink]], you can escape it by preceding it with a '!' (exclamation mark).
 ```
- NoLinkHere.
+ ![[NoLinkHere]].
  ![42] is not a link either.
 ```
 
 Display:
- NoLinkHere.
+ ![[NoLinkHere]].
  ![42] is not a link either.
 
 
@@ -164,25 +164,25 @@ Display:
 The Trac links target Trac resources which have generally more than one way to be rendered, according to some extra parameters. For example, a Wiki page can accept a ```version``` or a ```format``` parameter, a report can make use of dynamic variables, etc.
 
 Any Trac links can support an arbitrary set of parameters, written in the same way as they would be for the corresponding URL. Some examples:
- - ```wiki:WikiStart?format=txt```
+ - ```wiki:[[WikiStart]]?format=txt```
  - ```ticket:1?version=1```
  - ```[/newticket?component=module1 create a ticket for module1]```
 
 
-## TracLinks Reference
+## [[TracLinks]] Reference
 The following sections describe the individual link types in detail, as well as several notes advanced usage of links.
 
 ### attachment: links
 The link syntax for attachments is as follows:
 * !attachment:the_file.txt creates a link to the attachment the_file.txt of the current object
-* !attachment:wiki:MyPage:the_file.txt creates a link to the attachment the_file.txt of the MyPage wiki page
+* !attachment:wiki:[[MyPage]]:the_file.txt creates a link to the attachment the_file.txt of the ![[MyPage]] wiki page
 * !attachment:ticket:753:the_file.txt creates a link to the attachment the_file.txt of the ticket 753
 
 ### query: links
-See TracQuery#UsingTracLinks and [#ticket:links].
+See [[TracQuery]]#[[UsingTracLinks]] and [#ticket:links].
 
 ### search: links
-See TracSearch#SearchLinks 
+See [[TracSearch]]#[[SearchLinks]] 
 
 ### ticket: links
 Besides the obvious ```ticket:id``` form, it is also possible to specify a list of tickets or even a range of tickets instead of the ```id```. This generates a link to a custom query view containing this fixed set of tickets.
@@ -204,7 +204,7 @@ Examples:
 _(since Trac 0.11)_
 
 ### wiki: links
-See WikiPageNames and [#QuotingspaceinTracLinks quoting space in TracLinks] above.
+See [[WikiPageNames]] and [#[[QuotingspaceinTracLinks]] quoting space in [[TracLinks]]] above.
 
 ### Version Control related links
 #### source: links
@@ -249,5 +249,5 @@ There are short forms for revision ranges as well:
 Finally, note that in all of the above, a revision range can be written indifferently ```x:y``` or ```x-y```.
 
 ----
-See also: WikiFormatting, TracWiki, WikiPageNames, InterTrac, InterWiki
+See also: [[WikiFormatting]], [[TracWiki]], [[WikiPageNames]], [[InterTrac]], [[InterWiki]]
  

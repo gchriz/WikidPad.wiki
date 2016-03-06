@@ -17,7 +17,7 @@ For example:
 
 ## Advanced
 ### Disabling Quickjumps
-To disable the quickjump feature for a search keyword - for example when searching for occurences of the literal word TracGuide - begin the query with an exclamation mark (!).
+To disable the quickjump feature for a search keyword - for example when searching for occurences of the literal word ![[TracGuide]] - begin the query with an exclamation mark (!).
 
 ### Search Links
 From the Wiki, it is possible to link to a specific search, using
@@ -27,4 +27,4 @@ From the Wiki, it is possible to link to a specific search, using
    in wiki pages only
 
 ----
-See also: TracGuide, TracLinks, TracQuery
+See also: [[TracGuide]], [[TracLinks]], [[TracQuery]]

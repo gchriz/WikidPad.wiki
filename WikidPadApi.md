@@ -1,5 +1,5 @@
-# WikidPad Api
-**Q: Which version(s) of WikidPad does this API apply to?**
+# [[WikidPad]] Api
+**Q: Which version(s) of [[WikidPad]] does this API apply to?**
 
 ## wikidPad functions
 ```
@@ -197,11 +197,11 @@ buildTreeForWord(wikiword)
 setWrap(onOrOffBoolean)
     Set the wrap mode to on/off.
 
-SetText()
+[[SetText]]()
     Set the text of the control.
 
 snip()
-    Copy the currently selected text to the ScratchPad.
+    Copy the currently selected text to the [[ScratchPad]].
 
 startIncrementalSearch(searchStr)
     Set the search mode to incremental.

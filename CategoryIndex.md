@@ -9,9 +9,9 @@ You should replace 'contact' and 'work' with attributes and values that you use.
 
 <%
 values = pwiki.wikiData.getWordsWithPropertyValue('contact','work')
-editor.GotoLine(2)
+editor.[[GotoLine]](2)
 for val in values:
-    editor.AddText("%s\n" % val)
+    editor.[[AddText]]("%s\n" % val)
 %>
 
 ```
@@ -22,9 +22,9 @@ for val in values:
 
 <%
 values = [w for w, k, v in pwiki.wikiData.getPropertyTriples(None, "contact", "work")]
-editor.GotoLine(2)
+editor.[[GotoLine]](2)
 for val in values:
-	editor.AddText("%s\n" % val)
+	editor.[[AddText]]("%s\n" % val)
 %>
 
 ```
@@ -51,7 +51,7 @@ I've had the same problem as you and fixed it that way.
 
 Hope this helps !
 
-If you modify the one line as follows (see the added "[" and "]" the index will generate a proper page link even if the page name by itself is not a wikiword automatically by being written in camel case, i.e. your page name is like "Blog Notes" instead of "BlogNotes" in which former case the generated index does not have a clickable link, to-wit:
+If you modify the one line as follows (see the added "[" and "]" the index will generate a proper page link even if the page name by itself is not a wikiword automatically by being written in camel case, i.e. your page name is like "Blog Notes" instead of "[[BlogNotes]]" in which former case the generated index does not have a clickable link, to-wit:
 
-    editor.AddText("[%s]\n" % val)
+    editor.[[AddText]]("[%s]\n" % val)
 

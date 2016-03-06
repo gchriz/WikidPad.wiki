@@ -17,7 +17,7 @@ The symbols window can be moved and resized. Wikidpad will remember its size and
 
 
 ## Options
-The InsertSymbols2 plugin options are accessed by opening Wikidpad Options dialog and selecting _Insert Symbols'' under ''Plugins options_.
+The ![[InsertSymbols2]] plugin options are accessed by opening Wikidpad Options dialog and selecting _Insert Symbols'' under ''Plugins options_.
 
 In the first field you can add or delete symbols from the the list of symbols. Separate each symbol with a comma, don't worry about the number of spaces between symbols or if there is a space at all. Next time you open the Options dialogue the symbols list will be displayed with each symbol followed by a comma and one space.
 
@@ -43,27 +43,27 @@ _Esc_ will close the window without inserting any symbol
 
 
 
-**Note:** to define a different shortcut for opening the symbols window create, if it doesn't exist already, the file _KeyBindings.py'' in your ''user_extensions_ folder and add the line:
+**Note:** to define a different shortcut for opening the symbols window create, if it doesn't exist already, the file _![[KeyBindings]].py'' in your ''user_extensions_ folder and add the line:
 
-InsertSymbols="Alt-I"  **<--** substitute Alt-I with the shortcut you want to assign to Insert Symbols
+![[InsertSymbols]]="Alt-I"  **<--** substitute Alt-I with the shortcut you want to assign to Insert Symbols
 
 
 
 
 ## Installing and upgrading
-If you are installing the plugin for the first time, copy the file InsertSymbols2.py to the _user_extensions_ folder and restart Wikidpad.
+If you are installing the plugin for the first time, copy the file ![[InsertSymbols2]].py to the _user_extensions_ folder and restart Wikidpad.
 
 If you are upgrading from version 1.0 and above:
 
 * make a copy of your custumized list of symbols
-* replace the old InsertSymbols2.py with the new one
+* replace the old ![[InsertSymbols2]].py with the new one
 
 
 If you are upgrading from pre-1.0 versions:
 
 * make a copy of your custumized list of symbols
-* in the _user_extensions'' folder delete: ''InsertSymbols.py'', ''InsertSymbols.pyc'', ''InsertSymbols.cfg'', ''InsertSymbols.dat_
-* copy the file _InsertSymbols2.py to'' the ''user_extensions_ folder
+* in the _user_extensions'' folder delete: ''![[InsertSymbols]].py'', ''![[InsertSymbols]].pyc'', ''![[InsertSymbols]].cfg'', ''![[InsertSymbols]].dat_
+* copy the file _![[InsertSymbols2]].py to'' the ''user_extensions_ folder
 * restart Wikidpad
 
 

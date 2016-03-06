@@ -60,7 +60,7 @@ to and _Next Changeset_.
 ### Examining Differences Between Revisions
 Often you'll want to look at changes made on a file 
 or on a directory spanning multiple revisions. The easiest way
-to get there is from the TracRevisionLog, where you can select
+to get there is from the [[TracRevisionLog]], where you can select
 the _old'' and the ''new_ revisions of the file or directory, and
 then click the _View changes_ button.
 
@@ -70,7 +70,7 @@ to work simultaneously on different _Lines of Developments_, commonly
 called “branches”. Trac enables you to examine the exact differences
 between such branches.
 
-Using the **View changes ...** button in the TracBrowser allows you to enter
+Using the **View changes ...** button in the [[TracBrowser]] allows you to enter
 _From:'' and ''To:_ path/revision pairs. The resulting set of differences consist
 of the changes that should be applied to the _From:_ content in order
 to get to the _To:_ content.
@@ -80,11 +80,11 @@ path/revision pairs by clicking the _Reverse Diff_ link on the changeset page.
 
 ### Checking the Last Change
 The last possibility for examining changes is to use the _Last Change_
-link provided by the TracBrowser.
+link provided by the [[TracBrowser]].
 
 This link will take you to the last change that was made on that path.
 From there, you can use the _Previous Change'' and ''Next Change_ links
 to traverse the change history of the file or directory.
 
 ----
-See also: TracGuide, TracBrowser
+See also: [[TracGuide]], [[TracBrowser]]

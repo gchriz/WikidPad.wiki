@@ -1,4 +1,4 @@
-# WikiFormatting
+# [[WikiFormatting]]
 [[TracGuideToc]]
 
 Wiki markup is a core feature in Trac, tightly integrating all the other parts of Trac into a flexible and powerful whole.
@@ -7,7 +7,7 @@ Trac has a built in small and powerful wiki rendering engine. This wiki engine i
 especially [MoinMoin](http://moinmoin.wikiwikiweb.de/). 
 
 
-This page demonstrates the formatting syntax available anywhere WikiFormatting is allowed.
+This page demonstrates the formatting syntax available anywhere [[WikiFormatting]] is allowed.
 
 
 ## Font Styles
@@ -141,14 +141,14 @@ Block containing preformatted text are suitable for source code snippets, notes 
 Example:
 ```
  {{{
-  def HelloWorld():
+  def [[HelloWorld]]():
       print "Hello World"
  ```
 }}}
 
 Display:
 ```
- def HelloWorld():
+ def [[HelloWorld]]():
      print "Hello World"
 ```
 
@@ -179,7 +179,7 @@ Display:
 > Someone else's reply text
 My reply text
 
-_Note: Some WikiFormatting elements, such as lists and preformatted text, are  lost in the citation area.  Some reformatting may be necessary to create a clear citation._
+_Note: Some [[WikiFormatting]] elements, such as lists and preformatted text, are  lost in the citation area.  Some reformatting may be necessary to create a clear citation._
 
 ## Tables
 Simple tables can be created like this:
@@ -193,33 +193,33 @@ Display:
 ||Cell 4||Cell 5||Cell 6||
 
 Note that more complex tables can be created using
-[reStructuredText](WikiRestructuredText#BiggerReSTExample).
+[reStructuredText](WikiRestructuredText#[[BiggerRe]]STExample).
 
 
 ## Links
-Hyperlinks are automatically created for WikiPageNames and URLs. WikiPageLinks can be disabled by prepending an exclamation mark "!" character, such as `WikiPageLink`.
+Hyperlinks are automatically created for [[WikiPageNames]] and URLs. ![[WikiPageLinks]] can be disabled by prepending an exclamation mark "!" character, such as `![[WikiPageLink]]`.
 
 Example:
 ```
- TitleIndex, http://www.edgewall.com/, NotAlink
+ [[TitleIndex]], http://www.edgewall.com/, ![[NotAlink]]
 ```
 
 Display:
- TitleIndex, http://www.edgewall.com/, NotAlink
+ [[TitleIndex]], http://www.edgewall.com/, ![[NotAlink]]
 
-Links can be given a more descriptive title by writing the link followed by a space and a title and all this inside square brackets.  If the descriptive title is omitted, then the explicit prefix is discarded, unless the link is an external link. This can be useful for wiki pages not adhering to the WikiPageNames convention.
+Links can be given a more descriptive title by writing the link followed by a space and a title and all this inside square brackets.  If the descriptive title is omitted, then the explicit prefix is discarded, unless the link is an external link. This can be useful for wiki pages not adhering to the [[WikiPageNames]] convention.
 
 Example:
 ```
 * [Edgewall Software](http://www.edgewall.com/)
 * [Title Index](TitleIndex)
-* [wiki:ISO9000]
+* [[ISO9000]]
 ```
 
 Display:
 * [Edgewall Software](http://www.edgewall.com/)
 * [Title Index](TitleIndex)
-* [wiki:ISO9000]
+* [[ISO9000]]
 
 ## Trac Links
 Wiki pages can link directly to other parts of the Trac system. Pages can refer to tickets, reports, changesets, milestones, source files and other Wiki pages using the following notations:
@@ -236,20 +236,20 @@ Display:
 * Changesets: r1, [1] or changeset:1
 * ... 
 
-There are many more flavors of Trac links, see TracLinks for more in-depth information.
+There are many more flavors of Trac links, see [[TracLinks]] for more in-depth information.
 
 
-## Escaping Links and WikiPageNames
-You may avoid making hyperlinks out of TracLinks by preceding an expression with a single "!" (exclamation mark).
+## Escaping Links and [[WikiPageNames]]
+You may avoid making hyperlinks out of [[TracLinks]] by preceding an expression with a single "!" (exclamation mark).
 
 Example:
 ```
- NoHyperLink
+ ![[NoHyperLink]]
  !#42 is not a link
 ```
 
 Display:
- NoHyperLink
+ ![[NoHyperLink]]
  !#42 is not a link
 
 
@@ -259,7 +259,7 @@ Urls ending with ```.png```, ```.gif``` or ```.jpg``` are no longer automaticall
 You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[attachments/WikiFormatting/picture.gif]]```.
 
 In addition to the current page, it is possible to refer to other resources:
-* ```[[attachments/WikiFormatting/wiki:WikiFormatting:picture.gif]]``` (referring to attachment on another page)
+* ```[[attachments/WikiFormatting/wiki:[[WikiFormatting]]:picture.gif]]``` (referring to attachment on another page)
 * ```[[attachments/WikiFormatting/ticket:1:picture.gif]]``` (file attached to a ticket)
 * ```[[attachments/WikiFormatting/htdocs:picture.gif]]``` (referring to a file inside project htdocs)
 * ```[[attachments/WikiFormatting/source:/trunk/trac/htdocs/trac_logo_mini.png]]``` (a file in repository)
@@ -267,7 +267,7 @@ In addition to the current page, it is possible to refer to other resources:
 Example display: [[attachments/WikiFormatting/htdocs:../common/trac_logo_mini.png]]
 
 
-See WikiMacros for further documentation on the ```[[Image()]]``` macro.
+See [[WikiMacros]] for further documentation on the ```[[Image()]]``` macro.
 
 
 ## Macros
@@ -281,11 +281,11 @@ Example:
 Display:
  [[RecentChanges(Trac,3)]]
 
-See WikiMacros for more information, and a list of installed macros.
+See [[WikiMacros]] for more information, and a list of installed macros.
 
 
 ## Processors
-Trac supports alternative markup formats using WikiProcessors. For example, processors are used to write pages in 
+Trac supports alternative markup formats using [[WikiProcessors]]. For example, processors are used to write pages in 
 [reStructuredText](WikiRestructuredText) or [HTML](WikiHtml). 
 
 Example 1:
@@ -331,7 +331,7 @@ if ($test > 0) {
 }
 ```
 
-See WikiProcessors for more information.
+See [[WikiProcessors]] for more information.
 
 
 ## Comments
@@ -355,4 +355,4 @@ Display:
 
 
 ----
-See also: TracLinks, TracGuide, WikiHtml, WikiMacros, WikiProcessors, TracSyntaxColoring.
+See also: [[TracLinks]], [[TracGuide]], [[WikiHtml]], [[WikiMacros]], [[WikiProcessors]], [[TracSyntaxColoring]].

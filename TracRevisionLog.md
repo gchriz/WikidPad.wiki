@@ -47,15 +47,15 @@ For each revision log entry, there are 7 columns shown:
 1. The first column contains a pair of radio buttons and should used 
     for selecting the _old'' and the ''new_ revisions that will be 
     used for [viewing the actual changes](TracRevisionLog#viewingtheactualchanges).
-1. A color code (similar to the one used for the [changesets](TracChangeset#ChangesetHeader)) 
+1. A color code (similar to the one used for the [changesets](TracChangeset#[[ChangesetHeader]])) 
     indicating kind of change.
     Clicking on this column refreshes the revision log so that it restarts
     with this change.
 1. The **Date** at which the change was made.
 1. The **Revision** number, displayed as ```@xyz```. 
-    This is a link to the TracBrowser, using that revision as the base line.
+    This is a link to the [[TracBrowser]], using that revision as the base line.
 1. The **Changeset** number, displayed as ```[xyz]```.
-    This is a link to the TracChangeset view.
+    This is a link to the [[TracChangeset]] view.
 1. The **Author** of the change.
 1. The **Log Message**, which contains either a summary or the full commit 
     log message, depending on the value of the _Show full log messages_ 
@@ -67,7 +67,7 @@ The _View changes..._ buttons (placed above and below the list
 of changes, on the left side) will show the set of differences
 corresponding to the aggregated changes starting from the _old_
 revision (first radio-button) to the _new_ revision (second
-radio-button), in the TracChangeset view.
+radio-button), in the [[TracChangeset]] view.
 
 Note that the _old_ revision doesn't need to be actually 
 _older'' than the ''new_ revision: it simply gives a base
@@ -79,17 +79,17 @@ Finally, if the two revisions are identical, the corresponding
 changeset will be shown (same effect as clicking on column 5).
 
 ## Alternative Formats
-### The ChangeLog Text
-At the bottom of the page, there's a _ChangeLog_ link
+### The [[ChangeLog]] Text
+At the bottom of the page, there's a _[[ChangeLog]]_ link
 that will show the range of revisions as currently shown,
 but as a simple text, matching the usual conventions for
-ChangeLog files.
+![[ChangeLog]] files.
 
 ### RSS Support
 The revision log also provides a RSS feed to monitor the changes.
 To subscribe to a RSS feed for a file or directory, open its
 revision log in the browser and click the orange 'XML' icon at the bottom
-of the page. For more information on RSS support in Trac, see TracRss.
+of the page. For more information on RSS support in Trac, see [[TracRss]].
 
 ----
-See also: TracBrowser, TracChangeset, TracGuide
+See also: [[TracBrowser]], [[TracChangeset]], [[TracGuide]]

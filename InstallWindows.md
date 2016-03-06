@@ -36,7 +36,7 @@ Replace the paths above with the corresponding ones in your computer.
 
 1. In _C:\Python\Lib\site-packages'' create a new file named ''Wikidpad_lib.pth''. Open the file with a text editor and add a line with the path to Wikidpad ''lib'' folder, in our example: ''C:\Wikidpad\lib_
 
-1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set'', find the line that starts with ''Path''**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file ''WikidPadStarter.py_ thus:Find, around line 22:`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}And just before this line add:{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
+1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set'', find the line that starts with ''Path''**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file ''![[WikidPadStarter]].py_ thus:Find, around line 22:`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}And just before this line add:{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
 
 1. If you want to use Internet Explorer as a preview renderer, install _Comtypes_
 
@@ -59,7 +59,7 @@ To associate the .wiki extension with Wikidpad, so that your wikis open automati
 
  In our example it would be:
 
-  "C:\Python\pythonw.exe" "C:\Wikidpad\WikidPad.py" "%1"
+  "C:\Python\pythonw.exe" "C:\Wikidpad\![[WikidPad]].py" "%1"
 
 
 Now every time you double click on a file with .wiki extension it will open automatically with Wikidpad.

@@ -33,7 +33,7 @@ gtk-enable-mnemonics = 0
 
 ```
 
-WIKIDPAD_PLUGIN = (("MenuFunctions", 1), )
+WIKIDPAD_PLUGIN = (("[[MenuFunctions]]", 1), )
 
 def describeMenuItems(pwiki):
     return ((next_line,
@@ -107,16 +107,16 @@ def describeMenuItems(pwiki):
 
 def next_line(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.LineDown()
+    editor.[[LineDown]]()
 
 def previous_line(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.LineUp()
+    editor.[[LineUp]]()
 
 
 def move_end_of_line(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.LineEnd()
+    editor.[[LineEnd]]()
 
 def move_beginning_of_line(pwiki, evt):
     editor = pwiki.getActiveEditor()
@@ -125,55 +125,55 @@ def move_beginning_of_line(pwiki, evt):
 
 def forward_char(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.CharRight()
+    editor.[[CharRight]]()
 
 def backward_char(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.CharLeft()
+    editor.[[CharLeft]]()
 
 
 def forward_word(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.WordRight()
+    editor.[[WordRight]]()
 
 def backward_word(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.WordLeft()
+    editor.[[WordLeft]]()
 
 
 def scroll_down(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.PageDown()
+    editor.[[PageDown]]()
 
 def scroll_up(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.PageUp()
+    editor.[[PageUp]]()
 
 
 def end_of_buffer(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.DocumentEnd()
+    editor.[[DocumentEnd]]()
 
 def begining_of_buffer(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.DocumentStart()
+    editor.[[DocumentStart]]()
 
 def delete_char(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.CharRight()
-    editor.DeleteBack()
+    editor.[[CharRight]]()
+    editor.[[DeleteBack]]()
 
 def backward_delete_char(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.DeleteBack()
+    editor.[[DeleteBack]]()
 
 def kill_word(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.DelWordRight()
+    editor.[[DelWordRight]]()
 
 def backward_kill_word(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    editor.DelWordLeft()
+    editor.[[DelWordLeft]]()
 
 def kill_region(pwiki, evt):
     editor = pwiki.getActiveEditor()
@@ -185,22 +185,22 @@ def kill_ring_save(pwiki, evt):
 
 def kill_line(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    cur_pos = editor.GetCurrentPos()
-    line_num = editor.LineFromPosition(cur_pos)
-    end_of_line = editor.GetLineEndPosition(line_num)
-    beginning_of_line = editor.PositionFromLine(line_num)
+    cur_pos = editor.[[GetCurrentPos]]()
+    line_num = editor.[[LineFromPosition]](cur_pos)
+    end_of_line = editor.[[GetLineEndPosition]](line_num)
+    beginning_of_line = editor.[[PositionFromLine]](line_num)
     if beginning_of_line == end_of_line:
-        editor.LineDelete()
+        editor.[[LineDelete]]()
     elif cur_pos == end_of_line:
-        editor.DelWordRight()
+        editor.[[DelWordRight]]()
     else:
-        editor.SetSelectionStart(cur_pos)
-        editor.SetSelectionEnd(end_of_line)
+        editor.[[SetSelectionStart]](cur_pos)
+        editor.[[SetSelectionEnd]](end_of_line)
         editor.Cut()
 
 def yank(pwiki, evt):
     editor = pwiki.getActiveEditor()
-    if editor.CanPaste():
+    if editor.[[CanPaste]]():
         editor.Paste()
 
 ```

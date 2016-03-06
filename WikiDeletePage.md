@@ -3,7 +3,7 @@ Existing wiki pages can be completely deleted using the _Delete Page'' or the ''
 
 **Note:** Deleting a wiki page is an irreversible operation.
 
-In general, it is recommended to create redirection pages instead of completely deleting an old page, as to not frustrate the visitor with broken links when coming to the site from a search engine. A redirection page is a short page that  contains a link such as  “See SomeOtherPage”. However, deleting specific versions or even complete pages can make sense to remove spam or other abusive submissions.
+In general, it is recommended to create redirection pages instead of completely deleting an old page, as to not frustrate the visitor with broken links when coming to the site from a search engine. A redirection page is a short page that  contains a link such as  “See ![[SomeOtherPage]]”. However, deleting specific versions or even complete pages can make sense to remove spam or other abusive submissions.
 
 ----
-See also: TracWiki, TracPermissions
+See also: [[TracWiki]], [[TracPermissions]]

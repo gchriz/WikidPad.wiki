@@ -1,5 +1,5 @@
 ## Tag expressions
-to be used to find wikiwords that have a combination of tags (see TagMetaphor) as supplied by a expression
+to be used to find wikiwords that have a combination of tags (see [[TagMetaphor]]) as supplied by a expression
 
 **tag operations**
 ||operation||symbol||
