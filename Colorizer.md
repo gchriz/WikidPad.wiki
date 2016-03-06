@@ -96,3 +96,9 @@ def CreateMenuTuple(color_t,wiki):
   bmp=wx.BitmapFromImage(wx.ImageFromStream(data_stream))
   menu_t=((Decolorize, "Color|Decolorize", "Decolorize", bmp),)
 ```
+
+-----
+
+**Attachments**
+
+* colorizer%20plugin_v_010.zip (3610 bytes)

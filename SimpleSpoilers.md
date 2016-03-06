@@ -20,3 +20,10 @@ The movie "The Life of Brian" is about a man named Brian and what happens in his
 
 ## Styling
 The output has a div tag containing one button and one div for the hidden contents. Keeping with other HTML I've seen from WikidPad, all three elements have the "wikidpad" class. Additionally, the top most div has the "spoiler" class as well.
+
+
+-----
+
+**Attachments**
+
+* SimpleSpoilers.py (3632 bytes)

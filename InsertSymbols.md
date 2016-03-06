@@ -74,3 +74,10 @@ Fixed: plugin didn't work with Wikidpad 2.0 and 1.9
 **v0.1** - 20 Dec 2010
 
 First release 
+
+
+-----
+
+**Attachments**
+
+* InsertSymbols.py (17774 bytes)

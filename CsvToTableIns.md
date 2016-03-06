@@ -21,3 +21,10 @@ for tab delimited files:
 
 Hit preview and see your cvs rendered as a table.
 
+
+
+-----
+
+**Attachments**
+
+* CsvTableIns.py (4347 bytes)

@@ -325,3 +325,9 @@ def buildTable(wiki, evt):
     editor.SetCurrentPos(beginSel)
     editor.SetAnchor(beginSel)
 ```
+
+-----
+
+**Attachments**
+
+* FormatTable.py (8753 bytes)

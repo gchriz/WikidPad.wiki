@@ -85,3 +85,9 @@ Fixed: added a space after each comma in the symbols list of the Options dialogu
 **v1.0** - 9 Feb 2011
 
 First release
+
+-----
+
+**Attachments**
+
+* InsertSymbols2.py (18541 bytes)

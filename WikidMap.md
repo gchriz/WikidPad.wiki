@@ -12,3 +12,12 @@ Numpy
 ## Notes
 * This is still a test release and as such things may not work correctly / may change in later versions.
 * I'm not sure how to run this plugin if you are using a binary version (exe) of WikidPad, if anyone has any idea's let me know or add them here.
+
+
+-----
+
+**Attachments**
+
+* WikidMap.py (28150 bytes)
+* map2.png (71711 bytes)
+* map3.png (28346 bytes)

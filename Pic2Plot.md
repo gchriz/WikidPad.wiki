@@ -684,3 +684,19 @@ class Pic2plotOptionsPanel(wx.Panel):
                 "plugin_pic2plot_alwaysCrop", str(pt))
 
 ```
+
+
+-----
+
+**Attachments**
+
+* cog.png (2030 bytes)
+* complex_sequence.png (9555 bytes)
+* pic-example-diagram.png (3024 bytes)
+* pic_example.png (956 bytes)
+* sequence_diagram.png (1929 bytes)
+* star_wire.png (3043 bytes)
+* stick.png (532 bytes)
+* sun.png (4138 bytes)
+* superformula.png (4444 bytes)
+* test.png (5603 bytes)

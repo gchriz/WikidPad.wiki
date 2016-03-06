@@ -562,3 +562,13 @@ I tried to everything stated and got...
     return codecs.charmap_decode(input,errors,decoding_map)
 UnicodeDecodeError: 'charmap' codec can't decode byte 0xf0 in position 46: character maps to <undefined>
 OnInit returned false, exiting...
+
+
+-----
+
+**Attachments**
+
+* wikidPad.app-requires-bundled-sources.zip (44977 bytes)
+* wikidPad.app.zip (43011 bytes)
+* wikidpad-2.2beta05-osx10.6-install-script.bash (2302 bytes)
+* wikidpad-2.2beta05.app.zip (247636 bytes)

@@ -82,3 +82,15 @@ Here are a couple of different ways $$\sqrt{3x-1}+(1+x)^2$$ to have equations \(
 1.3         Drop MathML, change MathJax configuration for compatibility with MathJax 1.1 and HTML5
 
 1.4         Printing now works! Requires WikidPad 2.3.b04 (or higher), and MathJax 2.0 (or higher).
+
+-----
+
+**Attachments**
+
+* MathJaxPlugin-v1.1.22b04.zip (21983 bytes)
+* MathJaxPlugin-v1.1.22b05.zip (22060 bytes)
+* MathJaxPlugin-v1.1.zip (21951 bytes)
+* MathJaxPlugin-v1.2.zip (4788 bytes)
+* MathJaxPlugin-v1.3.zip (4808 bytes)
+* MathJaxPlugin-v1.4.zip (11664 bytes)
+* MathJaxPlugin.zip (21871 bytes)

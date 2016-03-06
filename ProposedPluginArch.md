@@ -111,3 +111,14 @@ For demonstration I have rewritten your "plugin_BackReference.py" and "plugin_To
 "std_BackReference.py" and "std_PluginTodo.py" (see attachments, the "std_" prefix is not necessary) which can be put in "user_extensions" without any changes to "WikidPadHooks.py".  -- MichaelButscher
 
 
+
+
+-----
+
+**Attachments**
+
+* WikidPadHooks.py (5637 bytes)
+* plugin_BackReference.py (732 bytes)
+* plugin_Todo.py (3891 bytes)
+* std_BackReference.py (3765 bytes)
+* std_PluginTodo.py (6952 bytes)

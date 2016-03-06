@@ -27,3 +27,10 @@ http://wikidpad.python-hosting.com/attachment/wiki/CheckingOutFromSvn/rapidsvn.p
 If you check out from the root of the repository there is a lot of things there!
 You probably just want to get one of the branches.
 
+
+
+-----
+
+**Attachments**
+
+* rapidsvn.png (13193 bytes)

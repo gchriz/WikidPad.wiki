@@ -16,3 +16,10 @@ As usual save to a file in your user_extensions folder.
 
 ## Code
 See attached file below.
+
+
+-----
+
+**Attachments**
+
+* PasteHTML.py (27246 bytes)

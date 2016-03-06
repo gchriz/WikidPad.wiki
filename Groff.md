@@ -82,3 +82,11 @@ equilateral_triangle_calculation(3);
 .PE
 ///;'args=';'iargs=-trim -density 120']
 ```
+
+-----
+
+**Attachments**
+
+* EquilateralTriangle.png (21353 bytes)
+* GroffClBridge.py (11678 bytes)
+* GroffClBridgeDvi.py (11685 bytes)

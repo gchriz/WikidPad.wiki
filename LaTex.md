@@ -260,3 +260,9 @@ The script as is doesn't work in Windows due to the following problems:
 * wrong use of subprocess.POpen - in Windows you have to specify redirection of all the files - stdin, stdout, stderr.
 
 I've attached a diff file to fix the script - just run "patch latex.py diff"
+
+-----
+
+**Attachments**
+
+* diff (2596 bytes)
