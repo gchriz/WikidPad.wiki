@@ -1,0 +1,60 @@
+3c3
+< import os, urllib, os.path
+---
+> import os, urllib, os.path, re
+36c36
+<         #self.extAppExe = "/usr/bin/latex"
+---
+>         #self.extAppExe = "c:/tools/miktext2.7/miktex/bin/latex.exe "
+37a38
+>         #self.extConvExe="c:/tools/miktext2.7/miktex/bin/dvipng.exe "
+52,55c53,54
+<         self.extAppExe = self.app.getGlobalConfig().get("main",
+<         "plugin_laTex_exePath", "")
+<         self.extConvExe = self.app.getGlobalConfig().get("main",
+<         "plugin_dvipng_exePath", "")
+---
+>         self.extAppExe = self.app.getGlobalConfig().get("main", "plugin_laTex_exePath", "")
+>         self.extConvExe = self.app.getGlobalConfig().get("main", "plugin_dvipng_exePath", "")
+58,59c57
+<             self.extAppExe = os.path.join(self.app.getWikiAppDir(),
+<                     self.extAppExe)
+---
+>             self.extAppExe = os.path.join(self.app.getWikiAppDir(), self.extAppExe)
+124a123
+> 		
+126,127c125,126
+<         options="-output-directory="+os.path.dirname(urltex)
+<         proc=subprocess.Popen((self.extAppExe, options, "-halt-on-error",  urltex), stdout=subprocess.PIPE)
+---
+>         options=normalizePath("-output-directory="+os.path.dirname(urltex))
+>         proc=subprocess.Popen((normalizePath(self.extAppExe), options, "-halt-on-error",  normalizePath(urltex)), shell=True, stdin=subprocess.PIPE, stderr=subprocess.PIPE, stdout=subprocess.PIPE)
+134c133,134
+<         dvipng=subprocess.Popen(convstring, shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+---
+>         dvipng=subprocess.Popen(normalizePath(convstring), shell=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+>         #dvipng=subprocess.Popen(convstring, stdin=subprocess.PIPE,stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+136,137c136,137
+< 	if dvipng.returncode!=0:
+< 	    return u"<pre>" + u"[dvipng error, probably there's an error in the executable path]" +\
+---
+>         if dvipng.returncode!=0:
+>             return u"<pre>" + u"[dvipng error, probably there's an error in the executable path]" +\
+140,142c140,142
+<         unuseful=[dstFullPath[:-4]+".dvi",dstFullPath[:-4]+".aux", dstFullPath[:-4]+".log"  ]
+<         for unuse in unuseful:
+<             os.remove(unuse)
+---
+>         #unuseful=[dstFullPath[:-4]+".dvi",dstFullPath[:-4]+".aux", dstFullPath[:-4]+".log"  ]
+>         #for unuse in unuseful:
+>         #    os.remove(unuse)
+152d151
+< 
+161c160,164
+< 
+---
+> def normalizePath(path):
+>     """
+>     Makes sure that no \ are used in the files paths
+>     """
+>     return re.sub(r'\\', r'/', path)
