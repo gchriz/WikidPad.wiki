@@ -15,7 +15,7 @@ An example policy based on an Authz-style system has been added. See
 ```
 [trac]
 ...
-permission_policies = [[AuthzPolicy]], [[DefaultPermissionPolicy]], [[LegacyAttachmentPolicy]]
+permission_policies = AuthzPolicy, DefaultPermissionPolicy, LegacyAttachmentPolicy
 
 [authz_policy]
 authz_file = /some/trac/env/conf/authzpolicy.conf
@@ -35,10 +35,10 @@ If no policy explicitly grants the permission, the final result will be ```False
 
 For example, if the ```authz_file``` contains:
 ```
-[[WikiStart@*]]
+[wiki:WikiStart@*]
 * = WIKI_VIEW
 
-[[PrivatePage@*]]
+[wiki:PrivatePage@*]
 john = WIKI_VIEW
 * =
 ```
@@ -79,9 +79,9 @@ harry =
 * **/branches/calc/bug-142/secret** = _harry has no access, sally has read access (inherited as a sub folder permission)_
 
 #### Trac Configuration
-To activate fine grained permissions you _must_ specify the `authz_file}}} option in the ```[trac]` section of trac.ini. If this option is set to null or not specified the permissions will not be used.
+To activate fine grained permissions you _must_ specify the `authz_file}}} option in the {{{[trac]` section of trac.ini. If this option is set to null or not specified the permissions will not be used.
 
-{{{
+```
 [trac]
 authz_file = /path/to/svnaccessfile
 ```
@@ -112,3 +112,8 @@ For information about how to restrict access to entire projects in a multiple pr
 
 ----
 See also: [[TracPermissions]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracFineGrainedPermissions
+

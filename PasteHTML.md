@@ -23,3 +23,9 @@ See attached file below.
 **Attachments**
 
 * [PasteHTML.py](attachments/PasteHTML/PasteHTML.py) (27246 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/PasteHTML
+

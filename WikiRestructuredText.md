@@ -39,9 +39,9 @@ To specify that a block of text should be parsed using RST, use the _rst_ proces
  ```
  {{{
  #!rst
- This is a reference to ticket ```#12```:trac:
+ This is a reference to ticket {{#0#}}:trac:
 
- To learn how to use Trac, see ```[[TracGuide]]```:trac:
+ To learn how to use Trac, see {{#1#}}:trac:
  ```
  }}}
 
@@ -52,16 +52,7 @@ code-block
 Example
 
 ```
-```rst
-
-.. code-block:: python
-
- class Test:
-
-    def [[TestFunction]](self):
-        pass
-
-```
+{{#5#}}
 ```
 
 Will result in the below.
@@ -72,7 +63,7 @@ Will result in the below.
 
  class Test:
 
-    def [[TestFunction]](self):
+    def TestFunction(self):
         pass
 
 ```
@@ -83,13 +74,7 @@ code-block. To work you must use a version of trac that has #801 applied.
 
 ### Wiki Macro Example
 ```
-```rst
-
-.. code-block:: [[RecentChanges]]
-
-   Trac,3
-
-```
+{{#7#}}
 ```
 
 Will result in the below:
@@ -99,18 +84,15 @@ Will result in the below:
 Or a more concise Wiki Macro like syntax is also available:
 
 ```
-```rst
-
-:code-block:```[[RecentChanges]]:Trac,3```
-```
+{{#8#}}
 ```
 
 ### Bigger ReST Example
 The example below should be mostly self-explanatory:
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!rst
-[[FooBar]] Header
+FooBar Header
 =============
 reStructuredText is **nice**. It has its own webpage_.
 
@@ -127,19 +109,19 @@ False  True   True
 True   True   True
 =====  =====  ======
 
-RST [[TracLinks]]
+RST TracLinks
 -------------
 
-See also ticket ```#42```:trac:.
+See also ticket {{#3#}}:trac:.
 
 .. _webpage: http://docutils.sourceforge.net/rst.html
 ```</pre>
-```
+}}}
 
 
 Results in:
 ```rst
-[[FooBar]] Header
+FooBar Header
 =============
 reStructuredText is **nice**. It has its own webpage_.
 
@@ -156,10 +138,10 @@ False  True   True
 True   True   True
 =====  =====  ======
 
-RST [[TracLinks]]
+RST TracLinks
 -------------
 
-See also ticket ```#42```:trac:.
+See also ticket {{#4#}}:trac:.
 
 .. _webpage: http://docutils.sourceforge.net/rst.html
 ```
@@ -167,3 +149,9 @@ See also ticket ```#42```:trac:.
 
 ----
 See also: [[WikiRestructuredTextLinks]], [[WikiProcessors]], [[WikiFormatting]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiRestructuredText
+

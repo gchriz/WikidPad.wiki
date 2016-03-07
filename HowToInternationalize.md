@@ -61,7 +61,7 @@ If you have already a language file and want to update it with a new version of 
 Example (for Windows binary) if everything is in the right place and [[WikidPad]] is called from inside the [[WikidPad]] application directory:
 
 ```
-[[WikidPad]] --updtrans [[WikidPad]]_de_CH.po
+WikidPad --updtrans WikidPad_de_CH.po
 ```
 
 
@@ -90,7 +90,7 @@ These are special inside all messages. A backslash plus one other character repr
 The following example is the entry for the help message you get when running [[WikidPad]] from command line with the "--help" parameter. Each line is terminated by \n:
 
 ```
-#: lib\pwiki\[[CmdLineAction]].py:173
+#: lib\pwiki\CmdLineAction.py:173
 msgid ""
 "Options:\n"
 "\n"
@@ -125,7 +125,7 @@ Percentage signs followed by a letter (normally 's', 'i' or 'd') are placeholder
 Example:
 
 ```
-#: lib\pwiki\[[AdditionalDialogs]].py:177
+#: lib\pwiki\AdditionalDialogs.py:177
 msgid "'%s' is not an existing wikiword. Create?"
 msgstr ""
 ```
@@ -170,3 +170,9 @@ It is important to include the [[WikidPad]] version in the filename. E.g. the na
 
 ## When asking for help
 Especially when you want to know the precise meaning or context of a message and you want to [mailto:mbutscher@gmx.de ask me], it is important that you include the line(s) beginning with '#:' directly above the "msgid" and to tell me the version of [[WikidPad]] you are currently translating. These lines contain often file names and line numbers in the code where the message appears, so I can look there and tell you about the message.
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/HowToInternationalize
+

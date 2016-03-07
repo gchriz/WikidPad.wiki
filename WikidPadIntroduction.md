@@ -14,3 +14,9 @@ If you run [[WikidPad]] now, it will automatically open a wiki called [[WikidPad
 
 Instead, go back to the [[GettingStarted]] section of [[WikidPadDocs]], where you will learn to create your first [[WikidPad]] wiki.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPadIntroduction
+

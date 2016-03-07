@@ -8,17 +8,17 @@ The standard keybindings of the editor control used for [[WikidPad]] don't seem 
 ----
 
 # Some useful syntax rules
-[[WikidPad]] syntax is similar, but not identical, to wiki syntax found in other wiki applications. The syntax is documented in the [[WikiPadHelp]] wiki, that comes with `[[WikiPad]]`.
+[[WikidPad]] syntax is similar, but not identical, to wiki syntax found in other wiki applications. The syntax is documented in the [[WikiPadHelp]] wiki, that comes with `WikiPad`.
 
-**Escaping The `[[WikiPad]]` syntax**
+**Escaping The `WikiPad` syntax**
 
-You may need to escape `[[WikiPad]]` syntax characters to be able to write or print those characters (i.e. view them in the preview pane).
+You may need to escape `WikiPad` syntax characters to be able to write or print those characters (i.e. view them in the preview pane).
 
-In `[[WikiPad]]}}} the backslash ```("\")``` character is used to suppresses the special meaning of the syntax characters. That is, by prepending a ```[[WikiPad]]``` formatting character - like ```"*", "_", or "["``` - with a backslash, the character loose its special meaning, and it's read (parsed) by ```[[WikiPad]]``` as ordinary text. Escaping works on automatic hypertext linking of ```[[CamelCase]]` wiki word, too.
-{{{
+In `WikiPad}}} the backslash {{{("\")}}} character is used to suppresses the special meaning of the syntax characters. That is, by prepending a {{{WikiPad}}} formatting character - like {{{"*", "_", or "["}}} - with a backslash, the character loose its special meaning, and it's read (parsed) by {{{WikiPad}}} as ordinary text. Escaping works on automatic hypertext linking of {{{CamelCase` wiki word, too.
+```
 \_italics\_ - escapes the italics formating, and prints the _.
 \*asterisks\* - escapes bold face formating. Prints the *.
-\[[WikidPad]] - escapes automatic linking of [[CamelCase]] wiki word.
+\WikidPad - escapes automatic linking of CamelCase wiki word.
 \[brackets] - escapes hypertext links, prints brackets.
 ```
 
@@ -68,12 +68,12 @@ For [[WikiPad]] hotkeys (keyboard shortcuts), see [[KeyBindings]] in [[WikiPadHe
 ### List
 **Unordered list:**
 ```
-* list item 
-* list item
+  * list item 
   * list item
     * list item
+      * list item
+    * list item
   * list item
-* list item
 ```
 
 * list item 1
@@ -88,12 +88,12 @@ For [[WikiPad]] hotkeys (keyboard shortcuts), see [[KeyBindings]] in [[WikiPadHe
 
 **Ordered list:**
 ```
-1. list item 1
-1. list item 2
-  1. list item 2.1
-    1. list item 2.1.1
-  1. list item 2.2
-1. list item 3
+  1. list item 1
+  2. list item 2
+    1. list item 2.1
+      2. list item 2.1.1
+    2. list item 2.2
+  3. list item 3
 ```
 
 
@@ -116,9 +116,9 @@ See the [[WikiPadHelp]] wiki for more on Bulleted Lists.
 Syntax:
 ```
 <<|
-[[Row1Col1]] | *[[Row1Col2]]* | *[[Row1Col2]]* 
-[[Row2Col1]] | [[Row2Col2]]  | [[Row2Col3]] 
-[[Row3Col1]] | [[Row3Col2]]  | [WikiPad] 
+Row1Col1 | *Row1Col2* | *Row1Col2* 
+Row2Col1 | Row2Col2  | Row2Col3 
+Row3Col1 | Row3Col2  | [WikiPad] 
 >>
 ```
 
@@ -161,7 +161,7 @@ Wikipad support HTML image tag. The syntax for local image:
 
 http://images.google.no/images?q=tbn:sA6Zx8QhfF2StM:http://www.askderekscruggs.com/images/wikipad_small2.jpg
 
-(The image is from Derek Scruggs weblog on `[[WikiPad]]` ["The Evolution of a Wiki Entry"](http://www.askderekscruggs.com/the-evolution-of-a-wiki-entry.html))
+(The image is from Derek Scruggs weblog on `WikiPad` ["The Evolution of a Wiki Entry"](http://www.askderekscruggs.com/the-evolution-of-a-wiki-entry.html))
 
 Syntax for using images on the WWW:
 ```
@@ -175,4 +175,10 @@ This image is from [Maryland Science Center](http://www.mdsci.org/shows/imax/hub
 ----
 
 a work-in-progress; feel free to correct, edit and add.
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/UsingWikidPad
 

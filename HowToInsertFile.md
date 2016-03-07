@@ -15,14 +15,14 @@ Inserting a link to a file may be accomplished in two ways:
 * [[WikidPad]] will insert the full path name and automatically encode it properly, thus:
 
 ```
-file:///C|/Program%20Files/[[WikidPad]]/user_extensions/[[WikidPadHooks]].py
+file:///C|/Program%20Files/WikidPad/user_extensions/WikidPadHooks.py
 ```
 
 ### Type or paste and use a script
 * Type or paste the full path to the file, including drive designation, into the [[WikiWord]] you are working on in the editor:
 
 ```
-C:\Program Files\[[WikidPad]]\user_extensions\[[WikidPadHooks]].py
+C:\Program Files\WikidPad\user_extensions\WikidPadHooks.py
 ```
 
 * Type, paste or import the following python script snippet into the same [[WikiWord]]:
@@ -37,6 +37,12 @@ C:\Program Files\[[WikidPad]]\user_extensions\[[WikidPadHooks]].py
 * Press CTRL+e to execute the python script and [[WikidPad]] will insert the full path name and automatically encode it properly
 
 ```
-file:///C|/Program%20Files/[[WikidPad]]/user_extensions/[[WikidPadHooks]].py
+file:///C|/Program%20Files/WikidPad/user_extensions/WikidPadHooks.py
 ```
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/HowToInsertFile
 

@@ -16,7 +16,7 @@ links to new protocols, such as ```tsvn:``` used by [[TortoiseSvn]].
 ```
 
 The link is composed by the targeted Wiki (or system) name,
-followed by a colon (e.g. ```[[MeatBall]]:```),
+followed by a colon (e.g. ```MeatBall:```),
 followed by a page specification in the target.
 Note that, as for [[InterTrac]] prefixes, **[[InterWiki]] prefixes are case insensitive**.
 
@@ -35,32 +35,38 @@ using the ":" separator.
 If the following is an excerpt of the [[InterMapTxt]] page:
 
 ```
-# [[InterMapTxt]]
-## This is the place for defining [[InterWiki]] prefixes
+= InterMapTxt =
+== This is the place for defining InterWiki prefixes ==
+
 Currently active prefixes: [[InterWiki]]
 
-This page is modelled after the [[MeatBall]]:[[InterMapTxt]] page.
+This page is modelled after the MeatBall:InterMapTxt page.
 In addition, an optional comment is allowed after the mapping.
 ----
 {{{
 PEP      http://www.python.org/peps/pep-$1.html           # Python Enhancement Proposal $1 
 Trac-ML  http://thread.gmane.org/gmane.comp.version-control.subversion.trac.general/$1  # Message $1 in Trac Mailing List
 
-tsvn     tsvn:                                            # Interact with [[TortoiseSvn]]
+tsvn     tsvn:                                            # Interact with TortoiseSvn
 ...
-[[MeatBall]] http://www.usemod.com/cgi-bin/mb.pl?
-[[MetaWiki]] http://sunir.org/apps/meta.pl?
-[[MetaWikiPedia]] http://meta.wikipedia.org/wiki/
-[[MoinMoin]] http://moinmoin.wikiwikiweb.de/
+MeatBall http://www.usemod.com/cgi-bin/mb.pl?
+MetaWiki http://sunir.org/apps/meta.pl?
+MetaWikiPedia http://meta.wikipedia.org/wiki/
+MoinMoin http://moinmoin.wikiwikiweb.de/
 ...
 ```
 }}}
 
 Then, 
-* ```[[MoinMoin]]:[[InterWikiMap]]``` should be rendered as [[MoinMoin]]:[[InterWikiMap]]
+* ```MoinMoin:InterWikiMap``` should be rendered as [[MoinMoin]]:[[InterWikiMap]]
    and the _title_ for that link would be "InterWikiMap in MoinMoin"
 * ```Trac-ML:4346``` should be rendered as Trac-ML:4346
    and the _title_ for that link would be "Message 4346 in Trac Mailing List"
 
 ----
 See also: [[InterTrac]], [[InterMapTxt]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InterWiki
+

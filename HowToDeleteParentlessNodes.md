@@ -4,3 +4,9 @@ Many people would like to delete parentless nodes without having to resort to us
 * after selecting the [[WikiWord]] to delete from the list, Ctrl-D deletes the [[WikiWord]]
 * repeat as needed, no mouse intervention required!
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/HowToDeleteParentlessNodes
+

@@ -6,3 +6,9 @@ A simple plugin to count words. Select text in editor (if nothing selected, whol
 **Attachments**
 
 * [wordCount.py](attachments/WordCount/wordCount.py) (2375 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WordCount
+

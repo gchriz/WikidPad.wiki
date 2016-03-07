@@ -44,3 +44,9 @@ Comment / Suggestions welcome (post to the [[WikidPad]] group)
 **Attachments**
 
 * [attribBrowser.py](attachments/AttributeBrowser/attribBrowser.py) (5091 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/AttributeBrowser
+

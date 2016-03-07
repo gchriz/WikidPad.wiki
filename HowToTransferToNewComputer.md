@@ -61,3 +61,9 @@ After copying you can start WikidPad on the new computer. You may see an
 empty tree and text field at first because WikidPad tried to open the
 last opened wiki using the old path. In this case you must open the wiki
 at the new location.
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/HowToTransferToNewComputer
+

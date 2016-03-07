@@ -22,3 +22,9 @@
  * Various classes, or file names can become [[WikiWords]].
  * Reading code and capturing the understanding on each of these pages allows to create a full picture of cross linked artifacts without making changes to existing code.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ExampleApplications
+

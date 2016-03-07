@@ -5,14 +5,14 @@ To install Trac as a CGI script, you need to make the ```trac.cgi``` executable 
 
 If you're using [Apache HTTPD](http://httpd.apache.org/), there are a couple ways to do that:
 
-1. Use a ```[[ScriptAlias]]``` to map a URL to the ```trac.cgi``` script
-1. Copy the ```trac.cgi``` file into the directory for CGI executables used by your web server (commonly named ```cgi-bin```). You can also create a symbolic link, but in that case make sure that the ```[[FollowSymLinks]]``` option is enabled for the ```cgi-bin``` directory.
+1. Use a ```ScriptAlias``` to map a URL to the ```trac.cgi``` script
+1. Copy the ```trac.cgi``` file into the directory for CGI executables used by your web server (commonly named ```cgi-bin```). You can also create a symbolic link, but in that case make sure that the ```FollowSymLinks``` option is enabled for the ```cgi-bin``` directory.
 
 The first option is recommended as it also allows you to map the CGI to a friendly URL.
 
 Now, edit the Apache configuration file and add this snippet, file names and locations changed to match your installation:
 ```
-[[ScriptAlias]] /trac /usr/share/trac/cgi-bin/trac.cgi
+ScriptAlias /trac /usr/share/trac/cgi-bin/trac.cgi
 ```
 
  _Note that this directive requires the ```mod_alias``` module to be installed and enabled._
@@ -20,18 +20,18 @@ Now, edit the Apache configuration file and add this snippet, file names and loc
 If you're using Trac with a single project you need to set its location using the ```TRAC_ENV``` environment variable:
 ```
 <Location "/trac">
-  [[SetEnv]] TRAC_ENV "/path/to/projectenv"
+  SetEnv TRAC_ENV "/path/to/projectenv"
 </Location>
 ```
 
 Or to use multiple projects you can specify their common parent directory using the ```TRAC_ENV_PARENT_DIR``` variable:
 ```
 <Location "/trac">
-  [[SetEnv]] TRAC_ENV_PARENT_DIR "/path/to/project/parent/dir"
+  SetEnv TRAC_ENV_PARENT_DIR "/path/to/project/parent/dir"
 </Location>
 ```
 
- _Note that the ```[[SetEnv]]``` directive requires the ```mod_env``` module to be installed and enable. If not, you could set TRAC_ENV in trac.cgi. Just add the following code between "try:" and "from trac.web ...":_
+ _Note that the ```SetEnv``` directive requires the ```mod_env``` module to be installed and enable. If not, you could set TRAC_ENV in trac.cgi. Just add the following code between "try:" and "from trac.web ...":_
 
 ```
     import os
@@ -54,9 +54,9 @@ On some systems, you _may_ need to edit the shebang line in the ```trac.cgi``` f
 ## Mapping Static Resources
 Out of the box, Trac will serve static resources such as style sheets or images itself. For a CGI setup, though, this is highly undesirable, because it results in the CGI script being invoked for documents that could be much more efficiently served by the web server directly.
 
-Web servers such as [Apache HTTPD](http://httpd.apache.org/) allow you to create “Aliases” to resources, thereby giving them a virtual URL that doesn't necessarily bear any resemblance to the layout of the servers file system. We already used this capability above when defining a ```[[ScriptAlias]]``` for the CGI script, and we'll use it now to map requests to the static resources to the directory on the file system that contains them, thereby bypassing the processing of such requests by the CGI script.
+Web servers such as [Apache HTTPD](http://httpd.apache.org/) allow you to create “Aliases” to resources, thereby giving them a virtual URL that doesn't necessarily bear any resemblance to the layout of the servers file system. We already used this capability above when defining a ```ScriptAlias``` for the CGI script, and we'll use it now to map requests to the static resources to the directory on the file system that contains them, thereby bypassing the processing of such requests by the CGI script.
 
-Edit the Apache configuration file again and add the following snippet **before** the ```[[ScriptAlias]]``` for the CGI script , file names and locations changed to match your installation:
+Edit the Apache configuration file again and add the following snippet **before** the ```ScriptAlias``` for the CGI script , file names and locations changed to match your installation:
 ```
 Alias /trac/chrome/common /usr/share/trac/htdocs
 <Directory "/usr/share/trac/htdocs">
@@ -69,7 +69,7 @@ Note that whatever URL path you mapped the ```trac.cgi``` script to, the path ``
 
 For example, if Trac is mapped to ```/cgi-bin/trac.cgi``` on your server, the URL of the Alias should be ```/cgi-bin/trac.cgi/chrome/common```.
 
-Similarly, if you have static resources in a projects htdocs directory, you can configure apache to serve those resources (again, put this **before** the ```[[ScriptAlias]]``` for the CGI script, and adjust names and locations to match your installation):
+Similarly, if you have static resources in a projects htdocs directory, you can configure apache to serve those resources (again, put this **before** the ```ScriptAlias``` for the CGI script, and adjust names and locations to match your installation):
 
 ```
 Alias /trac/chrome/site /path/to/projectenv/htdocs
@@ -118,31 +118,31 @@ After you've created the users, you can set their permissions using [[TracPermis
 Now, you'll need to enable authentication against the password file in the Apache configuration:
 ```
 <Location "/trac/login">
-  [[AuthType]] Basic
-  [[AuthName]] "Trac"
-  [[AuthUserFile]] /somewhere/trac.htpasswd
+  AuthType Basic
+  AuthName "Trac"
+  AuthUserFile /somewhere/trac.htpasswd
   Require valid-user
 </Location>
 ```
 
 If you're hosting multiple projects you can use the same password file for all of them:
 ```
-<[[LocationMatch]] "/trac/[^/]+/login">
-  [[AuthType]] Basic
-  [[AuthName]] "Trac"
-  [[AuthUserFile]] /somewhere/trac.htpasswd
+<LocationMatch "/trac/[^/]+/login">
+  AuthType Basic
+  AuthName "Trac"
+  AuthUserFile /somewhere/trac.htpasswd
   Require valid-user
-</[[LocationMatch]]>
+</LocationMatch>
 ```
 
 For better security, it is recommended that you either enable SSL or at least use the “Digest” authentication scheme instead of “Basic”. Please read the [Apache HTTPD documentation](http://httpd.apache.org/docs/2.0/) to find out more. For example, on a Debian 4.0r1 (etch) system the relevant section  in apache configuration can look like this:
 ```
 <Location "/trac/login">
-    [[LoadModule]] auth_digest_module /usr/lib/apache2/modules/mod_auth_digest.so
-    [[AuthType]] Digest
-    [[AuthName]] "trac"
-    [[AuthDigestDomain]] /trac
-    [[AuthDigestFile]] /somewhere/trac.htpasswd
+    LoadModule auth_digest_module /usr/lib/apache2/modules/mod_auth_digest.so
+    AuthType Digest
+    AuthName "trac"
+    AuthDigestDomain /trac
+    AuthDigestFile /somewhere/trac.htpasswd
     Require valid-user
 </Location>
 ```
@@ -154,3 +154,8 @@ where the "trac" parameter above is the same as AuthName above  ("Realm" in apac
 
 ----
 See also:  [[TracGuide]], [[TracInstall]], [[TracFastCgi]], [[TracModPython]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracCgi
+

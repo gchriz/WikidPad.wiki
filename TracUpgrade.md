@@ -43,7 +43,7 @@ Every [TracEnvironment Trac environment] includes a copy of the Trac documentati
 trac-admin /path/to/projenv wiki upgrade
 ```
 
-Note that this procedure will of course leave your ```[[WikiStart]]``` page intact.
+Note that this procedure will of course leave your ```WikiStart``` page intact.
 
 ### Trac Macros, Plugins
 The Trac macros will need to be adapted, as the old-style wiki-macros are not supported anymore (due to the drop of [[ClearSilver]] and the HDF); they need to be converted to the new-style macros, see [[WikiMacros]]. When they are converted to the new style, they need to be placed into the plugins directory instead and not wiki-macros, which is no longer scanned for macros or plugins.
@@ -73,3 +73,8 @@ For upgrades from former versions refer to wiki:0.10/[[TracUpgrade]].
 
 -----
 See also: [[TracGuide]], [[TracInstall]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracUpgrade
+

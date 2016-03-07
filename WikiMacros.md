@@ -23,7 +23,7 @@ Display:
  [[RecentChanges(Trac,3)]]
 
 ## Available Macros
-_Note that the following list will only contain the macro documentation if you've not enabled ```-OO``` optimizations, or not set the ```[[PythonOptimize]]``` option for [mod_python](TracModPython)._
+_Note that the following list will only contain the macro documentation if you've not enabled ```-OO``` optimizations, or not set the ```PythonOptimize``` option for [mod_python](TracModPython)._
 
 [[MacroList]]
 
@@ -40,7 +40,7 @@ For more information about developing macros, see the [development resources](Tr
 Here are 2 simple examples on how to create a Macro with [Trac 0.11](0.11) have a look at source:trunk/sample-plugins/Timestamp.py for an example that shows the difference between old style and new style macros and also source:trunk/wiki-macros/README which provides a little more insight about the transition.
 
 ### Macro without arguments
-It should be saved as ```[[TimeStamp]].py``` as Trac will use the module name as the Macro name
+It should be saved as ```TimeStamp.py``` as Trac will use the module name as the Macro name
 ```python
 from datetime import datetime
 # Note: since Trac 0.11, datetime objects are used internally
@@ -48,9 +48,9 @@ from datetime import datetime
 from genshi.builder import tag
 
 from trac.util.datefmt import format_datetime, utc
-from trac.wiki.macros import [[WikiMacroBase]]
+from trac.wiki.macros import WikiMacroBase
 
-class [[TimestampMacro]](WikiMacroBase):
+class TimestampMacro(WikiMacroBase):
     """Inserts the current time (in seconds) into the wiki page."""
 
     revision = "$Rev$"
@@ -62,12 +62,12 @@ class [[TimestampMacro]](WikiMacroBase):
 ```
 
 ### Macro with arguments
-It should be saved as ```[[HelloWorld]].py``` (in the plugins/ directory) as Trac will use the module name as the Macro name
+It should be saved as ```HelloWorld.py``` (in the plugins/ directory) as Trac will use the module name as the Macro name
 ```python
-from trac.wiki.macros import [[WikiMacroBase]]
+from trac.wiki.macros import WikiMacroBase
 
-class [[HelloWorldMacro]](WikiMacroBase):
-    """Simple [[HelloWorld]] macro.
+class HelloWorldMacro(WikiMacroBase):
+    """Simple HelloWorld macro.
 
     Note that the name of the class is meaningful:
      - it must end with "Macro"
@@ -75,7 +75,7 @@ class [[HelloWorldMacro]](WikiMacroBase):
 
     The documentation of the class (i.e. what you're reading)
     will become the documentation of the macro, as shown by
-    the MacroList macro (usually used in the [[WikiMacros]] page).
+    the !MacroList macro (usually used in the WikiMacros page).
     """
 
     revision = "$Rev$"
@@ -84,11 +84,11 @@ class [[HelloWorldMacro]](WikiMacroBase):
     def expand_macro(self, formatter, name, args):
         """Return some output that will be displayed in the Wiki content.
 
-        ```name``` is the actual name of the macro (no surprise, here it'll be
-        ```'[[HelloWorld]]'```),
-        ```args``` is the text enclosed in parenthesis at the call of the macro.
-          Note that if there are _no_ parenthesis (like in, e.g.
-          [[HelloWorld]]), then ```args``` is ```None```.
+        {{#4#}} is the actual name of the macro (no surprise, here it'll be
+        {{#5#}}),
+        {{#6#}} is the text enclosed in parenthesis at the call of the macro.
+          Note that if there are ''no'' parenthesis (like in, e.g.
+          [[HelloWorld]]), then {{#7#}} is {{#8#}}.
         """
         return 'Hello World, args = ' + unicode(args)
     
@@ -98,7 +98,7 @@ class [[HelloWorldMacro]](WikiMacroBase):
 
 
 ### `expand_macro` details
-`expand_macro}}} should return either a simple Python string which will be interpreted as HTML, or preferably a Markup object (use ```from trac.util.html import Markup```).  ```Markup(string)``` just annotates the string so the renderer will render the HTML string as-is with no escaping. You will also need to import Formatter using {{{from trac.wiki import Formatter`.
+`expand_macro}}} should return either a simple Python string which will be interpreted as HTML, or preferably a Markup object (use {{{from trac.util.html import Markup}}}).  {{{Markup(string)}}} just annotates the string so the renderer will render the HTML string as-is with no escaping. You will also need to import Formatter using {{{from trac.wiki import Formatter`.
 
 If your macro creates wiki markup instead of HTML, you can convert it to HTML like this:
 
@@ -109,3 +109,9 @@ If your macro creates wiki markup instead of HTML, you can convert it to HTML li
   Formatter(self.env, formatter.context).format(text, out)
   return Markup(out.getvalue())
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiMacros
+

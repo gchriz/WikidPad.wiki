@@ -45,3 +45,9 @@ Here, Derek has selected a particular project page, "Click Thru Stats", and has 
 * [[ScratchPad]]
 * Attributes (labels)
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPadFeatures
+

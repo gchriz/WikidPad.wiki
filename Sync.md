@@ -31,6 +31,12 @@ open ftp.whatever.com
 option transfer binary
 option synchdelete on
   synchronize local Q:\Ho\Synr 
-/var/www/web426/files/Koh/Kopien/[[RobBei]]/[[SynrWin]]SCPAutoDelete
+/var/www/web426/files/Koh/Kopien/RobBei/SynrWinSCPAutoDelete
 exit
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/Sync
+

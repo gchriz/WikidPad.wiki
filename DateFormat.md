@@ -46,3 +46,8 @@ Variations on this format are numerous. Some examples using US localization:
 etc.
 ```
 Both approaches have pro's and con's. You should consider how you use your wiki and your own personal preferences to decide what is best for you.
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/DateFormat
+

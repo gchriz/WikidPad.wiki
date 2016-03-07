@@ -8,7 +8,7 @@ The plugin has been tested and verified for wikidPad versions:
 ```
 import re
 
-# [[InsertNewLink]].py, plugin for wikidPad.
+# InsertNewLink.py, plugin for wikidPad.
 # Published under the same license as wikidPad (GPL 2.1 or later):
 # http://www.gnu.org/copyleft/gpl.html
 # Feel free to improve the plugin.
@@ -17,13 +17,13 @@ import re
 # It inserts a link to a new non-existing page at the text cursor's current position.
 # The link has the format of "New+next number"
 # "auotNew.py" and this plugin can be used in conjunction with each other.
-# Add the plugin [[InsertNewLink]].py to the directory user_extensions in wikidPad directory.
+# Add the plugin InsertNewLink.py to the directory user_extensions in wikidPad directory.
 # Select it from the Plugins menu or press Ctrl-Shift-I to create a new link.
 
 # Set your wikidPad version here as '1.9' or '2.0'.
 wpversion = 'your wikidPad version'
 
-WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
+WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 def describeMenuItems(wiki):
 
     kb = wiki.getKeyBindings()
@@ -53,5 +53,11 @@ def newLink(wiki, evt):
         nextNumber = max(numbers) + 1
 
     editor = wiki.getActiveEditor()
-    editor.[[AddText]]("[" + u"New%06i" % nextNumber + "]")
+    editor.AddText("[" + u"New%06i" % nextNumber + "]")
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InsertNewLink
+

@@ -110,3 +110,9 @@ Trac แสดงภาษาไทยได้อย่างถูกต้อ
 
 ### Vietnamese
 Viết tiếng Việt cũng được. Nhưng search từ tiếng Việt thì không bôi vàng được. (Keyword(s) in Vietnamese search result can not be hightlighted !!!!).
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracUnicode
+

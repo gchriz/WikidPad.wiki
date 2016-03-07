@@ -141,3 +141,9 @@ structure, but they are not and _must not'' be located at the same place.'_
 
 ----
 See also: [[TracAdmin]], [[TracBackup]], [[TracIni]], [[TracGuide]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracEnvironment
+

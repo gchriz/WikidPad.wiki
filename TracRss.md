@@ -30,3 +30,8 @@ Anywhere in Trac where RSS is available, you should find a small orange **XML** 
 * http://www.wizzrss.com/Welcome.php -- WizzRSS Feed Reader for Firefox
 ----
 See also: [[TracGuide]], [[TracTimeline]], [[TracReports]], [[TracBrowser]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracRss
+

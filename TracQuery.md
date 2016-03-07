@@ -67,17 +67,18 @@ This is displayed as:
 
 Finally if you wish to receive only the number of defects that match the query using the ````count`````` parameter.
 
-```
+{{{
 [[TicketQuery(version=0.6|0.7&resolution=duplicate, count)]]
 
-```
+}}}
 
 This is displayed as:
   [[TicketQuery(version=0.6|0.7&resolution=duplicate, count)]]
 
 
-### Query Language
-```query:``` [[TracLinks]] and the ```[[TicketQuery]]``` macro both use a mini “query language” for specifying query filters. Basically, the filters are separated by ampersands (```&```). Each filter then consists of the ticket field name, an operator, and one or more values. More than one value are separated by a pipe (```|`), meaning that the filter matches any of the values.
+=== Query Language ===
+
+```query:``` TracLinks and the ```[[TicketQuery]]``` macro both use a mini “query language” for specifying query filters. Basically, the filters are separated by ampersands (```&```). Each filter then consists of the ticket field name, an operator, and one or more values. More than one value are separated by a pipe (```|`), meaning that the filter matches any of the values.
 
 The available operators are:
 || **=** || the field content exactly matches the one of the values ||
@@ -93,3 +94,8 @@ All of these operators can also be negated:
 
 ----
 See also: [[TracTickets]], [[TracReports]], [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracQuery
+

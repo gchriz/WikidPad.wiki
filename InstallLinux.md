@@ -4,7 +4,7 @@
 # [[WikidPad]] on Linux
 Wikidpad runs well under Linux. You will need to make sure Python and the wxpython packages are installed (these will be provided by your distribution - see below e.g. for ubuntu). Then, download the [[WikidPad]] source and stick it in your favourite directory. From this directory, start [[WikidPad]] with 
 ```
-python [[WikidPad]].py
+python WikidPad.py
 ```
 A [[WikidPad]] icon can be found in the _WikidPad/icons_ directory.
 
@@ -19,8 +19,8 @@ gedit wikidpad
 Paste this code into the opened document (replace /path/to/folderof/[[WikidPad]]):
 ```/bin/bash
 
-cd /path/to/folderof/[[WikidPad]]
-python [[WikidPad]].py
+cd /path/to/folderof/WikidPad
+python WikidPad.py
 ```
 Save the file and close it. Open a terminal and make the script executable:
 ```
@@ -99,8 +99,8 @@ For easy execution I created the following script file, made it executable and s
 ```
 
 #!/bin/bash
-cd $HOME/sw/[[WikidPad]]
-python [[WikidPad]].py
+cd $HOME/sw/WikidPad
+python WikidPad.py
 ```
 
 Note: That way it's for my user's usage only, since it's in my home directory.
@@ -143,7 +143,7 @@ Installing python-wxgtk2.8 will not replace python-wxgtk2.6, so it is important 
 
 Finally download the [[WikidPad]] source code from http://sourceforge.net/projects/wikidpad/files/. Unzip it to a directory of your choice, cd to that directory and run
 ```
-python [[WikidPad]].py
+python WikidPad.py
 ```
 
 ## Running [[WikidPad]] in Linux using Python (this section appears somewhat out of date)
@@ -162,7 +162,7 @@ Add the lib path to the PYTHONPATH variable to make it available to the python i
 
 ` export PYTHONPATH=$PYTHONPATH:lib/ `
 After that you can run [[WikidPad]].py from its directory simply as:
-` python [[WikidPad]].py `
+` python WikidPad.py `
 
 ### Install into the system directories
 * Go to the lib directory.
@@ -195,7 +195,13 @@ sys.setdefaultencoding('iso-8859-1') # or something else for your language's cha
 
 * If your window manager is set to always activate the window which is under the mouse pointer, you may have problems with the incremental search. For FVWM, add a line in the configuration file:
 ```
-Style "[[WikidPad]] i-search" [[NoTitle]], FPGrabFocus
+Style "WikidPad i-search" NoTitle, FPGrabFocus
 ```
 
 * (2015-Mar) If you are using debian jessie (testing) and you get the error "E: Package 'python-wxgtk2.8' has no installation candidate" when trying to install the dependencies as described above, you should install python-wxgtk3.0 instead.
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InstallLinux
+

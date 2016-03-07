@@ -14,3 +14,9 @@ This advantage of tags could possibly be carried over to the [[CategoryPages]] m
 
 ----
 check out [[TagView]] for plugins to help tagging in wikidpad
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TagMetaphor
+

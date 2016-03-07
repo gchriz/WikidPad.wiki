@@ -25,8 +25,8 @@ A  ticket contains the following information attributes:
 * **Assigned to/Owner** - Principal person responsible for handling the issue.
 * **Cc** - A comma-separated list of other users or E-Mail addresses to notify. _Note that this does not imply responsiblity or any other policy._
 
- * **Resolution** - Reason for why a ticket was closed. One of `fixed}}}, ```invalid```, ```wontfix```, ```duplicate```, ```worksforme`.
-* **Status** - What is the current status? One of `new```, ```assigned```, ```closed```, {{{reopened`.
+ * **Resolution** - Reason for why a ticket was closed. One of `fixed}}}, {{{invalid}}}, {{{wontfix}}}, {{{duplicate}}}, {{{worksforme`.
+* **Status** - What is the current status? One of `new}}}, {{{assigned}}}, {{{closed}}}, {{{reopened`.
 * **Summary** - A brief description summarizing the problem or issue.
 * **Description** - The body of the ticket. A good description should be specific, descriptive and to the point.
 
@@ -102,3 +102,9 @@ Possible variables are :
 
 ----
 See also:  [[TracGuide]], [[TracWiki]], [[TracTicketsCustomFields]], [[TracNotification]], [[TracReports]], [[TracQuery]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracTickets
+

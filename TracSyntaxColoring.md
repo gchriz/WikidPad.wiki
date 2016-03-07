@@ -103,3 +103,9 @@ _(*) Supported as inline code blocks in [Wiki text](WikiFormatting) using [[Wiki
 ----
 See also: [[WikiProcessors]], [[WikiFormatting]], [[TracWiki]], [[TracBrowser]]
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracSyntaxColoring
+

@@ -91,3 +91,9 @@ v 0.1 (21 Jul 09)
 **Attachments**
 
 * [EditExtensions.py](attachments/EditExtensions/EditExtensions.py) (39466 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/EditExtensions
+

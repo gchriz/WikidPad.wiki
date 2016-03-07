@@ -41,3 +41,9 @@ The ```initenv``` also supports an extra ```--inherit``` option, which can be us
 See [[TracIni]]#[[GlobalConfiguration]].
 ----
 See also: [[TracGuide]], [[TracBackup]], [[TracPermissions]], [[TracEnvironment]], [[TracIni]], [[TracMigrate]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracAdmin
+

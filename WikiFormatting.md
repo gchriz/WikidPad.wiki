@@ -13,14 +13,14 @@ This page demonstrates the formatting syntax available anywhere [[WikiFormatting
 ## Font Styles
 The Trac wiki supports the following font styles:
 ```
-* **bold_', '''!''' can be bold too''', and '_! **
-* _italic_
-* **_bold italic_**
-* _underline_
-* `monospace` or ```monospace```
-* ~~strike-through~~
-* ^superscript^ 
-* ,,subscript,,
+ * '''bold''', '''!''' can be bold too''', and '''! '''
+ * ''italic''
+ * '''''bold italic'''''
+ * __underline__
+ * {{#14#}} or {{#0#}}
+ * ~~strike-through~~
+ * ^superscript^ 
+ * ,,subscript,,
 ```
 
 Display:
@@ -34,7 +34,7 @@ Display:
 * ,,subscript,,
 
 Notes:
-* ````...}}}``` and ``````...```` commands not only select a monospace font, but also treat their content as verbatim text, meaning that no further wiki processing is done on this text.
+* ```{{{...}}}``` and `{{#3#}}` commands not only select a monospace font, but also treat their content as verbatim text, meaning that no further wiki processing is done on this text.
 * ` ! ` tells wiki parser to not take the following characters as wiki format, so pay attention to put a space after !, e.g. when ending bold.
 
 ## Headings
@@ -44,10 +44,10 @@ followed by the same number of _=_ characters.
 The heading might optionally be followed by an explicit id. If not, an implicit but nevertheless readable id will be generated.
 
 Example:
-{{{
-# Heading
-## Subheading
-### About _this_
+```
+= Heading =
+== Subheading ==
+=== About ''this'' ===
 === Explicit id === #using-explicit-id-in-heading
 ```
 
@@ -62,7 +62,7 @@ A new text paragraph is created whenever two blocks of text are separated by one
 
 A forced line break can also be inserted, using:
 ```
-Line 1Line 2
+Line 1[[BR]]Line 2
 ```
 Display:
 
@@ -74,22 +74,22 @@ The wiki supports both ordered/numbered and unordered lists.
 
 Example:
 ```
-* Item 1
- * Item 1.1
-    * Item 1.1.1   
-    * Item 1.1.2
-    * Item 1.1.3
- * Item 1.2
-* Item 2
+ * Item 1
+   * Item 1.1
+      * Item 1.1.1   
+      * Item 1.1.2
+      * Item 1.1.3
+   * Item 1.2
+ * Item 2
 
-1. Item 1
+ 1. Item 1
    a. Item 1.a
    a. Item 1.b
       i. Item 1.b.i
       i. Item 1.b.ii
-1. Item 2
+ 1. Item 2
 And numbered lists can also be given an explicit number:
-1. Item 3
+ 3. Item 3
 ```
 
 Display:
@@ -141,14 +141,14 @@ Block containing preformatted text are suitable for source code snippets, notes 
 Example:
 ```
  {{{
-  def [[HelloWorld]]():
+  def HelloWorld():
       print "Hello World"
  ```
 }}}
 
 Display:
 ```
- def [[HelloWorld]]():
+ def HelloWorld():
      print "Hello World"
 ```
 
@@ -197,11 +197,11 @@ Note that more complex tables can be created using
 
 
 ## Links
-Hyperlinks are automatically created for [[WikiPageNames]] and URLs. WikiPageLinks can be disabled by prepending an exclamation mark "!" character, such as `WikiPageLink`.
+Hyperlinks are automatically created for [[WikiPageNames]] and URLs. WikiPageLinks can be disabled by prepending an exclamation mark "!" character, such as `!WikiPageLink`.
 
 Example:
 ```
- [[TitleIndex]], http://www.edgewall.com/, NotAlink
+ TitleIndex, http://www.edgewall.com/, !NotAlink
 ```
 
 Display:
@@ -211,9 +211,9 @@ Links can be given a more descriptive title by writing the link followed by a sp
 
 Example:
 ```
-* [Edgewall Software](http://www.edgewall.com/)
-* [Title Index](TitleIndex)
-* [[ISO9000]]
+ * [http://www.edgewall.com/ Edgewall Software]
+ * [wiki:TitleIndex Title Index]
+ * [wiki:ISO9000]
 ```
 
 Display:
@@ -224,10 +224,10 @@ Display:
 ## Trac Links
 Wiki pages can link directly to other parts of the Trac system. Pages can refer to tickets, reports, changesets, milestones, source files and other Wiki pages using the following notations:
 ```
-* Tickets: #1 or ticket:1
-* Reports: {1} or report:1
-* Changesets: r1, [1] or changeset:1
-* ...
+ * Tickets: #1 or ticket:1
+ * Reports: {1} or report:1
+ * Changesets: r1, [1] or changeset:1
+ * ...
 ```
 
 Display:
@@ -244,7 +244,7 @@ You may avoid making hyperlinks out of [[TracLinks]] by preceding an expression 
 
 Example:
 ```
- NoHyperLink
+ !NoHyperLink
  !#42 is not a link
 ```
 
@@ -256,13 +256,13 @@ Display:
 ## Images
 Urls ending with ```.png```, ```.gif``` or ```.jpg``` are no longer automatically interpreted as image links, and converted to ```<img>``` tags.
 
-You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[attachments/WikiFormatting/picture.gif]]```.
+You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[Image(picture.gif)]]```.
 
 In addition to the current page, it is possible to refer to other resources:
-* ```[[attachments/WikiFormatting/wiki:[[WikiFormatting]]:picture.gif]]``` (referring to attachment on another page)
-* ```[[attachments/WikiFormatting/ticket:1:picture.gif]]``` (file attached to a ticket)
-* ```[[attachments/WikiFormatting/htdocs:picture.gif]]``` (referring to a file inside project htdocs)
-* ```[[attachments/WikiFormatting/source:/trunk/trac/htdocs/trac_logo_mini.png]]``` (a file in repository)
+* ```[[Image(wiki:WikiFormatting:picture.gif)]]``` (referring to attachment on another page)
+* ```[[Image(ticket:1:picture.gif)]]``` (file attached to a ticket)
+* ```[[Image(htdocs:picture.gif)]]``` (referring to a file inside project htdocs)
+* ```[[Image(source:/trunk/trac/htdocs/trac_logo_mini.png)]]``` (a file in repository)
 
 Example display: [[attachments/WikiFormatting/htdocs:../common/trac_logo_mini.png]]
 
@@ -290,11 +290,11 @@ Trac supports alternative markup formats using [[WikiProcessors]]. For example, 
 
 Example 1:
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!html
 &lt;h1 style="text-align: right; color: blue"&gt;HTML Test&lt;/h1&gt;
 ```</pre>
-```
+}}}
 
 Display:
 ```html
@@ -303,23 +303,23 @@ Display:
 
 Example:
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!python
 class Test:
 
-    def _init_(self):
+    def __init__(self):
         print "Hello World"
-if _name__ == '__main_':
+if __name__ == '__main__':
    Test()
 ```</pre>
-```
+}}}
 
 Display:
 ```python
 class Test:
-    def _init_(self):
+    def __init__(self):
         print "Hello World"
-if _name__ == '__main_':
+if __name__ == '__main__':
    Test()
 ```
 
@@ -356,3 +356,8 @@ Display:
 
 ----
 See also: [[TracLinks]], [[TracGuide]], [[WikiHtml]], [[WikiMacros]], [[WikiProcessors]], [[TracSyntaxColoring]].
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiFormatting
+

@@ -169,3 +169,9 @@ _ Enjoy! _
 ----
 See also:  [[TracGuide]], [[TracCgi]], [[TracFastCgi]], [[TracModPython]], [[TracModWSGI]], [[TracUpgrade]], [[TracPermissions]]
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracInstall
+

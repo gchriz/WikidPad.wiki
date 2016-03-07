@@ -23,5 +23,11 @@ import locale
 import string
 
 import pwiki.srePersistent as re
-from pwiki.[[StringOps]] import mbcsDec 
+from pwiki.StringOps import mbcsDec 
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiSyntax
+

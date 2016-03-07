@@ -10,11 +10,11 @@ To use a processor on a block of text, use a Wiki code block, selecting a proces
 **Example 1** (_inserting raw HTML in a wiki text_):
 
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!html
 &lt;h1 style="color: orange"&gt;This is raw HTML&lt;/h1&gt;
 ```</pre>
-```
+}}}
 
 **Results in:**
 ```html
@@ -28,7 +28,7 @@ Note that since 0.11, such blocks of HTML have to be self-contained, i.e. you ca
 **Example 2** (_inserting Restructured Text in wiki text_):
 
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!rst
 A header
 --------
@@ -36,7 +36,7 @@ This is some **text** with a footnote [*]_.
 
 .. [*] This is the footnote.
 ```</pre>
-```
+}}}
 
 **Results in:**
 ```rst
@@ -50,7 +50,7 @@ This is some **text** with a footnote [*]_.
 **Example 3** (_inserting a block of C source code in wiki text_):
 
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!c
 int main(int argc, char *argv[])
 {
@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```</pre>
-```
+}}}
 
 **Results in:**
 ```c
@@ -99,9 +99,7 @@ Trac includes processors to provide inline [syntax highlighting](TracSyntaxColor
 
 By using the MIME type as processor, it is possible to syntax-highlight the same languages that are supported when browsing source code. For example, you can write:
 ```
-```text/html
-<h1>text</h1>
-```
+{{#6#}}
 ```
 
 The result will be syntax highlighted HTML code:
@@ -124,3 +122,8 @@ Developing processors is no different from Wiki macros. In fact they work the sa
 
 ----
 See also: [[WikiMacros]], [[WikiHtml]], [[WikiRestructuredText]], [[TracSyntaxColoring]], [[WikiFormatting]], [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiProcessors
+

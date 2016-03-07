@@ -23,3 +23,8 @@ The Timeline module supports subscription using RSS 2.0 syndication. To subscrib
 
 ----
 See also: [[TracGuide]], [[TracWiki]], [[WikiFormatting]], [[TracRss]], [[TracNotification]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracTimeline
+

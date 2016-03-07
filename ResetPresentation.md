@@ -10,7 +10,7 @@ Save the code below to a file called e.g. "ResetPresentation.py" in your "user_e
 import traceback
 
 
-WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
+WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 
 def describeMenuItems(wiki):
     return ((resetPresentation, u"Reset presentation",
@@ -31,3 +31,8 @@ def resetPresentation(wiki, evt):
     
     wikiData.commit()
 ```
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ResetPresentation
+

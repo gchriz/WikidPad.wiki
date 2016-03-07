@@ -81,3 +81,9 @@ First release
 **Attachments**
 
 * [InsertSymbols.py](attachments/InsertSymbols/InsertSymbols.py) (17774 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InsertSymbols
+

@@ -44,3 +44,9 @@ todo.home:mend chair leg
 (The uppercase C in Current is a hack to make it appear at the top of the outline list.)
 ```
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/GettingStarted
+

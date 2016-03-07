@@ -33,13 +33,13 @@
 ```
 Version: 'wikidPad 1.8beta1' Session start: 2006-09-09 14:00:17
 Traceback (most recent call last):
-  File "[[WikidPadStarter]].pyo", line 427, in ?
-  File "[[WikidPadStarter]].pyo", line 181, in _init_
-  File "wx\_core.pyo", line 7668, in _init_
-  File "wx\_core.pyo", line 7320, in _[[BootstrapApp]]
-  File "[[WikidPadStarter]].pyo", line 194, in [[OnInit]]
-  File "[[WikidPadStarter]].pyo", line 127, in findDirs
-[[UnicodeEncodeError]]: 'ascii' codec can't encode characters in position 26-38: ordinal not in range(128)
+  File "WikidPadStarter.pyo", line 427, in ?
+  File "WikidPadStarter.pyo", line 181, in __init__
+  File "wx\_core.pyo", line 7668, in __init__
+  File "wx\_core.pyo", line 7320, in _BootstrapApp
+  File "WikidPadStarter.pyo", line 194, in OnInit
+  File "WikidPadStarter.pyo", line 127, in findDirs
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 26-38: ordinal not in range(128)
 ```
 
 
@@ -49,4 +49,10 @@ Traceback (most recent call last):
 [Upgrading from pre 1.6 Versions](UpgradingPre16)
 
 Some very useful troubleshootind tips are also available at the bottom of [WikidPad homepage](http://wikidpad.sourceforge.net/)
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TroubleShooting
 

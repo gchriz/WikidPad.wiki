@@ -21,3 +21,9 @@ Start:
 Troubleshooting:
 1. Font too small? No problem. Position you cursor inside the editor window of wikidPad and press the zoom button located at the toolbar
 1. Detailed instructions and background informations can be found [InstallMacosx here]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InstallMacosxSimple
+

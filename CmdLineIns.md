@@ -36,32 +36,32 @@ Do with it what you want, no warranty whatsoever.
 import os
 import wx
 
-WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1), ("Options", 1), )
+WIKIDPAD_PLUGIN = (("InsertionByKey", 1), ("Options", 1), )
 
 def describeInsertionKeys(ver, app):
     """
-    API function for "[[InsertionByKey]]" plugins
+    API function for "InsertionByKey" plugins
     Returns a sequence of tuples describing the supported
     insertion keys. Each tuple has the form (insKey, exportTypes, handlerFactory)
     where insKey is the insertion key handled, exportTypes is a sequence of
     strings describing the supported export types and handlerFactory is
     a factory function (normally a class) taking the wxApp object as
     parameter and returning a handler object fulfilling the protocol
-    for "insertion by key" (see [[EqnHandler]] as example).
+    for "insertion by key" (see EqnHandler as example).
 
     ver -- API version (can only be 1 currently)
     app -- wxApp object
     """
     return (
-            (u"cmdline", ("wikidpad_language",), [[CmdLineHandler]]),
+            (u"cmdline", ("wikidpad_language",), CmdLineHandler),
             )
 
 
-class [[CmdLineHandler]]:
+class CmdLineHandler:
     """
     Base class fulfilling the "insertion by key" protocol.
     """
-    def _init_(self, app):
+    def __init__(self, app):
         self.app = app
         self.securityToken = None
         self.useSecurityToken = None
@@ -100,7 +100,7 @@ class [[CmdLineHandler]]:
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
         insToken -- insertion token to create content for (see also 
-                [[PageAst]].Insertion)
+                PageAst.Insertion)
 
         An insertion token has the following member variables:
             key: insertion key (unistring)
@@ -110,7 +110,7 @@ class [[CmdLineHandler]]:
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
         
-        For [[HtmlXmlExporter]] a unistring is returned with the HTML code
+        For HtmlXmlExporter a unistring is returned with the HTML code
         to insert instead of the insertion.        
         """
         if not insToken.value:
@@ -170,54 +170,54 @@ def registerOptions(ver, app):
             "plugin_cmdLine_use_security_token")] = u"True"
 
     # Register panel in options dialog
-    app.addOptionsDlgPanel(CmdLineOptionsPanel, u"  [[CmdLine]]")
+    app.addOptionsDlgPanel(CmdLineOptionsPanel, u"  CmdLine")
 
 
-class [[CmdLineOptionsPanel]](wx.Panel):
-    def _init_(self, parent, optionsDlg, app):
+class CmdLineOptionsPanel(wx.Panel):
+    def __init__(self, parent, optionsDlg, app):
         """
         Called when "Options" dialog is opened to show the panel.
         Transfer here all options from the configuration file into the
         text fields, check boxes, ...
         """
-        wx.Panel._init_(self, parent)
+        wx.Panel.__init__(self, parent)
         self.app = app
         
         pt = self.app.getGlobalConfig().get("main",
                 "plugin_cmdLine_security_token", u"")
-        self.securityTokenField = wx.[[TextCtrl]](self, -1, pt)
-        self.securityTokenField.[[SetToolTip]](wx.[[ToolTip]]("Must be 6 characters or more"))
+        self.securityTokenField = wx.TextCtrl(self, -1, pt)
+        self.securityTokenField.SetToolTip(wx.ToolTip("Must be 6 characters or more"))
 
-        mainsizer = wx.[[FlexGridSizer]](6, 2, 0, 0)
-        mainsizer.[[AddGrowableCol]](1, 1)
+        mainsizer = wx.FlexGridSizer(6, 2, 0, 0)
+        mainsizer.AddGrowableCol(1, 1)
 
-        mainsizer.Add(wx.[[StaticText]](self, -1, _(u"")), 0,
+        mainsizer.Add(wx.StaticText(self, -1, _(u"")), 0,
                 wx.ALL | wx.EXPAND, 5)
 
-        self.useSecurityTokenCheckBox = wx.[[CheckBox]](self, -1,
+        self.useSecurityTokenCheckBox = wx.CheckBox(self, -1,
                 'Use security token (Recommended)')
-        self.useSecurityTokenCheckBox.[[SetToolTip]](wx.[[ToolTip]](
+        self.useSecurityTokenCheckBox.SetToolTip(wx.ToolTip(
             " When checked the security token below must be added to the cmdline\ninsertion tag. Otherwise the command will not be executed."))
         pt = self.app.getGlobalConfig().get("main",
                 "plugin_cmdLine_use_security_token", u"")
 
-        #wx.[[SafeShowMessage]]("pt", pt)
+        #wx.SafeShowMessage("pt", pt)
         pt = (str(pt) == "True")
-        self.useSecurityTokenCheckBox.[[SetValue]](pt)
+        self.useSecurityTokenCheckBox.SetValue(pt)
         mainsizer.Add(self.useSecurityTokenCheckBox, 0, wx.ALL | wx.EXPAND, 5)
         self.useSecurityTokenCheckBox.Bind(wx.EVT_CHECKBOX, self.clickedCB)
 
-        mainsizer.Add(wx.[[StaticText]](self, -1, _(u"Security token:")), 0,
+        mainsizer.Add(wx.StaticText(self, -1, _(u"Security token:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         mainsizer.Add(self.securityTokenField, 1, wx.ALL | wx.EXPAND, 5)
 
 
-        self.[[SetSizer]](mainsizer)
+        self.SetSizer(mainsizer)
         self.Fit()
 
     def clickedCB(self, event):
-        if not self.useSecurityTokenCheckBox.[[GetValue]]():
-            wx.[[SafeShowMessage]]( "Security alert",
+        if not self.useSecurityTokenCheckBox.GetValue():
+            wx.SafeShowMessage( "Security alert",
                     """
                     Turning of security can be dangerous!\n\n
                     All cmdline insertion tags will be executed when switching
@@ -246,10 +246,10 @@ class [[CmdLineOptionsPanel]](wx.Panel):
         background in text field). Be sure to reset the visual indication
         if field is valid again.
         """
-        if self.useSecurityTokenCheckBox.[[GetValue]]():
-            token = self.securityTokenField.[[GetValue]]()
+        if self.useSecurityTokenCheckBox.GetValue():
+            token = self.securityTokenField.GetValue()
             if len(token) < 6:
-                wx.[[SafeShowMessage]]("Security alert", "Security token must be set and longer then 6 characters") 
+                wx.SafeShowMessage("Security alert", "Security token must be set and longer then 6 characters") 
                 return False
 
         return True
@@ -260,11 +260,17 @@ class [[CmdLineOptionsPanel]](wx.Panel):
         all values from text fields, checkboxes, ... into the configuration
         file.
         """
-        pt = self.securityTokenField.[[GetValue]]()
+        pt = self.securityTokenField.GetValue()
         self.app.getGlobalConfig().set("main", "plugin_cmdLine_security_token", pt)
 
-        pt = self.useSecurityTokenCheckBox.[[GetValue]]()
+        pt = self.useSecurityTokenCheckBox.GetValue()
         self.app.getGlobalConfig().set("main",
                 "plugin_cmdLine_use_security_token", str(pt))
 
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/CmdLineIns
+

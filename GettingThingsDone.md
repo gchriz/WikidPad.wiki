@@ -19,38 +19,38 @@ Just so that no-one else wastes an hour or two trying to get these scripts worki
 
 ```python
 def openedWikiWord(wikidPad, wikiWord):
-    if wikiWord == "[[NextActions]]":
+    if wikiWord == "NextActions":
         # editor = wikidPad.editor
         editor = wikidPad.getActiveEditor()
         todos = wikidPad.wikiData.getTodos()
         todos.sort()
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Actions from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Actions from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         for todo in todos:
           if str(todo[1]).startswith("todo"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")
-    elif wikiWord == "[[WaitingFor]]":
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")
+    elif wikiWord == "WaitingFor":
         # editor = wikidPad.editor
         editor = wikidPad.getActiveEditor()
         todos = wikidPad.wikiData.getTodos()
         todos.sort()
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Collected from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Collected from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         for todo in todos:
           if str(todo[1]).startswith("wait"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")        
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")        
 
 ```
 
@@ -63,16 +63,16 @@ Thanks Eric!  I've edited the above function to organize by context instead of b
 
 ```python
 def openedWikiWord(wikidPad, wikiWord):
-    if wikiWord == "[[NextActions]]":
+    if wikiWord == "NextActions":
         # editor = wikidPad.editor
         editor = wikidPad.getActiveEditor()
         todos = wikidPad.wikiData.getTodos()
         todos.sort(key=lambda x:x[1])
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Actions from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Actions from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         pt = re.compile('todo\.(.+?):')
 	context1t = "."
         for todo in todos:
@@ -81,24 +81,24 @@ def openedWikiWord(wikidPad, wikiWord):
           if mt != None:
             context1t = mt.group(1)
           if context1t != context2t:
-            editor.[[AddText]]("\n++ @")
-            editor.[[AddText]](context1t)
-            editor.[[AddText]]("\n")
+            editor.AddText("\n++ @")
+            editor.AddText(context1t)
+            editor.AddText("\n")
           if str(todo[1]).startswith("todo"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")
-    elif wikiWord == "[[WaitingFor]]":
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")
+    elif wikiWord == "WaitingFor":
         # editor = wikidPad.editor
         editor = wikidPad.getActiveEditor()
         todos = wikidPad.wikiData.getTodos()
         todos.sort(key=lambda x:x[1])
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Collected from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Collected from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         pw = re.compile('wait\.(.+?):')
 	context1w = "."
         for todo in todos:
@@ -107,14 +107,14 @@ def openedWikiWord(wikidPad, wikiWord):
           if mw != None:
             context1w = mw.group(1)
           if context1w != context2w:
-            editor.[[AddText]]("\n++ @")
-            editor.[[AddText]](context1w)
-            editor.[[AddText]]("\n")
+            editor.AddText("\n++ @")
+            editor.AddText(context1w)
+            editor.AddText("\n")
           if str(todo[1]).startswith("wait"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")  
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")  
 ```
 
 
@@ -157,22 +157,22 @@ def openedWikiWord(wikidPad, wikiWord):
     wikiWord -- name of the wiki word to create
     """
     if wikiWord.upper().startswith("TODO"):
-        # tags contains the (Tag, [[TagHeader]]) pairs - customize the list of sort categories here:
-        # [[TagHeaders]] are the descriptive headings that will be shown for each category.
+        # tags contains the (Tag, TagHeader) pairs - customize the list of sort categories here:
+        # TagHeaders are the descriptive headings that will be shown for each category.
         tags = [('High','Tagged HIGH !'),
                 ('_spec.SPACER',''),
                 ('Next','Next Actions'),
-                ('[[ThisWeek]]','Tagged for This Week'),
+                ('ThisWeek','Tagged for This Week'),
                 ('_spec.SPACER',''),
-                ('[[SomeDay]]','[[SomeDay]] / Maybe'),
+                ('SomeDay','SomeDay / Maybe'),
                 ('_spec.SPACER',''),
-                ('[[TimeToTime]]','Tagged for from time to time'),
+                ('TimeToTime','Tagged for from time to time'),
                 ('_spec.SPACER',''),
                 ('Low','Tagged as LOW'),
                 ('_spec.SPACER',''),
-                ('[[VeryLow]]','Tagged as Very LOW')]
+                ('VeryLow','Tagged as Very LOW')]
         
-        # [[MikeCrowe]] -- Untagged always at end of list
+        # MikeCrowe -- Untagged always at end of list
         tagEnd = [
                 ('_spec.SPACER',''),
                 ('_spec.NOTAGS','Untagged Todos')]
@@ -186,16 +186,16 @@ def openedWikiWord(wikidPad, wikiWord):
 
         #clean the page code - and insert the harvested todos after placemark = '++ auto-harvested todos:'
         editor = wikidPad.getActiveEditor()
-        st = editor.[[FindText]](0, editor.[[GetLength]](), "++ auto-harvested todos:", 0)
-        st = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](st))
-        editor.[[SetSelection]](st, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        st = editor.FindText(0, editor.GetLength(), "++ auto-harvested todos:", 0)
+        st = editor.PositionFromLine(1+editor.LineFromPosition(st))
+        editor.SetSelection(st, editor.GetLength())
+        editor.ReplaceSelection("\n")
 
         # handle the page by displaying all keywords with srchstr  -> list all todos :
         tagAdded = True    #used to stop two spacers in a row
         checkTags = [tag[0] for tag in tags]
 
-        # [[MikeCrowe]] -- code to search for tags not in above list and automatically add
+        # MikeCrowe -- code to search for tags not in above list and automatically add
         for todo in todos:
             allTodo = todo[1].split(":")
             words = allTodo[0].split(".")
@@ -211,7 +211,7 @@ def openedWikiWord(wikidPad, wikiWord):
             
             # handle special tag '_spec.SPACER' by writing SPACERs in the tag list:
             if tag[0] == '_spec.SPACER' and tagAdded:
-                editor.[[AddText]]('\n' + ('-'*70) + '\n')
+                editor.AddText('\n' + ('-'*70) + '\n')
                 tagAdded = False
     
             # handle special NOTAG in the tag list
@@ -220,10 +220,10 @@ def openedWikiWord(wikidPad, wikiWord):
                 for todo in todos:
                     if tag[0] in todo[1]:
                         if not wroteHeader:
-                            editor.[[AddText]]('\n++ ' + tag[1] + ' :\n')
+                            editor.AddText('\n++ ' + tag[1] + ' :\n')
                             wroteHeader = True
                         s = str(todo[1])
-                        editor.[[AddText]](' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
+                        editor.AddText(' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
             # handle normal Tags - write the todos for that tag:
@@ -237,10 +237,10 @@ def openedWikiWord(wikidPad, wikiWord):
                         
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
-                            editor.[[AddText]]('\n++ ' + tag[1] + ' :\n')
+                            editor.AddText('\n++ ' + tag[1] + ' :\n')
                             wroteHeader = True
                             s = str(todo[1])
-                            editor.[[AddText]](' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
+                            editor.AddText(' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
 
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
@@ -251,7 +251,7 @@ I learned quickly using the above script, that since the page is dynamically cre
 
 I added the following line to the end of the above script:
 ```
-        editor.[[AddText]]('[icon: eye]')
+        editor.AddText('[icon: eye]')
 ```
 This adds my preferred icon back into the tree view to assist me in distinguishing it.  (It's simple, but it took me longer than it should have to figure out where to locate it, not knowing Python.)
 
@@ -261,10 +261,10 @@ As far as I see the following snippet of the code above:
 ```python
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
-                            editor.[[AddText]]('\n++ ' + tag[1] + ' :\n')
+                            editor.AddText('\n++ ' + tag[1] + ' :\n')
                             wroteHeader = True
                             s = str(todo[1])
-                            editor.[[AddText]](' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
+                            editor.AddText(' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
 
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
@@ -273,10 +273,10 @@ should read like this (fixed indention for 2 lines):
 ```python
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
-                            editor.[[AddText]]('\n++ ' + tag[1] + ' :\n')
+                            editor.AddText('\n++ ' + tag[1] + ' :\n')
                             wroteHeader = True
                         s = str(todo[1])
-                        editor.[[AddText]](' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
+                        editor.AddText(' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
 
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
@@ -294,20 +294,20 @@ Add color to different tags. for example if you define:
                 ('Next','Next Actions','#ff0000'),
                 ('_spec.SPACER',''),
                 ('Highest','HIGHEST Priority!!!','#cc0000'),
-                ('_spec.SPACER',_,_),
+                ('_spec.SPACER','',''),
                 ('High','HIGH Priority!','#800000'),
-                ('_spec.SPACER',_,_),
-                ('[[ThisWeek]]','Tasks for This Week','#808000'),
-                ('_spec.SPACER',_,_),
+                ('_spec.SPACER','',''),
+                ('ThisWeek','Tasks for This Week','#808000'),
+                ('_spec.SPACER','',''),
                 ('Later','To be done Later','#008080'),
-                ('_spec.SPACER',_,_),
-                ('[[TimeToTime]]','To be Done from time to time',''),
-                ('_spec.SPACER',_,_),
+                ('_spec.SPACER','',''),
+                ('TimeToTime','To be Done from time to time',''),
+                ('_spec.SPACER','',''),
                 ('Low','LOW Priority',''),
-                ('_spec.SPACER',_,_),
-                ('[[VeryLow]]','Lowest Priority',''),
-                ('_spec.SPACER',_,_),
-                ('[[SomeDay]]','[[SomeDay]] / Maybe','')
+                ('_spec.SPACER','',''),
+                ('VeryLow','Lowest Priority',''),
+                ('_spec.SPACER','',''),
+                ('SomeDay','SomeDay / Maybe','')
                 ]
 ```
 you can change  Mike's code as follows:
@@ -319,17 +319,17 @@ you can change  Mike's code as follows:
                         if not wroteHeader:
                             if len(tag)>2 and tag[2] != '':
                                 addedColor=1
-                                editor.[[AddText]]("\n<font color="+tag[2]+">\n")
-                            editor.[[AddText]]('\n++ ' + tag[1] + ' :\n')
+                                editor.AddText("\n<font color="+tag[2]+">\n")
+                            editor.AddText('\n++ ' + tag[1] + ' :\n')
                             wroteHeader = True
                         s = str(todo[1])
                         s1=s[:s.find(':')]
-                        s1=re.sub(r'(todo|Active|Highest|High|Next|[[ThisWeek]]|Later|[[SomeDay]]|[[TimeToTime]]|Low|[[VeryLow]]|Tickler).','',s1)
-                        editor.[[AddText]](' * '+ s1+ ' -> [' +str(todo[0]) + ']: ' +  s[s.find(':')+1:] + '\n')
+                        s1=re.sub(r'(todo|Active|Highest|High|Next|ThisWeek|Later|SomeDay|TimeToTime|Low|VeryLow|Tickler).','',s1)
+                        editor.AddText(' * '+ s1+ ' -> [' +str(todo[0]) + ']: ' +  s[s.find(':')+1:] + '\n')
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
                 if addedColor:
-                    editor.[[AddText]]("\n</font>\n")
+                    editor.AddText("\n</font>\n")
                     addedColor=0
 ```
 
@@ -345,40 +345,40 @@ tia.
 ### Version that's compatible with v1.9beta17
 ```python
 def openedWikiWord(docPagePresenter, wikiWord):
-    if wikiWord == "[[NextActions]]":
+    if wikiWord == "NextActions":
         # editor = wikidPad.editor
         editor = docPagePresenter.getActiveEditor()
         wikiData = docPagePresenter.getWikiDocument().getWikiData()
         todos = wikiData.getTodos()
         todos.sort()
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Actions from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Actions from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         for todo in todos:
           if str(todo[1]).startswith("todo"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")
-    elif wikiWord == "[[WaitingFor]]":
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")
+    elif wikiWord == "WaitingFor":
         # editor = wikidPad.editor
         editor = docPagePresenter.getActiveEditor()
         wikiData = docPagePresenter.getWikiDocument().getWikiData()
         todos = wikiData.getTodos()
         todos.sort()
-        #[[FindText]] returns start position or -1 if not found
-        s = editor.[[FindText]](0, editor.[[GetLength]](), "+++Collected from projects:", 0)
-        s = editor.[[PositionFromLine]](1+editor.[[LineFromPosition]](s))
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+        #FindText returns start position or -1 if not found
+        s = editor.FindText(0, editor.GetLength(), "+++Collected from projects:", 0)
+        s = editor.PositionFromLine(1+editor.LineFromPosition(s))
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
         for todo in todos:
           if str(todo[1]).startswith("wait"):   # filter out others (like done:)  should not include 5th char = ':'
-            editor.[[AddText]](str(todo[0]))
-            editor.[[AddText]]("  ")
-            editor.[[AddText]](str(todo[1])[5:])
-            editor.[[AddText]]("\n")        
+            editor.AddText(str(todo[0]))
+            editor.AddText("  ")
+            editor.AddText(str(todo[1])[5:])
+            editor.AddText("\n")        
 ```
 
 
@@ -387,4 +387,10 @@ I wrote 2 articles to this day about GTD and the use of wikipad :
 [The main page of the blog](http://simplicityroad.livejournal.com) | 
 [Article on wikipad](http://simplicityroad.livejournal.com/730.html) | 
 [Article about the GTD inbox](http://simplicityroad.livejournal.com/970.html)
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/GettingThingsDone
 

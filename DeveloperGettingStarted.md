@@ -8,7 +8,7 @@ from the working directory (e.g. c:\workspace\wikidpad\work):
 
 ```
 set PYTHONPATH=lib
-python [[WikidPad]].py
+python WikidPad.py
 ```
 see [[WikidPadFromSource]]
 
@@ -28,7 +28,7 @@ Modify the version number of wikidPad in all 3 of the following places:
 ```
 setup.py
 wikidpad_unicode.iss
-and the constant "VERSION_STRING" in [[WikidPadStarter]].py.
+and the constant "VERSION_STRING" in WikidPadStarter.py.
 ```
 
 (Yes, this could be better.)
@@ -36,4 +36,10 @@ and the constant "VERSION_STRING" in [[WikidPadStarter]].py.
 ```
 Finally, double click "wikidpad_unicode.iss" and compile it with ISTool/Inno Setup.
 ```
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/DeveloperGettingStarted
 

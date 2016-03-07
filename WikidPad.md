@@ -4,3 +4,8 @@ You don't know [[WikidPad]]?  Have a look at http://wikidpad.sourceforge.net/
 
 Originally **it** was _designed_ for Windows, but it has been successfully run also in Linux and Apple. 
 This has been possible due to portable development language, Python.
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPad
+

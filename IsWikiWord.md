@@ -31,3 +31,9 @@ Use isWikiWord() to test a word as it would appear in a wiki page, with or witho
 
 The use of isCcWikiWord() should be clear and wikiWordToLabel() strips brackets from a word (but doesn't test if it is a valid wiki word). The name of this last function may change in the future.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/IsWikiWord
+

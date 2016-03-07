@@ -54,10 +54,10 @@ if wikiWord.upper().startswith("DISPLAY"):
         data = wikidPad.getMainControl().getWikiData()
         formatting = wikidPad.getFormatting()
         editor = wikidPad.getSubControl("textedit")
-	editor.[[GotoLine]](2)
-	s = editor.[[PositionFromLine]](2)
-        editor.[[SetSelection]](s, editor.[[GetLength]]())
-        editor.[[ReplaceSelection]]("\n")
+	editor.GotoLine(2)
+	s = editor.PositionFromLine(2)
+        editor.SetSelection(s, editor.GetLength())
+        editor.ReplaceSelection("\n")
 	list =wikiWord.split("yyy")
    	keyword = list[0].replace("xxx",".")
     	if len(list) == 2:
@@ -66,30 +66,36 @@ if wikiWord.upper().startswith("DISPLAY"):
         	searchterm =""
     	values =data.getPropertyNamesStartingWith(keyword[7:].lower())
    	for val in values:
-        	editor.[[AddText]]("+%s\n" % val)
+        	editor.AddText("+%s\n" % val)
        		if searchterm =="":
             		allvalues =data.getDistinctPropertyValues(val)
             		for listitem in allvalues:
-                		editor.[[AddText]]("++%s\n" % listitem)
+                		editor.AddText("++%s\n" % listitem)
             
                 		words = data.getWordsWithPropertyValue(val,listitem)
                 		for word in words:
                     		     cc = formatting.isCcWikiWord(word)
                                      if cc:
-                                          editor.[[AddText]]("%s\n" % word)
+                                          editor.AddText("%s\n" % word)
                                      else:
-                                          editor.[[AddText]]("[%s]\n" % word)
-                		editor.[[AddText]]("\n")
+                                          editor.AddText("[%s]\n" % word)
+                		editor.AddText("\n")
         	else:
-            		editor.[[AddText]]("++%s\n" % searchterm)
+            		editor.AddText("++%s\n" % searchterm)
             		words =data.getWordsWithPropertyValue(val,searchterm)
             		for word in words:
                 		 cc = formatting.isCcWikiWord(word)
                                  if cc:
-                                     editor.[[AddText]]("%s\n" % word)
+                                     editor.AddText("%s\n" % word)
                                  else:
-                                     editor.[[AddText]]("[%s]\n" % word)
-            		editor.[[AddText]]("\n")
-        	editor.[[AddText]]("\n")
+                                     editor.AddText("[%s]\n" % word)
+            		editor.AddText("\n")
+        	editor.AddText("\n")
 ```
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/SortedProperties
 

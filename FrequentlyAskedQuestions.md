@@ -44,13 +44,13 @@ The builtin "Save" does save all open tabs.
 If the bulleted/numbered items in the list are not indented **in editor** [[WikidPad]] can't know when the list ends and continues it up to the end of the page. Therefore indent the list in editor:
 
 ```
-  1. First item
-  1. Second item
+    1. First item
+    2. Second item
 
 A non-indented paragraph of stuff
 
-  1. Second list, first item
-  1. Second item.
+    1. Second list, first item
+    2. Second item.
 ```
 
 ### When switching from 1.9 to 2.0 editing became very slow
@@ -69,3 +69,8 @@ This is not supported at the moment, only HTML.
 
 ### How do I create my own wiki language
 For version 2.0 or later see [[HowToCreateWikiLanguage20]].
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/FrequentlyAskedQuestions
+

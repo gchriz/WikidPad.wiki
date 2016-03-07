@@ -29,3 +29,9 @@ There are a number of ways to set up your [[WikidPad]] wiki, for particular work
 
 Also, see the [list of example applications](ExampleApplications) for [[WikidPad]].
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ForPowerUsers
+

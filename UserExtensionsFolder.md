@@ -7,3 +7,9 @@ for Linux and Mac, or for running [[WikidPadFromSource]] in general, the locatio
 
 Create the directory if it doesn't exist, and copy the contents of the [[ExtensionsDirectory]] into user_extensions before editing.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/UserExtensionsFolder
+

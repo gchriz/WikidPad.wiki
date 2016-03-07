@@ -77,3 +77,9 @@ Since trac uses a SQL database to store the data, you can import from other syst
 ### Using a comma delimited file - CSV
 See [http://trac.edgewall.org/attachment/wiki/[[TracSynchronize]]/csv2trac.2.py] for details.  This approach is particularly useful if one needs to enter a large number of tickets by hand. (note that the ticket type type field, (task etc...) is also needed for this script to work with more recent Trac releases)
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracImport
+

@@ -4,3 +4,9 @@ The [[ScratchPad]] is a special page in [[WikidPad]] that allows you to store id
 
 **cdv**
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ScratchPad
+

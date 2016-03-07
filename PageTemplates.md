@@ -15,3 +15,8 @@ Available templates:
 
 ----
 See also: [[TracWiki]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/PageTemplates
+

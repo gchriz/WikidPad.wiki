@@ -14,3 +14,9 @@ to be used to find wikiwords that have a combination of tags (see [[TagMetaphor]
 ||tag1|(tag2+tag3)  ||show all pages with tag1 OR the combination of tag2 AND tag3||
 ||-tag1              ||show all pages NOT with tag1||
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TagExpressions
+

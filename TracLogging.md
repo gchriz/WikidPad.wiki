@@ -43,3 +43,9 @@ log_format = Trac[$(basename)s:$(module)s] $(levelname)s: $(message)s
 
 ----
 See also: [[TracIni]], [[TracGuide]], [[TracEnvironment]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracLogging
+

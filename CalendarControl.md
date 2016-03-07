@@ -22,3 +22,9 @@ Month Pages
 Archive Page
 
   * Dynamic list of links to all defined Month Pages
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/CalendarControl
+

@@ -38,3 +38,9 @@ If you are looking for a good place to ask a question about Trac, look no furthe
 
 See also the [[TracSupport]] page for more information resources.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracGuide
+

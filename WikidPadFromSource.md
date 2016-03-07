@@ -7,5 +7,11 @@ eg. for linux or mac: ~/svn/wikidpad/work
 From the working directory enter ...
 ```
 set PYTHONPATH=lib
-python [[WikidPad]].py
+python WikidPad.py
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPadFromSource
+

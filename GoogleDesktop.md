@@ -25,3 +25,9 @@ Just follow those steps:
 1. Look for ".wiki" on the list and make sure it is selected as "**Index Properties and File Contents_'" and is of type "'_Plain text filter**". 
 1. After the index is updated - you can get search results from your "wiki" files.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/GoogleDesktop
+

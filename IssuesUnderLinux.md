@@ -7,13 +7,13 @@
  * Under Ubuntu Hardy (at least), this issue can be solved modifying the file $WIKIDPAD_DIR/lib/pwiki/Exporters.py, line 1731, by changing:
 
 ```
- link = wx.[[FileSystem]].[[FileNameTo]]URL(p)
+ link = wx.FileSystem.FileNameToURL(p)
 ```
 
 to:
 
 ```
- link = wx.[[FileSystem]].[[FileNameTo]]URL(p[5:])
+ link = wx.FileSystem.FileNameToURL(p[5:])
 ```
 
 this is only a dirty hack that eliminates the **file:_' prefix that causes the unexpected issue with images, when passed as parameter to [[FileNameTo]]URL in Ubuntu (this function generates "file:" + the current working dir + content of p, when p is not an usual filesystem path. If p starts with '_file:**, it's not recognized as an usual path) 
@@ -43,7 +43,7 @@ There are some issues with the tree view under Debian.
 #!/bin/sh 
 cd /usr/share/wikidpad
 export PYTHONPATH=lib
-python [[WikidPad]].py $1
+python WikidPad.py $1
 ```
 
 An alternative might look like this:
@@ -52,7 +52,7 @@ An alternative might look like this:
 #!/bin/sh
 WIKIDPATH="/usr/share/wikidpad" # where you installed the wikidpad sources
 export PYTHONPATH=$WIKIDPATH/lib
-python $WIKIDPATH/[[WikidPad]].py $*
+python $WIKIDPATH/WikidPad.py $*
 ```
 
   save this as wikidpad (and make executable: "chmod ug+x wikidpad"). If this script is in your $PATH (e.g. in /usr/local/bin), then you don't need to alter anything for help to work.
@@ -67,18 +67,18 @@ python $WIKIDPATH/[[WikidPad]].py $*
   Download source zip archive to your user home folder and re-configure.  Example,
   ```default
 cd ~/
-wget --output-document=source.zip http://www.jhorman.org/wikidPad/[[WikidPad]]-1.8rc2-src.zip
-mkdir [[WikidPad]]
-unzip source.zip -d [[WikidPad]]
-mv [[WikidPad]]/lib/gadfly [[WikidPad]]
-mv [[WikidPad]]/lib/pwiki [[WikidPad]]
-rm -r [[WikidPad]]/lib
+wget --output-document=source.zip http://www.jhorman.org/wikidPad/WikidPad-1.8rc2-src.zip
+mkdir WikidPad
+unzip source.zip -d WikidPad
+mv WikidPad/lib/gadfly WikidPad
+mv WikidPad/lib/pwiki WikidPad
+rm -r WikidPad/lib
 ```
 
   Then create a simple launch script wikid.sh like
   ```default
 #!/bin/sh
-cd ~/[[WikidPad]] ; env PYTHONPATH='pwiki:gadfly' python [[WikidPad]].py $1
+cd ~/WikidPad ; env PYTHONPATH='pwiki:gadfly' python WikidPad.py $1
 ```
 
   Not forgetting
@@ -156,17 +156,17 @@ Note on the above: it seems that the copying to linux clipboard for middle-mouse
 Gnuplot, ploticus etc. don't work although the required plugins are installed.  To test this, go to [[ExternalGraphicalApplications]] in wikidpad help.  The error appears to be related to file permissions, or attempting to save temporary files to a read only location, eg
 
 ```
-Traceback (most recent call last):  File ".../[[WikidPad]]-1.9beta15/lib/pwiki/Exporters.py", line 1128, in _processInsertion
+Traceback (most recent call last):  File ".../WikidPad-1.9beta15/lib/pwiki/Exporters.py", line 1128, in _processInsertion
     insertionAstNode)
-  File ".../[[WikidPad]]-1.9beta15/extensions/[[GnuplotClBridge]].py", line 96, in createContent
+  File ".../WikidPad-1.9beta15/extensions/GnuplotClBridge.py", line 96, in createContent
     dstFullPath = tfs.createTempFile("", ".png", relativeTo="")
-  File ".../[[WikidPad]]-1.9beta15/lib/pwiki/[[TempFileSet]].py", line 139, in createTempFile
+  File ".../WikidPad-1.9beta15/lib/pwiki/TempFileSet.py", line 139, in createTempFile
     fullPath = createTempFile(content, suffix, path)
-  File ".../[[WikidPad]]-1.9beta15/lib/pwiki/[[TempFileSet]].py", line 184, in createTempFile
+  File ".../WikidPad-1.9beta15/lib/pwiki/TempFileSet.py", line 184, in createTempFile
     fd, fullPath = tempfile.mkstemp(suffix=pathEnc(suffix), dir=pathEnc(path),
-  File ".../[[WikidPad]]-1.9beta15/lib/pwiki/[[StringOps]].py", line 115, in pathEnc
+  File ".../WikidPad-1.9beta15/lib/pwiki/StringOps.py", line 115, in pathEnc
     return mbcsEnc(s, "replace")[0]
-[[TypeError]]: coercing to Unicode: need string or buffer, [[NoneType]] found
+TypeError: coercing to Unicode: need string or buffer, NoneType found
 ```
 
 See: http://tech.groups.yahoo.com/group/wikidPad/message/4065 for a workaround
@@ -177,7 +177,7 @@ See: http://tech.groups.yahoo.com/group/wikidPad/message/4065 for a workaround
   ```
   File "lib/pwiki/Configuration.py", line 30, in isLinux
   return os.uname[0] == "Linux"
-  [[TypeError]]: unsubscriptable object
+  TypeError: unsubscriptable object
   ```
 
 
@@ -185,3 +185,8 @@ See: http://tech.groups.yahoo.com/group/wikidPad/message/4065 for a workaround
 * Infrequent and non-fatal errors with the tree control (show up on the console)
 
 ## Other Issues
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/IssuesUnderLinux
+

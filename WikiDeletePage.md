@@ -7,3 +7,9 @@ In general, it is recommended to create redirection pages instead of completely 
 
 ----
 See also: [[TracWiki]], [[TracPermissions]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiDeletePage
+

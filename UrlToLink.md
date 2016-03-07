@@ -38,13 +38,13 @@ See here: [[HowToInstallGlobalScripts]]
 from urllib import unquote_plus
 import re
 
-[[SelectedText]] = editor.[[GetSelectedText]]()	
+SelectedText = editor.GetSelectedText()	
 
 #Trim spaces
-[[SelectedText]] = [[SelectedText]].strip()
+SelectedText = SelectedText.strip()
 
 # Every url is followed by a space, so we split them at the space position and assign them to a list
-urls = [[SelectedText]].rsplit(' ')
+urls = SelectedText.rsplit(' ')
 
 
 # Strip the path up to the last slash (/) and save the file names in a string separated by spaces
@@ -78,7 +78,12 @@ for id in range(len(urls)):
 	#Join urls + names according to link syntax: [url |name]
 	links = links + urls[id] + names[id]
 
-editor.[[ReplaceSelection]](links)
+editor.ReplaceSelection(links)
 %>
 
 ```
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/UrlToLink
+

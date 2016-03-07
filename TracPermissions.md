@@ -166,3 +166,9 @@ On the other hand, the ```authenticated``` users will have the permissions to _c
 
 ----
 See also: [[TracAdmin]], [[TracGuide]] and [[TracFineGrainedPermissions]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracPermissions
+

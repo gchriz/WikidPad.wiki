@@ -44,14 +44,14 @@ Note also that in a multi-project setup, a pool of Python interpreter instances 
 #### With an .egg file
 Some plugins (such as [trac:[[SpamFilter]] [[SpamFilter]]]) are downloadable as a ```.egg``` file which can be installed with the ```easy_install``` program:
 ```
-easy_install [[TracSpamFilter]]
+easy_install TracSpamFilter
 ```
 
 If ```easy_install``` is not on your system see the Requirements section above to install it.  Windows users will need to add the ```Scripts``` directory of their Python installation (for example, ```C:\Python23\Scripts```) to their ```PATH``` environment variable (see [easy_install Windows notes](http://peak.telecommunity.com/[[DevCenter]]/[[EasyInstall]]#windows-notes) for more information).
 
 If Trac reports permission errors after installing a zipped egg and you would rather not bother providing a egg cache directory writable by the web server, you can get around it by simply unzipping the egg. Just pass ```--always-unzip``` to ```easy_install```:
 ```
-easy_install --always-unzip [[TracSpamFilter]]-0.2.1dev_r5943-py2.4.egg
+easy_install --always-unzip TracSpamFilter-0.2.1dev_r5943-py2.4.egg
 ```
 You should end up with a directory having the same name as the zipped egg (complete with ```.egg``` extension) and containing its uncompressed contents.
 
@@ -70,7 +70,7 @@ Unlike plugins installed per-environment, you'll have to explicitly enable globa
 tracspamfilter.* = enabled
 ```
 
-The name of the option is the Python package of the plugin. This should be specified in the documentation of the plugin, but can also be easily discovered by looking at the source (look for a top-level directory that contains a file named ```_init_.py```.)
+The name of the option is the Python package of the plugin. This should be specified in the documentation of the plugin, but can also be easily discovered by looking at the source (look for a top-level directory that contains a file named ```__init__.py```.)
 
 Note: After installing the plugin, you need to restart your web server.
 
@@ -84,16 +84,16 @@ Note: After installing the plugin, you need to restart your web server.
 If you are uncertain about the location of the egg, here is a small tip to help locate an egg (or any package) - replace ```myplugin``` with whatever namespace the plugin uses (as used when enabling the plugin):
 ```
 >>> import myplugin
->>> print myplugin._file_
-/opt/local/python24/lib/site-packages/myplugin-0.4.2-py2.4.egg/myplugin/_init_.pyc
+>>> print myplugin.__file__
+/opt/local/python24/lib/site-packages/myplugin-0.4.2-py2.4.egg/myplugin/__init__.pyc
 ```
 
 ## Setting up the Plugin Cache
 Some plugins will need to be extracted by the Python eggs runtime (```pkg_resources```), so that their contents are actual files on the file system. The directory in which they are extracted defaults to the home directory of the current user, which may or may not be a problem. You can however override the default location using the ```PYTHON_EGG_CACHE``` environment variable.
 
-To do this from the Apache configuration, use the ```[[SetEnv]]``` directive as follows:
+To do this from the Apache configuration, use the ```SetEnv``` directive as follows:
 ```
-[[SetEnv]] PYTHON_EGG_CACHE /path/to/dir
+SetEnv PYTHON_EGG_CACHE /path/to/dir
 ```
 
 This works whether you are using the [CGI](TracCgi) or the [mod_python](TracModPython) front-end. Put this directive next to where you set the path to the [Trac environment](TracEnvironment), i.e. in the same ```<Location>``` block.
@@ -101,17 +101,17 @@ This works whether you are using the [CGI](TracCgi) or the [mod_python](TracModP
 For example (for CGI):
 ```
  <Location /trac>
-   [[SetEnv]] TRAC_ENV /path/to/projenv
-   [[SetEnv]] PYTHON_EGG_CACHE /path/to/dir
+   SetEnv TRAC_ENV /path/to/projenv
+   SetEnv PYTHON_EGG_CACHE /path/to/dir
  </Location>
 ```
 
 or (for mod_python):
 ```
  <Location /trac>
-   [[SetHandler]] mod_python
+   SetHandler mod_python
    ...
-   [[SetEnv]] PYTHON_EGG_CACHE /path/to/dir
+   SetEnv PYTHON_EGG_CACHE /path/to/dir
  </Location>
 ```
 
@@ -134,7 +134,7 @@ $ python -c "import pkg_resources"
 If you get **no output_', setuptools '_is** installed. Otherwise, you'll need to install it before plugins will work in Trac.
 
 ### Did you get the correct version of the Python egg?
-Python eggs have the Python version encoded in their filename. For example, ```[[MyPlugin]]-1.0-py2.4.egg``` is an egg for Python 2.4, and will **not** be loaded if you're running a different Python version (such as 2.3 or 2.5).
+Python eggs have the Python version encoded in their filename. For example, ```MyPlugin-1.0-py2.4.egg``` is an egg for Python 2.4, and will **not** be loaded if you're running a different Python version (such as 2.3 or 2.5).
 
 Also, verify that the egg file you downloaded is indeed a ZIP archive. If you downloaded it from a Trac site, chances are you downloaded the HTML preview page instead.
 
@@ -165,3 +165,8 @@ OK, so the logs don't mention plugins, the egg is readable, the python version i
 
 ----
 See also [[TracGuide]], [trac:[[PluginList]] plugin list], [trac:[[TracDev]]/[[ComponentArchitecture]] component architecture]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracPlugins
+

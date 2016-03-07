@@ -28,3 +28,8 @@ To restore an environment from a backup, simply stop the process running Trac (i
 
 ----
 See also: [[TracAdmin]], [[TracEnvironment]], [[TracGuide]], [[TracMigrate]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracBackup
+

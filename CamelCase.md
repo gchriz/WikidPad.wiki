@@ -19,3 +19,8 @@ See [[TracIni]] for more information on the available options.
 
 ----
 See also: [[WikiPageNames]], [[WikiNewPage]], [[WikiFormatting]], [[TracWiki]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/CamelCase
+

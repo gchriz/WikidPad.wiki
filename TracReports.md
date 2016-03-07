@@ -174,11 +174,11 @@ SELECT id as ticket, created, status, summary FROM ticket
 ```
 
 ### Custom formatting columns
-Columns whose names begin and end with 2 underscores (Example: **```_color_```**) are
+Columns whose names begin and end with 2 underscores (Example: **```__color__```**) are
 assumed to be _formatting hints_, affecting the appearance of the row.
 
- * **```_group_```** -- Group results based on values in this column. Each group will have its own header and table.
-* **```_color_```** -- Should be a numeric value ranging from 1 to 5 to select a pre-defined row color. Typically used to color rows by issue priority.
+ * **```__group__```** -- Group results based on values in this column. Each group will have its own header and table.
+* **```__color__```** -- Should be a numeric value ranging from 1 to 5 to select a pre-defined row color. Typically used to color rows by issue priority.
 ```html
 <div style="margin-left:7.5em">Defaults: 
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #fdc; border-color: #e88; color: #a22">Color 1</span>
@@ -188,13 +188,13 @@ assumed to be _formatting hints_, affecting the appearance of the row.
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #e7eeff; border-color: #cde; color: #469">Color 5</span>
 </div>
 ```
-* **```_style_```** -- A custom CSS style expression to use for the current row. 
+* **```__style__```** -- A custom CSS style expression to use for the current row. 
 
 **Example:** _List active tickets, grouped by milestone, colored by priority_
 ```
-SELECT p.value AS _color_,
-     t.milestone AS _group_,
-     (CASE owner WHEN 'daniel' THEN 'font-weight: bold; background: red;' ELSE '' END) AS _style_,
+SELECT p.value AS __color__,
+     t.milestone AS __group__,
+     (CASE owner WHEN 'daniel' THEN 'font-weight: bold; background: red;' ELSE '' END) AS __style__,
        t.id AS ticket, summary
   FROM ticket t,enum p
   WHERE t.status IN ('new', 'assigned', 'reopened') 
@@ -219,11 +219,11 @@ also possible to create multi-line report entries.
 **Example:** _List active tickets, grouped by milestone, colored by priority, with  description and multi-line layout_
 
 ```
-SELECT p.value AS _color_,
-       t.milestone AS _group_,
+SELECT p.value AS __color__,
+       t.milestone AS __group__,
        (CASE owner 
           WHEN 'daniel' THEN 'font-weight: bold; background: red;' 
-          ELSE '' END) AS _style_,
+          ELSE '' END) AS __style__,
        t.id AS ticket, summary AS summary_,             -- ## Break line here
        component,version, severity, milestone, status, owner,
        time AS created, changetime AS modified,         -- ## Dates are formatted
@@ -244,3 +244,8 @@ If you have tickets in the database _before_ you declare the extra fields in tra
 
 ----
 See also: [[TracTickets]], [[TracQuery]], [[TracGuide]], [Query Language Understood by SQLite](http://www.sqlite.org/lang_expr.html)
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracReports
+

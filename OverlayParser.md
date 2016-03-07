@@ -15,15 +15,15 @@ This plugin is mainly intended for demonstration purposes. If you want your own,
 import re, traceback
 
 
-WIKIDPAD_PLUGIN = (("[[WikiParser]]", 1),)
+WIKIDPAD_PLUGIN = (("WikiParser", 1),)
 
 WIKI_LANGUAGE_NAME = "wikidpad_overlaid_2_0"
-WIKI_HR_LANGUAGE_NAME = u"[[WikidPad]] overlaid 2.0"
+WIKI_HR_LANGUAGE_NAME = u"WikidPad overlaid 2.0"
 
 
 def describeWikiLanguage(ver, app):
     """
-    API function for "[[WikiParser]]" plugins
+    API function for "WikiParser" plugins
     Returns a sequence of tuples describing the supported
     insertion keys. Each tuple has the form (intLanguageName, hrLanguageName,
             parserFactory, parserIsThreadsafe, editHelperFactory,
@@ -62,14 +62,14 @@ def describeWikiLanguage(ver, app):
 # Comments are not allowed
 
 PAYLOAD = """
-[[BracketStart]] = u"[["
-[[BracketStart]]PAT = ur"\[\["
+BracketStart = u"[["
+BracketStartPAT = ur"\[\["
 
-[[BracketEnd]] = u"]]"
-[[BracketEnd]]PAT = ur"\]\]"
+BracketEnd = u"]]"
+BracketEndPAT = ur"\]\]"
 
-[[BracketStartRev]]PAT = ur"\[\["
-[[BracketEndRev]]PAT = ur"\]\]"
+BracketStartRevPAT = ur"\[\["
+BracketEndRevPAT = ur"\]\]"
 """
 
 
@@ -87,22 +87,22 @@ def _splitLines(text):
     return _LINEEND_SPLIT_RE.split(text)
 
 
-class _[[ReplacementDictWrapper]](dict):
-    def _init_(self, realDict, replaceExprDict):
+class _ReplacementDictWrapper(dict):
+    def __init__(self, realDict, replaceExprDict):
         self.realDict = realDict
         dict.update(self, realDict)
         self.replaceExprDict = replaceExprDict
 
-    def _setitem_(self, key, value):
+    def __setitem__(self, key, value):
         if self.replaceExprDict.has_key(key):
             value = eval(self.replaceExprDict[key][0], self)
         
         self.realDict[key] = value
-        dict._setitem_(self, key, value)
+        dict.__setitem__(self, key, value)
 
-    def _delitem_(self, key):
+    def __delitem__(self, key):
         del self.realDict[key]
-        dict._delitem_(self, key)
+        dict.__delitem__(self, key)
 
     @staticmethod
     def overlayToReplaceExprDict(overlay):
@@ -128,26 +128,26 @@ def _loadWorkerModule():
     
     from os.path import join
     from imp import new_module
-    from pwiki.[[StringOps]] import loadEntireTxtFile
+    from pwiki.StringOps import loadEntireTxtFile
 
-    # Find original "[[WikidPadParser]].py" file
+    # Find original "WikidPadParser.py" file
     try:
         # Should work with 2.2beta03 and later
         import wikidpadSystemPlugins
-        targetPath = join(wikidpadSystemPlugins._path_[0],
-                "wikidPadParser/[[WikidPadParser]].py")
-    except [[ImportError]]:
+        targetPath = join(wikidpadSystemPlugins.__path__[0],
+                "wikidPadParser/WikidPadParser.py")
+    except ImportError:
         # Fallback method
         import sys
-        targetPath = join(sys.modules[_name__.split(".", 1)[0]].__path_[0],
-                "../extensions/wikidPadParser/[[WikidPadParser]].py")
+        targetPath = join(sys.modules[__name__.split(".", 1)[0]].__path__[0],
+                "../extensions/wikidPadParser/WikidPadParser.py")
 
     original = loadEntireTxtFile(targetPath)
     
     module = new_module("")
     
-    glSpace = _[[ReplacementDictWrapper]](module._dict_,
-        _[[ReplacementDictWrapper]].overlayToReplaceExprDict(PAYLOAD))
+    glSpace = _ReplacementDictWrapper(module.__dict__,
+        _ReplacementDictWrapper.overlayToReplaceExprDict(PAYLOAD))
 
     exec original in glSpace
     
@@ -162,7 +162,7 @@ def parserFactory(intLanguageName, debugMode):
     allowed to return the same object multiple times (currently it should do
     so for efficiency).
     For seldom needed parsers it is recommended to put the actual parser
-    construction as singleton in this function to reduce startup time of [[WikidPad]].
+    construction as singleton in this function to reduce startup time of WikidPad.
     For non-threadsafe parsers it is required to create one inside this
     function at each call.
 
@@ -193,3 +193,9 @@ def languageHelperFactory(intLanguageName, debugMode):
 
     return _realLanguageHelperFactory(intLanguageName, debugMode)
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/OverlayParser
+

@@ -76,7 +76,7 @@ _Note: To make entering an option for a ```select``` type field optional, specif
 Custom ticket fields are stored in the ```ticket_custom``` table, not in the ```ticket``` table. So to display the values from custom fields in a report, you will need a join on the 2 tables. Let's use an example with a custom ticket field called ```progress```.
 
 ```sql
-SELECT p.value AS _color_,
+SELECT p.value AS __color__,
    id AS ticket, summary, owner, c.value AS progress
   FROM ticket t, enum p, ticket_custom c
   WHERE status IN ('assigned') AND t.id = c.ticket AND c.name = 'progress'
@@ -87,7 +87,7 @@ AND p.name = t.priority AND p.type = 'priority'
 
 However, if you want to show all ticket entries (with progress defined and without), you need to use a ```JOIN``` for every custom field that is in the query.
 ```sql
-SELECT p.value AS _color_,
+SELECT p.value AS __color__,
    id AS ticket, summary, component, version, milestone, severity,
    (CASE status WHEN 'assigned' THEN owner||' *' ELSE owner END) AS owner,
    time AS created,
@@ -136,3 +136,8 @@ INSERT INTO ticket_custom
 
 ----
 See also: [[TracTickets]], [[TracIni]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracTicketsCustomFields
+

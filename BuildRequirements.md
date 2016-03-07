@@ -30,3 +30,9 @@ Download and install in this order:
 * [py2exe-0.4.2.win32-py2.3.exe](http://prdownloads.sourceforge.net/py2exe/py2exe-0.4.2.win32-py2.3.exe?download)
 * [nsis20b31.exe](http://prdownloads.sourceforge.net/nsis/nsis20b3.exe?download)
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/BuildRequirements
+

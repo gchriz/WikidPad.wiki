@@ -28,3 +28,9 @@ Hit preview and see your cvs rendered as a table.
 **Attachments**
 
 * [CsvTableIns.py](attachments/CsvToTableIns/CsvTableIns.py) (4347 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/CsvToTableIns
+

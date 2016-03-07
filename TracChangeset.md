@@ -88,3 +88,9 @@ to traverse the change history of the file or directory.
 
 ----
 See also: [[TracGuide]], [[TracBrowser]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracChangeset
+

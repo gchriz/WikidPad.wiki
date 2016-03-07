@@ -73,3 +73,9 @@ compatFilenames -- Should the filenames be encoded to be lowest level compatible
 import again.
 
 addopt -- additional options returned by getAddOpt(): Use exporter.getAddOpt(None) to retrieve default additional options (as a tuple).
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/SubWikis
+

@@ -46,3 +46,9 @@ However this features known to be missing:
 	
 ## Author
 * Josep Mones Teixidor < jmones at gmail dot com >
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/OrgFileExporter
+

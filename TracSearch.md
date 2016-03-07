@@ -28,3 +28,8 @@ From the Wiki, it is possible to link to a specific search, using
 
 ----
 See also: [[TracGuide]], [[TracLinks]], [[TracQuery]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracSearch
+

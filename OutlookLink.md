@@ -11,58 +11,64 @@ For Outlook 2007, these links won't work out-of-the-box. That's because Outlook 
 
 ## The code
 ```
-Sub [[CopyItem]]IDs()
+Sub CopyItemIDs()
     Dim myOLApp As Application
-    Dim myNameSpace As [[NameSpace]]
-    Dim currentMessage As [[MailItem]]
-    Dim [[ClipBoard]] As String
-    Dim DataO As [[DataObject]]
+    Dim myNameSpace As NameSpace
+    Dim currentMessage As MailItem
+    Dim ClipBoard As String
+    Dim DataO As DataObject
     
     ' Housekeeping: set up the macro environment
-    Set myOLApp = [[CreateObject]]("Outlook.Application")
-    Set myNameSpace = myOLApp.[[GetNamespace]]("MAPI")
+    Set myOLApp = CreateObject("Outlook.Application")
+    Set myNameSpace = myOLApp.GetNamespace("MAPI")
     
     ' Figure out if the active window is a list of messages or one message
     ' in its own window
-    On Error [[GoTo]] [[QuitIfError]]    ' But if there's a problem, skip it
-    Select Case myOLApp.[[ActiveWindow]].Class
+    On Error GoTo QuitIfError    ' But if there's a problem, skip it
+    Select Case myOLApp.ActiveWindow.Class
         ' The active window is a list of messages (folder); this means there
         ' might be several selected messages
         Case olExplorer
             ' build the clipboard string
-            For Each currentMessage In myOLApp.[[ActiveExplorer]].Selection
-                [[ClipBoard]] = [[GetMsgDetails]](currentMessage, [[ClipBoard]])
+            For Each currentMessage In myOLApp.ActiveExplorer.Selection
+                ClipBoard = GetMsgDetails(currentMessage, ClipBoard)
             Next
              
         ' The active window is a message window, meaning there will only
         ' be one selected message (the one in this window)
         Case olInspector
             ' build the clipboard string
-            [[ClipBoard]] = [[GetMsgDetails]](myOLApp.[[ActiveInspector]].[[CurrentItem]], _
-                                         [[ClipBoard]])
+            ClipBoard = GetMsgDetails(myOLApp.ActiveInspector.CurrentItem, _
+                                         ClipBoard)
         ' can't handle any other kind of window; anything else will be ignored
     End Select
     
-[[QuitIfError]]:       ' Come here if there was some kind of problem
+QuitIfError:       ' Come here if there was some kind of problem
     Set myOLApp = Nothing
     Set myNameSpace = Nothing
     Set currentMessage = Nothing
 
-    Set DataO = New [[DataObject]]
+    Set DataO = New DataObject
     DataO.Clear
-    DataO.[[SetText]] [[ClipBoard]]
-    DataO.[[PutInClipboard]]
+    DataO.SetText ClipBoard
+    DataO.PutInClipboard
     
     Set DataO = Nothing
 End Sub
-Function [[GetMsgDetails]](Item As [[MailItem]], Details As String) As String
+Function GetMsgDetails(Item As MailItem, Details As String) As String
 
     If Details <> "" Then
         Details = Details + vbCrLf
     End If
-    Details = Details + "[Outlook:" + Item.EntryID + " | " + Item.Subject + " (" + Item.[[SenderName]] + ", " + Format(Item.[[ReceivedTime]], "yyyymmdd | hh:mm") + ")]" + vbCrLf
-    [[GetMsgDetails]] = Details
+    Details = Details + "[Outlook:" + Item.EntryID + " | " + Item.Subject + " (" + Item.SenderName + ", " + Format(Item.ReceivedTime, "yyyymmdd | hh:mm") + ")]" + vbCrLf
+    GetMsgDetails = Details
 
 End Function
 
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/OutlookLink
+

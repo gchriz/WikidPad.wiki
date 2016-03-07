@@ -3,3 +3,9 @@ I wish to be able to edit wiki pages using a simple rich text editor, rather tha
 ------------------------------
 
 See Zim (zim-wiki.org) for ideas.
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/RichTextEditor
+

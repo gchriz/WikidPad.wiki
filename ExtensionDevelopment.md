@@ -36,3 +36,9 @@ This line is enough to register "Shift-Ctrl-N" as shortcut.
 
 
  
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ExtensionDevelopment
+

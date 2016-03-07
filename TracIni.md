@@ -31,7 +31,7 @@ The option name is either the fully qualified name of the components or the modu
 Consider the following configuration snippet:
 ```
 [components]
-trac.ticket.report.[[ReportModule]] = disabled
+trac.ticket.report.ReportModule = disabled
 webadmin.* = enabled
 ```
 
@@ -49,7 +49,7 @@ In this section, you can define additional fields for tickets. See [[TracTickets
 _(since 0.11)_
 
 The workflow for tickets is controlled by plugins. 
-By default, there's only a ```[[ConfigurableTicketWorkflow]]``` component in charge. 
+By default, there's only a ```ConfigurableTicketWorkflow``` component in charge. 
 That component allows the workflow to be configured via this section in the trac.ini file.
 See [[TracWorkflow]] for more details.
 
@@ -104,3 +104,9 @@ Note that the number used as a key in the above section is purely used as a plac
 
 ----
 See also: [[TracGuide]], [[TracAdmin]], [[TracEnvironment]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracIni
+

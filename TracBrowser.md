@@ -38,3 +38,9 @@ For the Subversion backend, some additional features are available:
 
 ----
 See also: [[TracGuide]], [[TracChangeset]], [[TracFineGrainedPermissions]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracBrowser
+

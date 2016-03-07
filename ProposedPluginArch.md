@@ -12,20 +12,20 @@ from os.path import join
   
 def plugin_init():
     # Attach to "openedWikiWord" call.  Function can be named anything.
-    return ['openedWikiWord',openedWikiWord_[[BackReference]]]
+    return ['openedWikiWord',openedWikiWord_BackReference]
 
-def openedWikiWord_[[BackReference]](wikidPad, wikiWord):
+def openedWikiWord_BackReference(wikidPad, wikiWord):
     # Note:  Same parameters as the original function.
     #clean the page code - and insert the harvested todos after placemark = '++ auto-harvested todos:'
     editor = wikidPad.getActiveEditor()
-    st = editor.[[FindText]](0, editor.[[GetLength]](), "Back-References:", 0)
-    editor.[[SetSelection]](st, editor.[[GetLength]]())
-    editor.[[ReplaceSelection]]("\n")
+    st = editor.FindText(0, editor.GetLength(), "Back-References:", 0)
+    editor.SetSelection(st, editor.GetLength())
+    editor.ReplaceSelection("\n")
 
-    editor.[[AddText]]("Back-References:\n")
+    editor.AddText("Back-References:\n")
     parents = wikidPad.wikiData.getParentRelationships(wikiWord)
     outText = ",".join("[%s]" % x for x in parents)
-    editor.[[AddText]](outText)
+    editor.AddText(outText)
 ```
 
 This plugin places a Back Reference trail at the bottom of every page (lists all the pages calling it).
@@ -52,7 +52,7 @@ def startup(wikidPad):
     files = [f for f in os.listdir(dir) if f.startswith("plugin")]
     for file in files:
         [fn,ext] = os.path.splitext(file)
-        mod = _import_(fn)
+        mod = __import__(fn)
         [hook,fun] = mod.plugin_init()
         if hook not in wikid_plugins:
             wikid_plugins[hook] = []
@@ -62,7 +62,7 @@ def newWiki(wikidPad, wikiName, wikiDir):
     """
     Called when a new wiki is about to be created.
 
-    wikiName -- name of the wiki (already checked to be a proper [[CamelCase]] word)
+    wikiName -- name of the wiki (already checked to be a proper CamelCase word)
     wikiDir -- directory to create the wiki in (more precisely the .wiki config
            file). This directory may already exist
     """
@@ -122,3 +122,9 @@ For demonstration I have rewritten your "plugin_BackReference.py" and "plugin_To
 * [plugin_Todo.py](attachments/ProposedPluginArch/plugin_Todo.py) (3891 bytes)
 * [std_BackReference.py](attachments/ProposedPluginArch/std_BackReference.py) (3765 bytes)
 * [std_PluginTodo.py](attachments/ProposedPluginArch/std_PluginTodo.py) (6952 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ProposedPluginArch
+

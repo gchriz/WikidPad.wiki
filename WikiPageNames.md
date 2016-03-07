@@ -13,9 +13,9 @@ Wiki page names commonly use the [[CamelCase]] convention. Within wiki text, any
 
 If you want to create a wiki page that doesn't follow [[CamelCase]] rules you can use the following syntax:
 ```
-* [[Wiki_page]], [[ISO9000]]
-* [Matters"]("Space) that page name embeds space characters
-* or simply: ["[[WikiPageName]]"]s (MoinMoin's internal free links style)
+ * [wiki:Wiki_page], [wiki:ISO9000]
+ * [wiki:"Space Matters"] that page name embeds space characters
+ * or simply: ["WikiPageName"]s (!MoinMoin's internal free links style)
 ```
 
 This will be rendered as:
@@ -30,3 +30,8 @@ See also [[TracLinks]]#[[QuotingspaceinTracLinks]].
 Finally, and as exemplified in the line above, one can also append an anchor to a Wiki page name, in order to link to a specific section within that page. The anchor can easily be seen by hovering the mouse over a section heading, then clicking on the [[html(&para;)]] sign that appears at its end. The anchor is usually generated automatically, but it's also possible to specify it explicitly: see [[WikiFormatting]]#using-explicit-id-in-heading.
 ----
 See also: [[WikiNewPage]], [[WikiFormatting]], [[TracWiki]], [[TracLinks]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiPageNames
+

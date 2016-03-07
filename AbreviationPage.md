@@ -2,20 +2,20 @@ Insert this Script to your [[GlobalScriptLibrary]] Page and use ctrl-2 to descri
 ```
 <%2: 
 currwiki=pwiki.getCurrentWikiWord()
-selText=editor.[[GetSelectedText]]()
+selText=editor.GetSelectedText()
 pwiki.openWikiPage("Abbreviation")
-editor.[[SetTargetStart]](0)
-editor.[[SetTargetEnd]](editor.[[GetLength]]())
-startOfEnd = editor.[[SearchInTarget]]("</table>")
-editor.[[GotoPos]](startOfEnd)
-editor.[[AddText]]("<tr><td>")
-editor.[[AddText]](selText)
-editor.[[AddText]]("</td><td>[:page: ")
-editor.[[AddText]](selText)
-editor.[[AddText]]("]</td></tr>\n")
+editor.SetTargetStart(0)
+editor.SetTargetEnd(editor.GetLength())
+startOfEnd = editor.SearchInTarget("</table>")
+editor.GotoPos(startOfEnd)
+editor.AddText("<tr><td>")
+editor.AddText(selText)
+editor.AddText("</td><td>[:page: ")
+editor.AddText(selText)
+editor.AddText("]</td></tr>\n")
 pwiki.openWikiPage(selText)
-editor.[[ClearAll]]()
-editor.[[AddText]]("--Description--")
+editor.ClearAll()
+editor.AddText("--Description--")
 pwiki.openWikiPage(currwiki)
 %>
 ```
@@ -38,4 +38,10 @@ sample:
 <tr><td>Aspekte</td><td>[:page: Aspekte]</td></tr>
 </table>
 ```
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/AbreviationPage
 

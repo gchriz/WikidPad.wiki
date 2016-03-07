@@ -51,3 +51,9 @@ For the new plugin variant "PrettyCode20130324.zip" an alternative syntax is
 ```
 
 with the same options
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/PrettyCode
+

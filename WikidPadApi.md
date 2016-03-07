@@ -197,11 +197,11 @@ buildTreeForWord(wikiword)
 setWrap(onOrOffBoolean)
     Set the wrap mode to on/off.
 
-[[SetText]]()
+SetText()
     Set the text of the control.
 
 snip()
-    Copy the currently selected text to the [[ScratchPad]].
+    Copy the currently selected text to the ScratchPad.
 
 startIncrementalSearch(searchStr)
     Set the search mode to incremental.
@@ -226,4 +226,10 @@ isPositionInLink(position)
 ```
 
 See the [wxWindows/wxPython](http://www.wxpython.org/) documentation for info about the wxTreeCtrl and [wxStyledTextCtrl](http://www.yellowbrain.com/stc/index.html).
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPadApi
 

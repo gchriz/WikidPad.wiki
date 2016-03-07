@@ -91,7 +91,7 @@ Hint: when you move your mouse over the title of a section, a '¶' character wil
 
 To create a link to a [[SubWiki]]-page just use a '/':
 ```
- [[WikiPage]]/[[SubWikiPage]] or ./[[SubWikiPage]]
+ WikiPage/SubWikiPage or ./SubWikiPage
 ```
 
 To link from a [[SubWiki]] page to a parent, simply use a '..':
@@ -151,7 +151,7 @@ Examples:
 ### Escaping Links
 To prevent parsing of a TracLink, you can escape it by preceding it with a '!' (exclamation mark).
 ```
- NoLinkHere.
+ !NoLinkHere.
  ![42] is not a link either.
 ```
 
@@ -164,7 +164,7 @@ Display:
 The Trac links target Trac resources which have generally more than one way to be rendered, according to some extra parameters. For example, a Wiki page can accept a ```version``` or a ```format``` parameter, a report can make use of dynamic variables, etc.
 
 Any Trac links can support an arbitrary set of parameters, written in the same way as they would be for the corresponding URL. Some examples:
- - ```wiki:[[WikiStart]]?format=txt```
+ - ```wiki:WikiStart?format=txt```
  - ```ticket:1?version=1```
  - ```[/newticket?component=module1 create a ticket for module1]```
 
@@ -251,3 +251,9 @@ Finally, note that in all of the above, a revision range can be written indiffer
 ----
 See also: [[WikiFormatting]], [[TracWiki]], [[WikiPageNames]], [[InterTrac]], [[InterWiki]]
  
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracLinks
+

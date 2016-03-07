@@ -4,3 +4,9 @@ Any word written starting with a capital letter and a capital letter in the midd
 ## For a elaborate information look at:
 * http://en.wikipedia.org/wiki/[[CamelCase]]
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiWord
+

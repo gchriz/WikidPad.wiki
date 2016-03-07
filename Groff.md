@@ -42,7 +42,7 @@ R = 1 / 2 a~roman csc~left ( pi / 3 right )
 .EN
 .PS
 linethick = .3
-# http://mathworld.wolfram.com/[[EquilateralTriangle]].html
+# http://mathworld.wolfram.com/EquilateralTriangle.html
 define equilateral_triangle_calculation{
    len = $1
    dx = len/2
@@ -90,3 +90,9 @@ equilateral_triangle_calculation(3);
 * [EquilateralTriangle.png](attachments/Groff/EquilateralTriangle.png) (21353 bytes)
 * [GroffClBridge.py](attachments/Groff/GroffClBridge.py) (11678 bytes)
 * [GroffClBridgeDvi.py](attachments/Groff/GroffClBridgeDvi.py) (11685 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/Groff
+

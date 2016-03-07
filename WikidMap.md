@@ -21,3 +21,9 @@ Numpy
 * [WikidMap.py](attachments/WikidMap/WikidMap.py) (28150 bytes)
 * [map2.png](attachments/WikidMap/map2.png) (71711 bytes)
 * [map3.png](attachments/WikidMap/map3.png) (28346 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidMap
+

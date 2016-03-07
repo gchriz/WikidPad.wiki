@@ -8,11 +8,11 @@ To inform the wiki engine that a block of text should be treated as HTML, use th
 
 This example should explain:
 ```html
-<pre class="wiki">```
+<pre class="wiki">{{{
 #!html
 &lt;h1 style="text-align: right; color: blue"&gt;HTML Test&lt;/h1&gt;
 ```</pre>
-```
+}}}
 
 Results in:
 ```html
@@ -25,19 +25,17 @@ Since 0.11, the filtering is done by Genshi, and as such, the produced out will 
 To achieve this, you need now to use the _div_ Wiki processor:
 
 ```
-```div class=important style="border: 2pt solid; text-align: center"
-This is the _only_ way to go in Trac 0.11
-```
+{{#2#}}
 ```
 
 Results in:
 ```div class=important style="border: 2pt solid; text-align: center"
-This is the _only_ way to go in Trac 0.11
+This is the ''only'' way to go in Trac 0.11
 ```
 
 For spans, you should rather use the Macro call syntax:
 ```
- Hello [[span(_WORLD_ (click [#world-anchor here]), style=color: green; font-size: 120%, id=world-anchor)]]!
+ Hello [[span(''WORLD'' (click [#world-anchor here]), style=color: green; font-size: 120%, id=world-anchor)]]!
 ```
 
 Results in:
@@ -50,3 +48,8 @@ Results in:
 
 ----
 See also:  [[WikiProcessors]], [[WikiFormatting]], [[WikiRestructuredText]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiHtml
+

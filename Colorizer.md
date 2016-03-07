@@ -8,11 +8,11 @@ Added by Morphone on 05. July .2010:
 ```
 """
 Colorizer Plugin v0.1 alpha by morphone 05072010
-only tested on [[WikiPad]] 1.9 so far
+only tested on WikiPad 1.9 so far
 """
 import re
 import wx
-WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
+WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 colors='Silver','Gray','Maroon','Red','Purple','Fuchsia','Orange','Green','Lime','Olive','Yellow','Navy','Blue','Teal','Aqua'
 #create handler functions on the fly from the colors tuple
 for color in colors:
@@ -25,29 +25,29 @@ def describeMenuItems(wiki):
     return (CreateMenuTuple(colors,wiki))
 
 def Colorize(wiki,evt,color):
-  text = wiki.getActiveEditor().[[GetSelectedText]]()	# Get Text that is selected from the editor
+  text = wiki.getActiveEditor().GetSelectedText()	# Get Text that is selected from the editor
   mcolor=color.lower();
   if mcolor=='orange':  #simple fix for orange is not recognized by the internal preview
     mcolor='#ffa500'
   text = "<font color='"+mcolor+"'>" + text + "</font>"			# Wrap it in font tag
-  wiki.getActiveEditor().[[ReplaceSelection]](text)	# Replace the selection 
+  wiki.getActiveEditor().ReplaceSelection(text)	# Replace the selection 
   
 
 def Decolorize(wiki, evt):
-	text = wiki.getActiveEditor().[[GetSelectedText]]()	# Get Text that is selected from the editor
+	text = wiki.getActiveEditor().GetSelectedText()	# Get Text that is selected from the editor
 	newtext = re.sub(r"<\s*font color='[a-zA-Z]+'\s*>","",text) 			# Remove opening font tags
 	newtext=re.sub(r"</font>","",newtext) #remove closing tags
-	wiki.getActiveEditor().[[ReplaceSelection]](newtext)	# Replace the selection 
+	wiki.getActiveEditor().ReplaceSelection(newtext)	# Replace the selection 
 
 
 # Create Filename:
-def [[CreateMyFileName]](entryname,wiki):
+def CreateMyFileName(entryname,wiki):
   path=wiki.wikiAppDir+"\\user_extensions\\icons\\"
   fname=path+ entryname.lower()+".bmp"
   return fname
 
 # Create Menu Entries:
-def [[CreateMenuTuple]](color_t,wiki):
+def CreateMenuTuple(color_t,wiki):
   menu_t=((Decolorize, "Color|Decolorize", "Decolorize",wx.Bitmap(CreateMyFileName("decolorize",wiki))),)
   for color in color_t:
     bmp=wx.Bitmap(CreateMyFileName(color,wiki))
@@ -65,7 +65,7 @@ I'm pretty new with Python and this is my first plugin for [[WikiPad]], so feel 
 Changing
 ```
 # Create Filename:
-def [[CreateMyFileName]](entryname,wiki):
+def CreateMyFileName(entryname,wiki):
   path=wiki.wikiAppDir+"\\user_extensions\\icons\\"
   fname=path+ entryname.lower()+".bmp"
   return fname
@@ -74,7 +74,7 @@ to
 ```
 import os.path
 # Create Filename:
-def [[CreateMyFileName]](entryname,wiki):
+def CreateMyFileName(entryname,wiki):
   fname=os.path.join(wiki.wikiAppDir, 'user_extensions', 'icons', entryname.lower()+'.bmp')
   return fname
 ```
@@ -88,12 +88,12 @@ As an example for decolourize you could
 import base64
 import cStringIO
 # Create Menu Entries:
-def [[CreateMenuTuple]](color_t,wiki):
+def CreateMenuTuple(color_t,wiki):
   #menu_t=((Decolorize, "Color|Decolorize", "Decolorize",wx.Bitmap(CreateMyFileName("decolorize",wiki))),)
   decolorize_b64='iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAACXZwQWcAAAAQAAAAEABcxq3DAAAAcElEQVQoz5VSsQ3AIAwz/oQB/r8nAz0lHSqhNqlpyQSOjWKHMloDAKCaQdfR+3Vghhbsh0BpAsgwSWiHazVjnn6SMhtAcfdPD/dHmaEFO5p+1QSQ2Kz9WNfs3KJKUGVNiLwh9lPm51NBSQ/bsf5c3AmsJD5rfhp59gAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxMC0wNy0wN1QxMTo0NzozMiswMTowMH6ODVYAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTAtMDctMDVUMDQ6MTg6MTgrMDE6MDBuWm0QAAAAAElFTkSuQmCC'
   png_bytes = base64.b64decode(decolorize_b64)
   data_stream = cStringIO.StringIO(png_bytes)
-  bmp=wx.[[BitmapFromImage]](wx.[[ImageFromStream]](data_stream))
+  bmp=wx.BitmapFromImage(wx.ImageFromStream(data_stream))
   menu_t=((Decolorize, "Color|Decolorize", "Decolorize", bmp),)
 ```
 
@@ -102,3 +102,9 @@ def [[CreateMenuTuple]](color_t,wiki):
 **Attachments**
 
 * [colorizer%20plugin_v_010.zip](attachments/Colorizer/colorizer%20plugin_v_010.zip) (3610 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/Colorizer
+

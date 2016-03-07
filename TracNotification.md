@@ -61,12 +61,12 @@ Component:  report system  |    Modified:  Fri Apr  9 00:04:31 2004
     Owner:  anonymous      |    Reporter:  jonas@example.com               
 ---------------------------+------------------------------------------------
 Changes:
-* component:  changset view => search system
-* priority:  low => highest
-* owner:  jonas => anonymous
-* cc:  daniel@example.com =>
+  * component:  changset view => search system
+  * priority:  low => highest
+  * owner:  jonas => anonymous
+  * cc:  daniel@example.com =>
          daniel@example.com, jonas@example.com
-* status:  new => assigned
+  * status:  new => assigned
 
 Comment:
 I'm interested too!
@@ -142,3 +142,8 @@ Quoted printable encoding works better with languages that use one of the Latin 
 
 ----
 See also: [[TracTickets]], [[TracIni]], [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracNotification
+

@@ -27,3 +27,9 @@ The output has a div tag containing one button and one div for the hidden conten
 **Attachments**
 
 * [SimpleSpoilers.py](attachments/SimpleSpoilers/SimpleSpoilers.py) (3632 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/SimpleSpoilers
+

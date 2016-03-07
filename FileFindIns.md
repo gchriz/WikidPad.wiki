@@ -61,25 +61,25 @@ import os, os.path, fnmatch
 import pwiki.urllib_red as urllib
 import re
 
-WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1), )
+WIKIDPAD_PLUGIN = (("InsertionByKey", 1), )
 
 def describeInsertionKeys(ver, app):
     """
-    API function for "[[InsertionByKey]]" plugins
+    API function for "InsertionByKey" plugins
     Returns a sequence of tuples describing the supported
     insertion keys. Each tuple has the form (insKey, exportTypes, handlerFactory)
     where insKey is the insertion key handled, exportTypes is a sequence of
     strings describing the supported export types and handlerFactory is
     a factory function (normally a class) taking the wxApp object as
     parameter and returning a handler object fulfilling the protocol
-    for "insertion by key" (see [[EqnHandler]] as example).
+    for "insertion by key" (see EqnHandler as example).
 
     ver -- API version (can only be 1 currently)
     app -- wxApp object
     """
     return (
-            (u"filefind", ("wikidpad_language",), [[FileFindHandler]]),
-            (u"imagefind", ("wikidpad_language",), [[ImageFindHandler]]),
+            (u"filefind", ("wikidpad_language",), FileFindHandler),
+            (u"imagefind", ("wikidpad_language",), ImageFindHandler),
             )
 
     
@@ -122,11 +122,11 @@ def iif( bCondition, uTrue, uFalse ):
     """
     return ( uTrue, uFalse )[ not bCondition ]
 
-class [[FileFindHandler]]:
+class FileFindHandler:
     """
     Base class fulfilling the "insertion by key" protocol.
     """
-    def _init_(self, app):
+    def __init__(self, app):
         self.app = app
         
 
@@ -166,7 +166,7 @@ class [[FileFindHandler]]:
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
         insToken -- insertion token to create content for (see also 
-                [[PageAst]].Insertion)
+                PageAst.Insertion)
 
         An insertion token has the following member variables:
             key: insertion key (unistring)
@@ -176,7 +176,7 @@ class [[FileFindHandler]]:
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
         
-        For [[HtmlXmlExporter]] a unistring is returned with the HTML code
+        For HtmlXmlExporter a unistring is returned with the HTML code
         to insert instead of the insertion.        
         """
         if not insToken.value:
@@ -215,7 +215,7 @@ class [[FileFindHandler]]:
         """
         return ()
         
-class [[ImageFindHandler]](FileFindHandler):
+class ImageFindHandler(FileFindHandler):
     """
     This handler gets the first appendix and adds it to the file url.
     The appendix should be something like 's100x100 ' or 'r50%'
@@ -234,3 +234,9 @@ class [[ImageFindHandler]](FileFindHandler):
 
 
 ```
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/FileFindIns
+

@@ -15,7 +15,7 @@ The shell script is attached to this page. Direct link is here [[attachment:wiki
 My advice is to download the script and examine the contents to ensure it is to your liking (and no evil person has changed the script since I attached it and added malicious content). However, for the brave, you can download and execute the script in one step by opening Terminal and entering the following command on the command line: 
 
 ```
-curl 'http://trac.wikidpad2.webfactional.com/raw-attachment/wiki/[[InstallMacosx]]/wikidpad-2.2beta05-osx10.6-install-script.bash' | bash -e
+curl 'http://trac.wikidpad2.webfactional.com/raw-attachment/wiki/InstallMacosx/wikidpad-2.2beta05-osx10.6-install-script.bash' | bash -e
 ```
 
 The script has lots of potential for improvement both in terms of ease-of-use, safety (e.g. it would be better if it warned users if they were trying to apply this script on a version of OSX that it may not work on) and future update-ability. Contributions welcome. 
@@ -82,21 +82,21 @@ hdiutil attach python-2.5.1-macosx.dmg
 ```
 
 * Run the MacPython installer in the disk image. You can achieve this by either:
-  * Double-clicking on the `[[MacPython]].mpkg` file in Finder, OR
+  * Double-clicking on the `MacPython.mpkg` file in Finder, OR
   * Issuing this command in the terminal:
 
 ```
-open -a Installer.app "/Volumes/Universal [[MacPython]] 2.5.1/[[MacPython]].mpkg"
+open -a Installer.app "/Volumes/Universal MacPython 2.5.1/MacPython.mpkg"
 ```
 
-  * Follow through the normal installer procedure. If you were a stickler for proper procedure, you would also have viewed the `[[ReadMe]].txt` file in the disk image, and noted (among other things) that you must specify your boot disk as the install location for Python otherwise it won't work.
+  * Follow through the normal installer procedure. If you were a stickler for proper procedure, you would also have viewed the `ReadMe.txt` file in the disk image, and noted (among other things) that you must specify your boot disk as the install location for Python otherwise it won't work.
 
 * Unmount (eject) the disk image. This can be done by either:
   * Clicking on the "eject" icon next to the disk image in Finder, OR
   * Issue the this command in the terminal:
 
 ```
-hdiutil detach "/Volumes/Universal [[MacPython]] 2.5.1"
+hdiutil detach "/Volumes/Universal MacPython 2.5.1"
 ```
 
 * Quit the Terminal. This is required because the Python installation may change some PATH settings etc.
@@ -107,13 +107,13 @@ hdiutil detach "/Volumes/Universal [[MacPython]] 2.5.1"
 which python
 ```
 
-  * The correct response should be `/Library/Frameworks/Python.framework/Versions/Current/bin/python}}} or ```/usr/local/bin/python`.
+  * The correct response should be `/Library/Frameworks/Python.framework/Versions/Current/bin/python}}} or {{{/usr/local/bin/python`.
 
   * HOWEVER, if the response is `/usr/bin/python` then the incorrect (built in) version of python is being used and you should not proceed any further with these instructions (unless you want to risk changing OSX's built-in python system).  TRY closing the terminal application, and reopening to refresh the terminal--then repeat the above step to see if the correct response is given.
 
 * Download wxPython to the Desktop (version 2.8.7.1 unicode variant at time of writing), by issuing the following commands:
 
-{{{
+```
 cd ~/Desktop
 curl -C - -O http://internap.dl.sourceforge.net/sourceforge/wxpython/wxPython2.8-osx-unicode-2.8.7.1-universal-py2.5.dmg
 ```
@@ -125,7 +125,7 @@ hdiutil attach wxPython2.8-osx-unicode-2.8.7.1-universal-py2.5.dmg
 ```
 
 * Run the [[MacPython]] installer in the disk image. You can achieve this by either:
-  * Double-clicking on the `[[MacPython]].mpkg` file in Finder, OR
+  * Double-clicking on the `MacPython.mpkg` file in Finder, OR
   * Issuing this command in the terminal:
 
 ```
@@ -151,19 +151,19 @@ mkdir ~/bin/wikidpad
 
 ```
 cd ~/bin/wikidpad
-curl -C - -O http://www.jhorman.org/wikidPad/[[WikidPad]]-1.9beta15-src.zip
+curl -C - -O http://www.jhorman.org/wikidPad/WikidPad-1.9beta15-src.zip
 ```
 
   * Extract (unzip) the zipfile, by issuing the command:
 
 ```
-unzip [[WikidPad]]-1.9beta15-src.zip
+unzip WikidPad-1.9beta15-src.zip
 ```
 
 * At this point you should be able to test-run your wikidpad installation. Start wikidpad by issuing this command in the Terminal:
 
 ```
-python [[WikidPad]].py
+python WikidPad.py
 ```
 
 * If wikidpad does not appear on screen, then there is some problem. 
@@ -192,7 +192,7 @@ Notes:
 
 shift
 cd ~/bin/wikidpad
-/usr/local/bin/python ~/bin/wikidpad/[[WikidPad]].py "$@" &
+/usr/local/bin/python ~/bin/wikidpad/WikidPad.py "$@" &
 ```
     
     * Output: None
@@ -261,7 +261,7 @@ def isDarwin():
     """
     try:
         return os.uname()[0] == "Darwin"
-    except [[AttributeError]]:
+    except AttributeError:
         return False
 ```
 
@@ -349,27 +349,27 @@ At the time of this writing, support for Universal binaries for Python and wxPyt
  * open a terminal, cd to source code
 * check that the python that is called is really the one you just installed. This should be ok as the installer has normally taken care of changing your path. 
 ```
-iMac:~/Desktop/[[WikidPad]]-1.6rc2-src jess$ python
+iMac:~/Desktop/WikidPad-1.6rc2-src jess$ python
 Python 2.4.3 (#1, Apr  7 2006, 10:54:33) 
 [GCC 4.0.1 (Apple Computer, Inc. build 5250)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
-* there is a problem with line termination characters (CRLF vs LF), so you have apply a small patch to the sources: in 'lib/pwiki/[[PersonalWikiFrame]].py', add the following line just before the "`exec code in module._dict_`" line (located near the end of the file):
+* there is a problem with line termination characters (CRLF vs LF), so you have apply a small patch to the sources: in 'lib/pwiki/[[PersonalWikiFrame]].py', add the following line just before the "`exec code in module.__dict__`" line (located near the end of the file):
 ```
     code = code.replace('\r', '')
 ```
 
-Or change   "`exec code in module._dict_`"  with:
+Or change   "`exec code in module.__dict__`"  with:
 
 ```
-    exec code.replace('\r', '')  in module._dict_
+    exec code.replace('\r', '')  in module.__dict__
 ``` 
 
 
 * finally, simply launch 
 ```
-python [[WikidPad]].py
+python WikidPad.py
 ```
 ----
 
@@ -387,14 +387,14 @@ BUT, It works and I'd like to describe how.
   * Close any open terminal windows to ensure that from now on you'll be working with the installed python 2.4.4
   * Verify python 2.4.4 installations via
 ```
-   ~/Desktop/Downloads/[[WikidPad]]-1.7-src $ python -V
+   ~/Desktop/Downloads/WikidPad-1.7-src $ python -V
    Python 2.4.4
 ```
 
-* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `_dict_` in that file), e.g.:
+* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `__dict__` in that file), e.g.:
 ```
     code = code.replace('\r', '')
-    exec code in module._dict_
+    exec code in module.__dict__
 ```
 * The class wxPlatformInfo seems to not be part of the wxPython distribution installed above, we need to remove some dependencies, open **Configuration.py** in the same directory   
   * Modify the import at the beginning of the file, remove wxPlatformInfo
@@ -405,7 +405,7 @@ BUT, It works and I'd like to describe how.
 ```
   * Edit two defined funtions in the same source using wxPlatformInfo
 ```
-# Placed here to avoid circular dependency with [[StringOps]]
+# Placed here to avoid circular dependency with StringOps
 def isUnicode():
     """
     Return if GUI is in unicode mode
@@ -420,14 +420,14 @@ def isOSX():
 ```
 * Now you should already be able to start Wikipad (with an error message regarding icons, ignore that for now)
 ```
-~/Desktop/Downloads/[[WikidPad]]-1.7-src $ pythonw [[WikidPad]].py
+~/Desktop/Downloads/WikidPad-1.7-src $ pythonw WikidPad.py
 ```
   * Some stuff won't work like Apple-Q to quit, most stuff I tested worked fine. 
 
 * To remove the error message regarding icons (there seem to be a problem on osx assigning GIF-images to a tree widget), edit **[[PersonalWikiFrame]].py**, simply remove the error message (the nice tree-icons are missing anyway, no need to pop-up an error-message every time)
 ```
             try:
-                tree.[[AssignImageList]](cloneImageList(self.iconImageList))
+                tree.AssignImageList(cloneImageList(self.iconImageList))
             except Exception, e:
                 traceback.print_exc()
             #   self.displayErrorMessage('There was an error loading the icons '
@@ -455,14 +455,14 @@ BUT, It works and I'd like to describe how.
   * Close any open terminal windows to ensure that from now on you'll be working with the installed python 2.4.4
   * Verify python 2.4.4 installations via
 ```
-   ~/Desktop/Downloads/[[WikidPad]]-1.7-src $ python -V
+   ~/Desktop/Downloads/WikidPad-1.7-src $ python -V
    Python 2.4.4
 ```
 
-* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `_dict_` in that file), e.g.:
+* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `__dict__` in that file), e.g.:
 ```
     code = code.replace('\r', '')
-    exec code in module._dict_
+    exec code in module.__dict__
 ```
 * The class wxPlatformInfo seems to not be part of the wxPython distribution installed above, we need to remove some dependencies, open **Configuration.py** in the same directory   
   * Modify the import at the beginning of the file, remove wxPlatformInfo
@@ -473,7 +473,7 @@ BUT, It works and I'd like to describe how.
 ```
   * Edit two defined funtions in the same source using wxPlatformInfo
 ```
-# Placed here to avoid circular dependency with [[StringOps]]
+# Placed here to avoid circular dependency with StringOps
 def isUnicode():
     """
     Return if GUI is in unicode mode
@@ -488,14 +488,14 @@ def isOSX():
 ```
 * Now you should already be able to start Wikipad (with an error message regarding icons, ignore that for now)
 ```
-~/Desktop/Downloads/[[WikidPad]]-1.7-src $ pythonw [[WikidPad]].py
+~/Desktop/Downloads/WikidPad-1.7-src $ pythonw WikidPad.py
 ```
   * Some stuff won't work like Apple-Q to quit, most stuff I tested worked fine. 
 
 * To remove the error message regarding icons (there seem to be a problem on osx assigning GIF-images to a tree widget), edit **[[PersonalWikiFrame]].py**, simply remove the error message (the nice tree-icons are missing anyway, no need to pop-up an error-message every time)
 ```
             try:
-                tree.[[AssignImageList]](cloneImageList(self.iconImageList))
+                tree.AssignImageList(cloneImageList(self.iconImageList))
             except Exception, e:
                 traceback.print_exc()
             #   self.displayErrorMessage('There was an error loading the icons '
@@ -530,7 +530,7 @@ Next, install wxPython 2.6.1 from http://wxpython.org/download.php#binaries , of
 Now to launch wikidPad I needed to call it with some extra 'options'. Change to the dir where you unpacked the sources to, and then issue the following command ( I got some inspiration from the [[InstallLinux]] Page ):
 
 ```
-$ PYTHONPATH=lib pythonw2.4 [[WikidPad]].py
+$ PYTHONPATH=lib pythonw2.4 WikidPad.py
 ```
 
 The two tricks here are to lauch it telling it to use pwiki from the lib directory, otherwise it fails complaining a lack of it. And the second trick is using python2.4 rather than the system default 2.3, and of course pythonw since its a GUI app. If I run into any more trouble I might be posting back here if I find a solution ;-)
@@ -572,3 +572,9 @@ I tried to everything stated and got...
 * [wikidPad.app.zip](attachments/InstallMacosx/wikidPad.app.zip) (43011 bytes)
 * [wikidpad-2.2beta05-osx10.6-install-script.bash](attachments/InstallMacosx/wikidpad-2.2beta05-osx10.6-install-script.bash) (2302 bytes)
 * [wikidpad-2.2beta05.app.zip](attachments/InstallMacosx/wikidpad-2.2beta05.app.zip) (247636 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InstallMacosx
+

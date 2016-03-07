@@ -10,3 +10,9 @@
 You can skip the second step by entering the [[CamelCase]] name of the page in the quick-search field at the top of the page. But note that the page will effectively be "orphaned" unless you link to it from somewhere else.
 ----
 See also: [[TracWiki]], [[PageTemplates]], [[WikiFormatting]], [[TracLinks]], [[WikiDeletePage]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikiNewPage
+

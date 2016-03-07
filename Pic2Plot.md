@@ -83,7 +83,7 @@ arrow dotted from left of last ellipse to top of last box
 arc cw radius 1/2 from top of last ellipse; arrow
 box "END"
 .PE
-''';'args=-F [[HersheySans]] -f .02';'crop']
+''';'args=-F HersheySans -f .02';'crop']
 ```
 
 ### Arguments
@@ -93,7 +93,7 @@ The plugin supports passing arguments to pic2plot. The arguments appendix has to
 .PS
 arrow "ow!"
 .PE
-''';'args=-F [[HersheySans]] --bitmap-size 1000x1000']
+''';'args=-F HersheySans --bitmap-size 1000x1000']
 ```
 
 ### Crop
@@ -111,7 +111,7 @@ You can combine this with arguments:
 .PS
 arrow "ow!"
 .PE
-''';'args=-F [[HersheySans]] --bitmap-size 1000x1000';crop]
+''';'args=-F HersheySans --bitmap-size 1000x1000';crop]
 ```
 
 ### Super Formula PIC script
@@ -251,7 +251,7 @@ inactive(O);
 step();
 complete(O);
 .PE
-''';'args=-F [[HersheySans]] --bitmap-size 1000x1000';crop]
+''';'args=-F HersheySans --bitmap-size 1000x1000';crop]
 ```
 
 A more complex example from the UMLGraph manual:
@@ -300,7 +300,7 @@ connect_to_comment(D,C)
 
 message(U,G,"Exit");
 step();
-begin_frame(G,F,"[[OnExit]]");
+begin_frame(G,F,"OnExit");
 message(G,D,"shutdown()"); inactive(G); active(D);
 comment(G,C,down .2 right .2, wid 2 ht 0.25 "wait for cond. dbShutdown")
 step();
@@ -308,7 +308,7 @@ comment(D,C,right, wid 2 ht 1 \
         "all queries preceeding the" \
         "shutdown in the mailbox" \
         "are answered already." \
-        "[[DbQuery]]-Objects can" \
+        "DbQuery-Objects can" \
         "be destroyed")
 message(D,G,"done"); inactive(D); active(G);
 
@@ -327,7 +327,7 @@ complete(G);
 complete(U);
 .PE
 
-''';'args=-F [[HersheySans]] --bitmap-size 1000x1000';'crop']
+''';'args=-F HersheySans --bitmap-size 1000x1000';'crop']
 ```
 
 Have fun!
@@ -349,11 +349,11 @@ Description:
 This plugin enables you to use PIC Graphic language fragments in your pages
 which are rendered as PNG images when previewed or exported.
 
-Save this file to your [[WikidPad]]/extensions folder
+Save this file to your WikidPad/extensions folder
 
 Dependencies:
     GNU Plotutis
-    [[ImageMagick]] (only if you want the images cropped automatically)
+    ImageMagick (only if you want the images cropped automatically)
 
 Arguments:
 
@@ -377,7 +377,7 @@ Example:
     arc cw radius 1/2 from top of last ellipse; arrow
     box "END"
     .PE
-    ''';'args=-F [[HersheySans]] -f .02';'crop']
+    ''';'args=-F HersheySans -f .02';'crop']
 
 """
 import os, os.path
@@ -386,22 +386,22 @@ import time
 
 import wx
 
-from pwiki.[[TempFileSet]] import createTempFile
-from pwiki.[[StringOps]] import mbcsEnc, mbcsDec, lineendToOs
+from pwiki.TempFileSet import createTempFile
+from pwiki.StringOps import mbcsEnc, mbcsDec, lineendToOs
 
-WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1), ("Options", 1))
+WIKIDPAD_PLUGIN = (("InsertionByKey", 1), ("Options", 1))
 LOG = False
 
 def describeInsertionKeys(ver, app):
     """
-    API function for "[[InsertionByKey]]" plugins
+    API function for "InsertionByKey" plugins
     Returns a sequence of tuples describing the supported
     insertion keys. Each tuple has the form (insKey, exportTypes, handlerFactory)
     where insKey is the insertion key handled, exportTypes is a sequence of
     strings describing the supported export types and handlerFactory is
     a factory function (normally a class) taking the wxApp object as
     parameter and returning a handler object fulfilling the protocol
-    for "insertion by key" (see [[EqnHandler]] as example).
+    for "insertion by key" (see EqnHandler as example).
 
     ver -- API version (can only be 1 currently)
     app -- wxApp object
@@ -415,7 +415,7 @@ class P2PHandler:
     """
     Base class fulfilling the "insertion by key" protocol.
     """
-    def _init_(self, app):
+    def __init__(self, app):
         self.app = app
         self.extAppExe = None
         
@@ -456,7 +456,7 @@ class P2PHandler:
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
         insToken -- insertion token to create content for (see also 
-                [[PageAst]].Insertion)
+                PageAst.Insertion)
 
         An insertion token has the following member variables:
             key: insertion key (unistring)
@@ -466,7 +466,7 @@ class P2PHandler:
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
         
-        For [[HtmlXmlExporter]] a unistring is returned with the HTML code
+        For HtmlXmlExporter a unistring is returned with the HTML code
         to insert instead of the insertion.        
         """
         if not insToken.value:
@@ -590,58 +590,58 @@ def registerOptions(ver, app):
     app.addOptionsDlgPanel(Pic2plotOptionsPanel, u"  pic2plot")
 
 
-class [[Pic2plotOptionsPanel]](wx.Panel):
-    def _init_(self, parent, optionsDlg, app):
+class Pic2plotOptionsPanel(wx.Panel):
+    def __init__(self, parent, optionsDlg, app):
         """
         Called when "Options" dialog is opened to show the panel.
         Transfer here all options from the configuration file into the
         text fields, check boxes, ...
         """
-        wx.Panel._init_(self, parent)
+        wx.Panel.__init__(self, parent)
         self.app = app
         
         pt = self.app.getGlobalConfig().get("main", "plugin_pic2plot_exePath", "")
         
-        self.tfPath = wx.[[TextCtrl]](self, -1, pt)
+        self.tfPath = wx.TextCtrl(self, -1, pt)
 
-        mainsizer = wx.[[BoxSizer]](wx.VERTICAL)
+        mainsizer = wx.BoxSizer(wx.VERTICAL)
 
-        inputsizer = wx.[[BoxSizer]](wx.HORIZONTAL)
-        inputsizer.Add(wx.[[StaticText]](self, -1, _(u"Path to pic2plot:")), 0,
+        inputsizer = wx.BoxSizer(wx.HORIZONTAL)
+        inputsizer.Add(wx.StaticText(self, -1, _(u"Path to pic2plot:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer.Add(self.tfPath, 1, wx.ALL | wx.EXPAND, 5)
         mainsizer.Add(inputsizer, 0, wx.EXPAND)
         
 
         pt = self.app.getGlobalConfig().get("main", "plugin_imagemagick_dirPath", "")
-        self.ifPath = wx.[[TextCtrl]](self, -1, pt)
+        self.ifPath = wx.TextCtrl(self, -1, pt)
 
-        inputsizer = wx.[[BoxSizer]](wx.HORIZONTAL)
-        inputsizer.Add(wx.[[StaticText]](self, -1, _(u"Path to [[ImageMagick]] folder:")), 0,
+        inputsizer = wx.BoxSizer(wx.HORIZONTAL)
+        inputsizer.Add(wx.StaticText(self, -1, _(u"Path to ImageMagick folder:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer.Add(self.ifPath, 1, wx.ALL | wx.EXPAND, 5)
         mainsizer.Add(inputsizer, 0, wx.EXPAND)
 
         # add alwaysCrop checkbox
-        self.alwaysCropCB = wx.[[CheckBox]](self, -1, 'Always crop output images:')
-        self.alwaysCropCB.[[SetToolTip]](wx.[[ToolTip]](
-            "You will need [[ImageMagick]] for this"))
+        self.alwaysCropCB = wx.CheckBox(self, -1, 'Always crop output images:')
+        self.alwaysCropCB.SetToolTip(wx.ToolTip(
+            "You will need ImageMagick for this"))
         pt = self.app.getGlobalConfig().get("main",
                 "plugin_pic2plot_alwaysCrop", u"")
 
         pt = (str(pt) == "True")
-        self.alwaysCropCB.[[SetValue]](pt)
+        self.alwaysCropCB.SetValue(pt)
         mainsizer.Add(self.alwaysCropCB, 0, wx.ALL | wx.EXPAND, 5)
         self.alwaysCropCB.Bind(wx.EVT_CHECKBOX, self.clickedCB)
 
-        self.[[SetSizer]](mainsizer)
+        self.SetSizer(mainsizer)
         self.Fit()
 
     def clickedCB(self, event):
-        if not self.ifPath.[[GetValue]]():
-            wx.[[SafeShowMessage]]( "Error",
+        if not self.ifPath.GetValue():
+            wx.SafeShowMessage( "Error",
                     """
-                    You need to set the path to [[ImageMagick]] to crop images.
+                    You need to set the path to ImageMagick to crop images.
                     """)
 
     def setVisible(self, vis):
@@ -673,13 +673,13 @@ class [[Pic2plotOptionsPanel]](wx.Panel):
         all values from text fields, checkboxes, ... into the configuration
         file.
         """
-        pt = self.tfPath.[[GetValue]]()
+        pt = self.tfPath.GetValue()
         self.app.getGlobalConfig().set("main", "plugin_pic2plot_exePath", pt)
 
-        pt = self.ifPath.[[GetValue]]()
+        pt = self.ifPath.GetValue()
         self.app.getGlobalConfig().set("main", "plugin_imagemagick_dirPath", pt)
 
-        pt = self.alwaysCropCB.[[GetValue]]()
+        pt = self.alwaysCropCB.GetValue()
         self.app.getGlobalConfig().set("main",
                 "plugin_pic2plot_alwaysCrop", str(pt))
 
@@ -700,3 +700,9 @@ class [[Pic2plotOptionsPanel]](wx.Panel):
 * [sun.png](attachments/Pic2Plot/sun.png) (4138 bytes)
 * [superformula.png](attachments/Pic2Plot/superformula.png) (4444 bytes)
 * [test.png](attachments/Pic2Plot/test.png) (5603 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/Pic2Plot
+

@@ -5,11 +5,11 @@ so Frodo => [Frodo]
 ```
 
 def WWord(editor):
-	text = editor.[[GetSelectedText]]()	# Get Text that is selected from the editor
+	text = editor.GetSelectedText()	# Get Text that is selected from the editor
 	text = text.replace("'", "")	# Get rid of all the nasty apostrophes which negate the wikiword
 	text = text.title()				# Properly Capitalize, etc.
 	text = "[" + text + "]"			# Write Wiki Brackets around
-	editor.[[ReplaceSelection]](text)	# Replace the selection with our newly edited text
+	editor.ReplaceSelection(text)	# Replace the selection with our newly edited text
 
 ```
 
@@ -31,33 +31,33 @@ Added by **wizel10**:
 ```
 
 # Select a word, press CTRL-Shift-U and it will turn the wrod into a wikiWord
-# Install: Put the source below into "[[WikidPad]]/user_extensions/WWord.py"
-# and restart [[WikidPad]].
+# Install: Put the source below into "WikidPad/user_extensions/WWord.py"
+# and restart WikidPad.
 
-WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
+WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 def describeMenuItems(wiki):
     return ((WWord, "WWord\tCtrl-Shift-U", "Convert Word"),)
 
 def WWord(wiki, evt):
-	text = wiki.getActiveEditor().[[GetSelectedText]]()	# Get Text that is selected from the editor
+	text = wiki.getActiveEditor().GetSelectedText()	# Get Text that is selected from the editor
 	text = text.replace("'", "")	# Get rid of all the nasty apostrophes which negate the wikiword
 	text = text.title()				# Properly Capitalize, etc.
 	text = "[" + text + "]"			# Write Wiki Brackets around
-	wiki.getActiveEditor().[[ReplaceSelection]](text)	# Replace the selection with our newly edited text
+	wiki.getActiveEditor().ReplaceSelection(text)	# Replace the selection with our newly edited text
 
 ```
 
 Added by **jaysen** - heres an adaptation that will work with many words ("test one two" changes to "[[TestOneTwo]]")
 ```
 # Select a word, press CTRL-Shift-W and it will turn the word into a wikiWord
-# Install: Put the source below into "[[WikidPad]]/user_extensions/WWord.py"
-# and restart [[WikidPad]].
-WIKIDPAD_PLUGIN = (("[[MenuFunctions]]",1),)
+# Install: Put the source below into "WikidPad/user_extensions/WWord.py"
+# and restart WikidPad.
+WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 def describeMenuItems(wiki):
-    return ((WWord, "WWord\tCtrl-Shift-W", "Make [[WikiWord]]"),)
+    return ((WWord, "WWord\tCtrl-Shift-W", "Make WikiWord"),)
 
 def WWord(wiki, evt):
-    text = wiki.getActiveEditor().[[GetSelectedText]]() # Get Text that is selected from the editor
+    text = wiki.getActiveEditor().GetSelectedText() # Get Text that is selected from the editor
     text = text.replace("'", "")                    # Get rid of all the nasty apostrophes which negate the wikiword
     words = text.rsplit(' ')
     newtext=''
@@ -68,6 +68,12 @@ def WWord(wiki, evt):
     else:
         #text = text.title()                            # Properly Capitalize, etc.
         newtext = "[" + text + "]"                      # Write Wiki Brackets around
-    wiki.getActiveEditor().[[ReplaceSelection]](newtext)    # Replace the selection with our newly edited text
+    wiki.getActiveEditor().ReplaceSelection(newtext)    # Replace the selection with our newly edited text
 ```
+
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/MakeWikiWord
 

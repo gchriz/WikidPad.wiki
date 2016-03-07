@@ -25,3 +25,8 @@ help = disabled
 
 ----
 See also: [[TracInterfaceCustomization]], the [[TracHacks]]:[[NavAddPlugin]] (still needed for adding entries)
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracNavigation
+

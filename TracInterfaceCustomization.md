@@ -34,33 +34,35 @@ icon = site/my_icon.ico
 
 Note though that this icon is ignored by Internet Explorer, which only accepts a file named ````favicon.ico`````` at the root of the host. To make the project icon work in both IE and other browsers, you can store the icon in the document root of the host, and reference it from ``````trac.ini`````` as follows:
 
-```
+{{{
 [project]
 icon = /favicon.ico
-```
+}}}
 
-## Custom Navigation Entries
+== Custom Navigation Entries ==
 The new [mainnav] and [metanav] can now be used to customize the text and link used for the navigation items, or even to disable them (but not for adding new ones).
 
 In the following example, we rename the link to the Wiki start "Home", and hide the "Help/Guide". We also make the "View Tickets" entry link to a specific report .
-```
+{{{
 [mainnav]
 wiki.label = Home
 tickets.href = /report/24
 
 [metanav]
 help = disabled
-```
+}}}
 
-See also [[TracNavigation]] for a more detailed explanation of the mainnav and metanav terms.
+See also TracNavigation for a more detailed explanation of the mainnav and metanav terms.
 
-## Site Appearance
-Trac is using [Genshi](http://genshi.edgewall.org) as the templating engine. Documentation is yet to be written, in the meantime the following tip should work.
+== Site Appearance ==
+
+Trac is using [http://genshi.edgewall.org Genshi] as the templating engine. Documentation is yet to be written, in the meantime the following tip should work.
 
 Say you want to add a link to a custom stylesheet, and then your own
-header and footer.  Create a file `/path/to/env/templates/site.html}}} or ```/path/to/inherit/option/templates_dir/site.html`, with contents like this:
+header and footer.  Create a file {{{/path/to/env/templates/site.html}}} or {{{/path/to/inherit/option/templates_dir/site.html}}}, with contents like this:
 
-```xml
+{{{
+#!xml
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:py="http://genshi.edgewall.org/"
       py:strip="">
@@ -86,22 +88,24 @@ header and footer.  Create a file `/path/to/env/templates/site.html}}} or ```/pa
     </div>
   </body>
 </html>
-```
+}}}
 Note that this references your environment's ```htdocs/style.css```.
 
 Example snippet of adding introduction text to the new ticket form (hide when preview):
 
-```xml
+{{{
+#!xml
 <form py:match="div[@id='content' and @class='ticket']/form" py:attrs="select('@*')">
   <py:if test="req.environ['PATH_INFO'] == '/newticket' and (not 'preview' in req.args)">
     <p>Please make sure to search for existing tickets before reporting a new one!</p>
   </py:if>
   ${select('*')} 
 </form>
-```
+}}}
 
-If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file already exists, it can actually be loaded by using a workaroud - providing it contains no [[ClearSilver]] processing. In addition, as only one element can be imported, the content needs some sort of wrapper such as a ```<div>``` block or other similar parent container. The XInclude namespace must be specified to allow includes, but that can be moved to document root along with the others:
-```xml
+If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file already exists, it can actually be loaded by using a workaroud - providing it contains no ClearSilver processing. In addition, as only one element can be imported, the content needs some sort of wrapper such as a ```<div>``` block or other similar parent container. The XInclude namespace must be specified to allow includes, but that can be moved to document root along with the others:
+{{{
+#!xml
 <form py:match="div[@id='content' and @class='ticket']/form" py:attrs="select('@*')"
         xmlns:xi="http://www.w3.org/2001/XInclude">
   <py:if test="req.environ['PATH_INFO'] == '/newticket' and (not 'preview' in req.args)"> 
@@ -109,16 +113,17 @@ If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file alre
   </py:if>
   ${select('*')} 
 </form>
-```
+}}}
 
 Also note that the ```site.html``` (despite its name) can be put in a common templates directory - see the ```[inherit] templates_dir``` option. This could provide easier maintainence (and a migration path from 0.10 for larger installations) as one new global ```site.html``` file can be made to include any existing header, footer and newticket snippets.
 
-## Project List
+== Project List ==
 You can use a custom Genshi template to display the list of projects if you are using Trac with multiple projects.  
 
 The following is the basic template used by Trac to display a list of links to the projects.  For projects that could not be loaded it displays an error message. You can use this as a starting point for your own index template.
 
-```text/html
+{{{
+#!text/html
 <!DOCTYPE html
     PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
@@ -141,27 +146,27 @@ The following is the basic template used by Trac to display a list of links to t
     </ul>
   </body>
 </html>
-```
+}}}
 
 Once you've created your custom template you will need to configure the webserver to tell Trac where the template is located (pls verify ... not yet changed to 0.11):
 
-For [FastCGI](TracFastCgi):
+For [wiki:TracFastCgi FastCGI]:
 {{{
-[[FastCgiConfig]] -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects \
+FastCgiConfig -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects \
               -initial-env TRAC_ENV_INDEX_TEMPLATE=/path/to/template
-```
+}}}
 
-For [mod_python](TracModPython):
-```
-[[PythonOption]] [[TracEnvIndexTemplate]] /path/to/template
-```
+For [wiki:TracModPython mod_python]:
+{{{
+PythonOption TracEnvIndexTemplate /path/to/template
+}}}
 
-For [CGI](TracCgi):
-```
-[[SetEnv]] TRAC_ENV_INDEX_TEMPLATE /path/to/template
-```
+For [wiki:TracCgi CGI]:
+{{{
+SetEnv TRAC_ENV_INDEX_TEMPLATE /path/to/template
+}}}
 
-For [[TracStandalone]], you'll need to set up the ```TRAC_ENV_INDEX_TEMPLATE` environment variable in the shell used to launch tracd:
+For [wiki:TracStandalone], you'll need to set up the ```TRAC_ENV_INDEX_TEMPLATE` environment variable in the shell used to launch tracd:
  - Unix
    ```sh
 $ export TRAC_ENV_INDEX_TEMPLATE=/path/to/template
@@ -173,3 +178,9 @@ $ set TRAC_ENV_INDEX_TEMPLATE=/path/to/template
 
 ----
 See also [[TracGuide]], [[TracIni]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracInterfaceCustomization
+

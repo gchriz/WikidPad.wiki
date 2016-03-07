@@ -8,7 +8,7 @@ These instructions are for Apache 2; if you are still using Apache 1.3, you may 
 ## Simple configuration
 If you just installed mod_python, you may have to add a line to load the module in the Apache configuration:
 ```
-[[LoadModule]] python_module modules/mod_python.so
+LoadModule python_module modules/mod_python.so
 ```
 
  _Note: The exact path to the module depends on how the HTTPD installation is laid out._
@@ -27,48 +27,48 @@ yum install mod_python
 You can test your mod_python installation by adding the following to your httpd.conf.  You should remove this when you are done testing for security reasons. Note: mod_python.testhandler is only available in mod_python 3.2+.
 ```xml
 <Location /mpinfo>
-   [[SetHandler]] mod_python
-   [[PythonInterpreter]] main_interpreter
-   [[PythonHandler]] mod_python.testhandler
+   SetHandler mod_python
+   PythonInterpreter main_interpreter
+   PythonHandler mod_python.testhandler
 </Location>
 ```
 
 A simple setup of Trac on mod_python looks like this:
 ```xml
 <Location /projects/myproject>
-   [[SetHandler]] mod_python
-   [[PythonInterpreter]] main_interpreter
-   [[PythonHandler]] trac.web.modpython_frontend 
-   [[PythonOption]] [[TracEnv]] /var/trac/myproject
-   [[PythonOption]] [[TracUriRoot]] /projects/myproject
+   SetHandler mod_python
+   PythonInterpreter main_interpreter
+   PythonHandler trac.web.modpython_frontend 
+   PythonOption TracEnv /var/trac/myproject
+   PythonOption TracUriRoot /projects/myproject
 </Location>
 ```
 
-The option **```[[TracUriRoot]]```_' may or may not be necessary in your setup. Try your configuration without it; if the URLs produced by Trac look wrong, if Trac does not seem to recognize URLs correctly, or you get an odd "No handler matched request to..." error, add the '''```[[TracUriRoot]]```''' option.  You will notice that the ```Location``` and '_```[[TracUriRoot]]```** have the same path.
+The option **```TracUriRoot```_' may or may not be necessary in your setup. Try your configuration without it; if the URLs produced by Trac look wrong, if Trac does not seem to recognize URLs correctly, or you get an odd "No handler matched request to..." error, add the '''```TracUriRoot```''' option.  You will notice that the ```Location``` and '_```TracUriRoot```** have the same path.
 
 The options available are
 ```
     # For a single project
-    [[PythonOption]] [[TracEnv]] /var/trac/myproject
+    PythonOption TracEnv /var/trac/myproject
     # For multiple projects
-    [[PythonOption]] [[TracEnvParentDir]] /var/trac/myprojects
+    PythonOption TracEnvParentDir /var/trac/myprojects
     # For the index of multiple projects
-    [[PythonOption]] [[TracEnvIndexTemplate]] /srv/www/htdocs/trac/project_list_tepmlate.html
+    PythonOption TracEnvIndexTemplate /srv/www/htdocs/trac/project_list_tepmlate.html
     # A space delimitted list, with a "," between key and value pairs.
-    [[PythonOption]] [[TracTemplateVars]] key1,val1 key2,val2
+    PythonOption TracTemplateVars key1,val1 key2,val2
     # Useful to get the date in the wanted order
-    [[PythonOption]] [[TracLocale]] en_GB.UTF8
+    PythonOption TracLocale en_GB.UTF8
     # See description above        
-    [[PythonOption]] [[TracUriRoot]] /projects/myproject
+    PythonOption TracUriRoot /projects/myproject
 ```
 
 ### Configuring Authentication
 Creating password files and configuring authentication works similar to the process for [CGI](TracCgi#[[AddingAuthentication]]):
 ```xml
 <Location /projects/myproject/login>
-  [[AuthType]] Basic
-  [[AuthName]] "myproject"
-  [[AuthUserFile]] /var/trac/myproject/.htpasswd
+  AuthType Basic
+  AuthName "myproject"
+  AuthUserFile /var/trac/myproject/.htpasswd
   Require valid-user
 </Location>
 ```
@@ -77,25 +77,25 @@ Configuration for mod_ldap authentication in Apache is a bit tricky (httpd 2.2.x
 
 1. You need to load the following modules in Apache httpd.conf
 ```
-[[LoadModule]] ldap_module modules/mod_ldap.so
-[[LoadModule]] authnz_ldap_module modules/mod_authnz_ldap.so
+LoadModule ldap_module modules/mod_ldap.so
+LoadModule authnz_ldap_module modules/mod_authnz_ldap.so
 ```
 
 2. Your httpd.conf also needs to look something like:
 
 ```xml
 <Location /trac/>
-  [[SetHandler]] mod_python
-  [[PythonInterpreter]] main_interpreter
-  [[PythonHandler]] trac.web.modpython_frontend
-  [[PythonOption]] [[TracEnv]] /home/trac/
-  [[PythonOption]] [[TracUriRoot]] /trac/
+  SetHandler mod_python
+  PythonInterpreter main_interpreter
+  PythonHandler trac.web.modpython_frontend
+  PythonOption TracEnv /home/trac/
+  PythonOption TracUriRoot /trac/
   Order deny,allow
   Deny from all
   Allow from 192.168.11.0/24
-  [[AuthType]] Basic
-  [[AuthName]] "Trac"
-  [[AuthBasicProvider]] "ldap"
+  AuthType Basic
+  AuthName "Trac"
+  AuthBasicProvider "ldap"
   AuthLDAPURL "ldap://127.0.0.1/dc=example,dc=co,dc=ke?uid?sub?(objectClass=inetOrgPerson)"
   authzldapauthoritative Off
   require valid-user
@@ -106,17 +106,17 @@ Or the LDAP interface to a Microsoft Active Directory:
 
 ```xml
 <Location /trac/>
-  [[SetHandler]] mod_python
-  [[PythonInterpreter]] main_interpreter
-  [[PythonHandler]] trac.web.modpython_frontend
-  [[PythonOption]] [[TracEnv]] /home/trac/
-  [[PythonOption]] [[TracUriRoot]] /trac/
+  SetHandler mod_python
+  PythonInterpreter main_interpreter
+  PythonHandler trac.web.modpython_frontend
+  PythonOption TracEnv /home/trac/
+  PythonOption TracUriRoot /trac/
   Order deny,allow
   Deny from all
   Allow from 192.168.11.0/24
-  [[AuthType]] Basic
-  [[AuthName]] "Trac"
-  [[AuthBasicProvider]] "ldap"
+  AuthType Basic
+  AuthName "Trac"
+  AuthBasicProvider "ldap"
   AuthLDAPURL "ldap://adserver.company.com:3268/DC=company,DC=com?sAMAccountName?sub?(objectClass=user)"
   AuthLDAPBindDN       ldap-auth-user@company.com
   AuthLDAPBindPassword "the_password"
@@ -135,46 +135,46 @@ Note 3: The directive "require ldap-group ..."  specifies an AD group whose memb
 
 
 ### Setting the PythonPath
-If the Trac installation isn't installed in your Python path, you'll have to tell Apache where to find the Trac mod_python handler  using the ```[[PythonPath]]``` directive:
+If the Trac installation isn't installed in your Python path, you'll have to tell Apache where to find the Trac mod_python handler  using the ```PythonPath``` directive:
 ```xml
 <Location /projects/myproject>
   ...
-  [[PythonPath]] "sys.path + ['/path/to/trac']"
+  PythonPath "sys.path + ['/path/to/trac']"
   ...
 </Location>
 ```
 
-Be careful about using the PythonPath directive, and _not_ ```[[SetEnv]] PYTHONPATH```, as the latter won't work.
+Be careful about using the PythonPath directive, and _not_ ```SetEnv PYTHONPATH```, as the latter won't work.
 
 ## Setting up multiple projects
-The Trac mod_python handler supports a configuration option similar to Subversion's ```[[SvnParentPath]]```, called ```[[TracEnvParentDir]]```:
+The Trac mod_python handler supports a configuration option similar to Subversion's ```SvnParentPath```, called ```TracEnvParentDir```:
 ```xml
 <Location /projects>
-  [[SetHandler]] mod_python
-  [[PythonInterpreter]] main_interpreter
-  [[PythonHandler]] trac.web.modpython_frontend 
-  [[PythonOption]] [[TracEnvParentDir]] /var/trac
-  [[PythonOption]] [[TracUriRoot]] /projects
+  SetHandler mod_python
+  PythonInterpreter main_interpreter
+  PythonHandler trac.web.modpython_frontend 
+  PythonOption TracEnvParentDir /var/trac
+  PythonOption TracUriRoot /projects
 </Location>
 ```
 
-When you request the ```/projects``` URL, you will get a listing of all subdirectories of the directory you set as ```[[TracEnvParentDir]]``` that look like Trac environment directories. Selecting any project in the list will bring you to the corresponding Trac environment.
+When you request the ```/projects``` URL, you will get a listing of all subdirectories of the directory you set as ```TracEnvParentDir``` that look like Trac environment directories. Selecting any project in the list will bring you to the corresponding Trac environment.
 
 If you don't want to have the subdirectory listing as your projects home page you can use a
 ```xml
-<[[LocationMatch]] "/.+/">
+<LocationMatch "/.+/">
 ```
 
 This will instruct Apache to use mod_python for all locations different from root while having the possibility of placing a custom home page for root in your DocumentRoot folder.
 
-You can also use the same authentication realm for all of the projects using a ```<[[LocationMatch]]>``` directive:
+You can also use the same authentication realm for all of the projects using a ```<LocationMatch>``` directive:
 ```xml
-<[[LocationMatch]] "/projects/[^/]+/login">
-  [[AuthType]] Basic
-  [[AuthName]] "Trac"
-  [[AuthUserFile]] /var/trac/.htpasswd
+<LocationMatch "/projects/[^/]+/login">
+  AuthType Basic
+  AuthName "Trac"
+  AuthUserFile /var/trac/.htpasswd
   Require valid-user
-</[[LocationMatch]]>
+</LocationMatch>
 ```
 
 ## Virtual Host Configuration
@@ -182,37 +182,37 @@ Below is the sample configuration required to set up your trac as a virtual serv
 !http://trac.mycompany.com):
 
 ```xml
-<[[VirtualHost]] * >
-    [[DocumentRoot]] /var/www/myproject
-    [[ServerName]] trac.mycompany.com
+<VirtualHost * >
+    DocumentRoot /var/www/myproject
+    ServerName trac.mycompany.com
     <Location />
-        [[SetHandler]] mod_python
-        [[PythonInterpreter]] main_interpreter
-        [[PythonHandler]] trac.web.modpython_frontend
-        [[PythonOption]] [[TracEnv]] /var/trac/myproject
-        [[PythonOption]] [[TracUriRoot]] /
+        SetHandler mod_python
+        PythonInterpreter main_interpreter
+        PythonHandler trac.web.modpython_frontend
+        PythonOption TracEnv /var/trac/myproject
+        PythonOption TracUriRoot /
     </Location>
     <Location /login>
-        [[AuthType]] Basic
-        [[AuthName]] "[[MyCompany]] Trac Server"
-        [[AuthUserFile]] /var/trac/myproject/.htpasswd
+        AuthType Basic
+        AuthName "MyCompany Trac Server"
+        AuthUserFile /var/trac/myproject/.htpasswd
         Require valid-user
     </Location>
-</[[VirtualHost]]>
+</VirtualHost>
 ```
 
-if you have issues with login try using ```<[[LocationMatch]]>``` instead of ```<Location>```
+if you have issues with login try using ```<LocationMatch>``` instead of ```<Location>```
 
-For a virtual host that supports multiple projects replace "```[[TracEnv]]```" /var/trac/myproject with "```[[TracEnvParentDir]]```" /var/trac/
+For a virtual host that supports multiple projects replace "```TracEnv```" /var/trac/myproject with "```TracEnvParentDir```" /var/trac/
 
 Note: DocumentRoot should not point to your Trac project env. As Asmodai wrote on #trac: "suppose there's a webserer bug that allows disclosure of DocumentRoot they could then leech the entire Trac environment".
 
 ## Troubleshooting
-In general, if you get server error pages, you can either check the Apache error log, or enable the ```[[PythonDebug]]``` option:
+In general, if you get server error pages, you can either check the Apache error log, or enable the ```PythonDebug``` option:
 ```xml
 <Location /projects/myproject>
   ...
-  [[PythonDebug]] on
+  PythonDebug on
 </Location>
 ```
 
@@ -229,12 +229,12 @@ can now hit you even if everything was working fine before with Trac 0.10.
 See Graham Dumpleton's detailed [explanation and workarounds](http://www.dscpl.com.au/wiki/[[ModPython]]/Articles/[[ExpatCausingApacheCrash]]) for the issue.
 
 ### Form submission problems
-If you're experiencing problems submitting some of the forms in Trac (a common problem is that you get redirected to the start page after submission), check whether your `[[DocumentRoot]]` contains a folder or file with the same path that you mapped the mod_python handler to. For some reason, mod_python gets confused when it is mapped to a location that also matches a static resource.
+If you're experiencing problems submitting some of the forms in Trac (a common problem is that you get redirected to the start page after submission), check whether your `DocumentRoot` contains a folder or file with the same path that you mapped the mod_python handler to. For some reason, mod_python gets confused when it is mapped to a location that also matches a static resource.
 
 ### Problem with virtual host configuration
-If the <Location /> directive is used, setting the ```[[DocumentRoot]]``` may result in a _403 (Forbidden)_ error. Either remove the ```[[DocumentRoot]]``` directive, or make sure that accessing the directory it points is allowed (in a corresponding ```<Directory>``` block).
+If the <Location /> directive is used, setting the ```DocumentRoot``` may result in a _403 (Forbidden)_ error. Either remove the ```DocumentRoot``` directive, or make sure that accessing the directory it points is allowed (in a corresponding ```<Directory>``` block).
 
-Using <Location /> together with ```[[SetHandler]]``` resulted in having everything handled by mod_python, which leads to not being able download any CSS or images/icons. I used <Location /trac> ```[[SetHandler]] None``` </Location> to circumvent the problem, though I do not know if this is the most elegant solution.
+Using <Location /> together with ```SetHandler``` resulted in having everything handled by mod_python, which leads to not being able download any CSS or images/icons. I used <Location /trac> ```SetHandler None``` </Location> to circumvent the problem, though I do not know if this is the most elegant solution.
 
 ### Using .htaccess
 Although it may seem trivial to rewrite the above configuration as a directory in your document root with a ```.htaccess``` file, this does not work. Apache will append a "/" to any Trac URLs, which interferes with its correct operation.
@@ -275,7 +275,7 @@ If this is not the case, it's possible that you're using Subversion libraries th
 
 You also need a recent version of ```mod_python``` in order to avoid a runtime error (`argument number 2: a 'apr_pool_t *' is expected`) due to the default usage of multiple sub-interpreters. 3.2.8 _should_ work, though it's probably better to use the workaround described in #3371, in order to force the use of the main interpreter:
 ```
-[[PythonInterpreter]] main_interpreter
+PythonInterpreter main_interpreter
 ```
 This is anyway the recommended workaround for other well-known issues seen when using the Python bindings for Subversion within mod_python (#2611, #3455). See in particular Graham Dumpleton's comment in [comment:ticket:3455:9 #3455] explaining the issue.
 
@@ -284,7 +284,7 @@ If the formatting of the Trac pages look weird chances are that the style sheets
 ```xml
 Alias /myproject/css "/usr/share/trac/htdocs/css"
 <Location /myproject/css>
-    [[SetHandler]] None
+    SetHandler None
 </Location>
 ```
 
@@ -293,12 +293,12 @@ Note: For the above configuration to have any effect it must be put after the co
 ### HTTPS issues
 If you want to run Trac fully under https you might find that it tries to redirect to plain http. In this case just add the following line to your apache configuration:
 ```xml
-<[[VirtualHost]] * >
-    [[DocumentRoot]] /var/www/myproject
-    [[ServerName]] trac.mycompany.com
-    [[SetEnv]] HTTPS 1
+<VirtualHost * >
+    DocumentRoot /var/www/myproject
+    ServerName trac.mycompany.com
+    SetEnv HTTPS 1
     ....
-</[[VirtualHost]]>
+</VirtualHost>
 ```
 
 ### Fedora 7 Issues
@@ -312,3 +312,9 @@ Some people also have troubles when using php5 compiled with its own 3rd party l
 
 ----
 See also [[TracGuide]], [[TracInstall]], [[TracCgi]], [[TracFastCgi]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracModPython
+

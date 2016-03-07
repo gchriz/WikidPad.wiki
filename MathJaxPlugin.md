@@ -94,3 +94,9 @@ Here are a couple of different ways $$\sqrt{3x-1}+(1+x)^2$$ to have equations \(
 * [MathJaxPlugin-v1.3.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.3.zip) (4808 bytes)
 * [MathJaxPlugin-v1.4.zip](attachments/MathJaxPlugin/MathJaxPlugin-v1.4.zip) (11664 bytes)
 * [MathJaxPlugin.zip](attachments/MathJaxPlugin/MathJaxPlugin.zip) (21871 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/MathJaxPlugin
+

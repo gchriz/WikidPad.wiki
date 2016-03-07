@@ -33,7 +33,7 @@ An alternative way to serve multiple projects is to specify a parent directory i
  $ tracd -p 8080 -e /path/to
 ```
 
-To exit the server on Windows, be sure to use `CTRL-BREAK}}} -- using ```CTRL-C` will leave a Python process running in the background.
+To exit the server on Windows, be sure to use `CTRL-BREAK}}} -- using {{{CTRL-C` will leave a Python process running in the background.
 
 
 ## Using Authentication
@@ -41,7 +41,7 @@ Using tracd with Apache .htpasswd files:
 
 To create a .htpasswd file using htpasswd:
 
-{{{
+```
 sudo htpasswd -c /path/to/env/.htpasswd username
 ```
 then for additional users:
@@ -102,12 +102,12 @@ Note that you can start tracd without the --auth argument, but if you click on t
 If you don't have Apache available, you can use this simple Python script to generate your passwords:
 
 ```python
-from optparse import [[OptionParser]]
+from optparse import OptionParser
 import md5
 
 # build the options
 usage = "usage: %prog [options]"
-parser = [[OptionParser]](usage=usage)
+parser = OptionParser(usage=usage)
 parser.add_option("-u", "--username",action="store", dest="username", type = "string",
                   help="the username for whom to generate a password")
 parser.add_option("-p", "--password",action="store", dest="password", type = "string",
@@ -168,3 +168,9 @@ tracd --base-path=/some/path
 
 ----
 See also: [[TracInstall]], [[TracCgi]], [[TracModPython]], [[TracGuide]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracStandalone
+

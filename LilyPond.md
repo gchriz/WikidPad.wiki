@@ -18,7 +18,7 @@ or with some staves:
 
 ```
 [:li:'''
-\new [[PianoStaff]] <<
+\new PianoStaff <<
 \new Staff
 \relative c''{c d e}
 \new Staff 
@@ -34,3 +34,9 @@ or with some staves:
 **Attachments**
 
 * [lilypond.py](attachments/LilyPond/lilypond.py) (8419 bytes)
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/LilyPond
+

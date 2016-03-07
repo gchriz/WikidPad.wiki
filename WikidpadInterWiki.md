@@ -15,36 +15,36 @@ import os, urllib
 
 import wx
 
-WIKIDPAD_PLUGIN = (("[[InsertionByKey]]", 1),)
+WIKIDPAD_PLUGIN = (("InsertionByKey", 1),)
 
 def describeInsertionKeys(ver, app):
      """
-     API function for "[[InsertionByKey]]" plugins
+     API function for "InsertionByKey" plugins
      Returns a sequence of tuples describing the supported
      insertion keys. Each tuple has the form (insKey, exportTypes, handlerFactory)
      where insKey is the insertion key handled, exportTypes is a sequence of
      strings describing the supported export types and handlerFactory is
      a factory function (normally a class) taking the wxApp object as
      parameter and returning a handler object fulfilling the protocol
-     for "insertion by key" (see [[EqnHandler]] as example).
+     for "insertion by key" (see EqnHandler as example).
 
      This plugin uses the special export type "wikidpad_language" which is
      not a real type like HTML export, but allows to return a string
-     which conforms to [[WikidPad]] wiki syntax and is postprocessed before
+     which conforms to WikidPad wiki syntax and is postprocessed before
      exporting.
      Therefore this plugin is not bound to a specific export type.
 
      ver -- API version (can only be 1 currently)
      app -- wxApp object
      """
-     return ((u"interwiki", ("wikidpad_language",), [[InterWikiHandler]]),)
+     return ((u"interwiki", ("wikidpad_language",), InterWikiHandler),)
 
 
-class [[InterWikiHandler]]:
+class InterWikiHandler:
      """
      Class fulfilling the "insertion by key" protocol.
      """
-     def _init_(self, app):
+     def __init__(self, app):
          self.app = app
 
      def taskStart(self, exporter, exportType):
@@ -77,7 +77,7 @@ class [[InterWikiHandler]]:
          exporter -- Exporter object calling the handler
          exportType -- string describing the export type
          insToken -- insertion token to create content for (see also
-                 [[PageAst]].Insertion)
+                 PageAst.Insertion)
 
          An insertion token has the following member variables:
              key: insertion key (unistring)
@@ -87,7 +87,7 @@ class [[InterWikiHandler]]:
          Meaning and type of return value is solely defined by the type
          of the calling exporter.
 
-         For [[HtmlXmlExporter]] a unistring is returned with the HTML code
+         For HtmlXmlExporter a unistring is returned with the HTML code
          to insert instead of the insertion.
          """
          def gen_wikiPath(exporter,input):
@@ -99,10 +99,10 @@ class [[InterWikiHandler]]:
          interwiki_map={
                  'Google':"http://www.google.com/search?q=",
                  'Wikipedia':"http://en.wikipedia.org/wiki/",
-                 '[[WikipediaCategory]]':"http://en.wikipedia.org/wiki/Category:",
+                 'WikipediaCategory':"http://en.wikipedia.org/wiki/Category:",
                  'Wikibooks':"http://en.wikibooks.org/wiki/",
 
-                 '[[OtherWiki]]':gen_wikiPath(exporter,'[[OtherWiki]]')
+                 'OtherWiki':gen_wikiPath(exporter,'OtherWiki')
                  }
          for prefix,myurl in interwiki_map.iteritems():
              if insToken.value == prefix:
@@ -139,3 +139,9 @@ Wikipedia: Design_pattern_(computer_science)
 ```
 When the text above is linked to the desired target.
 Note: There is some problem with closing (right) paren - no way to keep it inside the link...
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidpadInterWiki
+

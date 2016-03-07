@@ -27,3 +27,8 @@ Some more information about wiki on the web:
 
 ----
 See also: [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracWiki
+

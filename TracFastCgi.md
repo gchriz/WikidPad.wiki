@@ -9,8 +9,8 @@ Since version 0.9, Trac supports being run through the [FastCGI](http://www.fast
 
 ## Simple Apache configuration
 There are two FastCGI modules commonly available for Apache: ```mod_fastcgi``` and
-```mod_fcgid```.  The ```[[FastCgiIpcDir]]``` and ```[[FastCgiConfig]]``` directives discussed
-below are ```mod_fastcgi``` directives; the ```[[DefaultInitEnv]]``` is a ```mod_fcgid```
+```mod_fcgid```.  The ```FastCgiIpcDir``` and ```FastCgiConfig``` directives discussed
+below are ```mod_fastcgi``` directives; the ```DefaultInitEnv``` is a ```mod_fcgid```
 directive.
 
 For ```mod_fastcgi```, add the following to an appropriate Apache configuration
@@ -19,31 +19,31 @@ file:
 # Enable fastcgi for .fcgi files
 # (If you're using a distro package for mod_fcgi, something like
 # this is probably already present)
-<[[IfModule]] mod_fastcgi.c>
-   [[AddHandler]] fastcgi-script .fcgi
-   [[FastCgiIpcDir]] /var/lib/apache2/fastcgi 
-</[[IfModule]]>
-[[LoadModule]] fastcgi_module /usr/lib/apache2/modules/mod_fastcgi.so
+<IfModule mod_fastcgi.c>
+   AddHandler fastcgi-script .fcgi
+   FastCgiIpcDir /var/lib/apache2/fastcgi 
+</IfModule>
+LoadModule fastcgi_module /usr/lib/apache2/modules/mod_fastcgi.so
 ```
-Setting ```[[FastCgiIpcDir]]``` is optional if the default is suitable. Note that the ```[[LoadModule]]``` line must be after the ```[[IfModule]]``` group.
+Setting ```FastCgiIpcDir``` is optional if the default is suitable. Note that the ```LoadModule``` line must be after the ```IfModule``` group.
 
-Configure ```[[ScriptAlias]]``` or similar options as described in [[TracCgi]], but
+Configure ```ScriptAlias``` or similar options as described in [[TracCgi]], but
 calling ```trac.fcgi``` instead of ```trac.cgi```.
 
 You can set up the ```TRAC_ENV``` as an overall default:
 ```
-[[FastCgiConfig]] -initial-env TRAC_ENV=/path/to/env/trac
+FastCgiConfig -initial-env TRAC_ENV=/path/to/env/trac
 ```
 
 Or you can serve multiple Trac projects in a directory like:
 ```
-[[FastCgiConfig]] -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects
+FastCgiConfig -initial-env TRAC_ENV_PARENT_DIR=/parent/dir/of/projects
 ```
 
 But neither of these will work for ```mod_fcgid```.  A similar but partial
 solution for ```mod_fcgid``` is:
 ```
-[[DefaultInitEnv]] TRAC_ENV /path/to/env/trac/
+DefaultInitEnv TRAC_ENV /path/to/env/trac/
 ```
 But this cannot be used in ```Directory``` or ```Location``` context, which makes it
 difficult to support multiple projects.
@@ -62,12 +62,12 @@ os.environ['TRAC_ENV_PARENT_DIR'] = "/path/to/project/parent/dir"
 ```
 
 Using this method, different projects can be supported by using different
-```.fcgi``` scripts with different ```[[ScriptAliases]]```, copying and appropriately
+```.fcgi``` scripts with different ```ScriptAliases```, copying and appropriately
 renaming ```trac.fcgi``` and adding the above code to create each such script.
 
 See [this fcgid example config](https://coderanger.net/~coderanger/httpd/fcgi_example.conf) which uses a ScriptAlias directive with trac.fcgi with a trailing / like this:
 ```
-[[ScriptAlias]] / /srv/tracsite/cgi-bin/trac.fcgi/
+ScriptAlias / /srv/tracsite/cgi-bin/trac.fcgi/
 ```
 
 ## Simple Cherokee Configuration
@@ -271,7 +271,7 @@ http://yourdomain.com/trac/
 3) Go “[[TracVhost]] → External Apps” tab and create a new “External Application”.
 
 ```
-Name: [[MyTrac]]FCGI	
+Name: MyTracFCGI	
 Address: uds://tmp/lshttpd/mytracfcgi.sock
 Max Connections: 10
 Environment: TRAC_ENV=/fullpathto/mytracproject/ <--- path to root folder of trac project
@@ -290,7 +290,7 @@ Instances: 10
 
 ```
 DB Type: Password File
-Realm Name: [[MyTracUser]]DB               <--- any name you wish and referenced later
+Realm Name: MyTracUserDB               <--- any name you wish and referenced later
 User DB Location: /fullpathto/htpasswd <--- path to your htpasswd file
 ```
 
@@ -300,8 +300,8 @@ If you don’t have a htpasswd file or don’t know how to create the entries wi
 
 ```
 URI: /trac/                              <--- URI path to bind to python fcgi app we created	
-Fast CGI App: [VHost Level] [[MyTract]]FCGI  <--- select the trac fcgi extapp we just created
-Realm: [[TracUser]]DB                        <--- only if (4) is set. select realm created in (4)
+Fast CGI App: [VHost Level] MyTractFCGI  <--- select the trac fcgi extapp we just created
+Realm: TracUserDB                        <--- only if (4) is set. select realm created in (4)
 ```
 
 6) Modify /fullpathto/mytracproject/conf/trac.ini
@@ -321,3 +321,8 @@ http://yourdomain.com/trac/
 
 ----
 See also [[TracCgi]], [[TracModPython]], [[TracInstall]], [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracFastCgi
+

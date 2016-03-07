@@ -12,3 +12,9 @@ Please mention the following information:
 
 * Which operating system are you using? Often it is also helpful (especially for Windows) if you mention the native language of the OS.
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/ReportBugs
+

@@ -15,7 +15,7 @@ Simply use the name of the other Trac environment as a prefix,
 followed by a colon, ending with the resource located in the other environment.
 
 ```
-<target_environment>:<[[TracLinks]]>
+<target_environment>:<TracLinks>
 ```
 
 The other resource is specified using a regular [[TracLinks]], of any flavor.
@@ -66,9 +66,9 @@ a _compatibility_ mode:
 
 Now, given the above configuration, one could create the following links:
 * to this [[InterTrac]] page:
- * ```trac:wiki:[[InterTrac]]``` trac:wiki:[[InterTrac]]
- * ```t:wiki:[[InterTrac]]``` t:wiki:[[InterTrac]]
- * Keys are case insensitive: ```T:wiki:[[InterTrac]]``` T:wiki:[[InterTrac]]
+ * ```trac:wiki:InterTrac``` trac:wiki:[[InterTrac]]
+ * ```t:wiki:InterTrac``` t:wiki:[[InterTrac]]
+ * Keys are case insensitive: ```T:wiki:InterTrac``` T:wiki:[[InterTrac]]
 * to the ticket #234:
  * ```trac:ticket:234``` trac:ticket:234
  * ```trac:#234``` trac:#234 
@@ -89,3 +89,9 @@ we rely on the [[TracSearch]]#quickjump facility of the remote Trac.
 
 ----
 See also: [[TracLinks]], [[InterWiki]]
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/InterTrac
+

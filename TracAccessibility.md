@@ -21,3 +21,8 @@ _Note that when using Firefox 2.0 on Windows, you need to hit ```<Shift> + <Alt>
 
 ----
 See also: [[TracGuide]]
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracAccessibility
+

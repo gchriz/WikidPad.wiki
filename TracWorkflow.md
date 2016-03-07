@@ -83,7 +83,7 @@ While creating or modifying a ticket workfow, ```contrib/workflow/workflow_parse
 This can be done as follows (your install path may be different).
 ```
 cd /var/local/trac_devel/contrib/workflow/
-sudo ./showworkflow /srv/trac/[[PlannerSuite]]/conf/trac.ini
+sudo ./showworkflow /srv/trac/PlannerSuite/conf/trac.ini
 ```
 And then open up the resulting ```trac.pdf``` file created by the script (it will be in the same directory as the ```trac.ini``` file).
 
@@ -147,3 +147,9 @@ This is either duplicating the existing ```set_owner``` operation, or needs to b
 
 * Actions should be selectable based on the ticket type (different Workflows for different tickets)
 This is becoming a frequent request, with clear usecases.  The closest the current implementation will allow is to have a plugin provide a ```triage``` action that sets the next state based on the ticket type, so a ```new``` ticket would move to ```new_task```, ```new_defect```, etc., and the workflow graph would separate at that point.
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/TracWorkflow
+

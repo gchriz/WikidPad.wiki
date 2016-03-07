@@ -18,3 +18,9 @@
 * [Wiki on Wikipedia](http://en.wikipedia.org/wiki/[[WikiWiki]])
 * [C2 where the wiki got started](http://c2.com/cgi/wiki)
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/WikidPadDocs
+

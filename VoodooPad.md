@@ -6,3 +6,9 @@ The more you put into it, the better it gets.
 
 http://www.flyingmeat.com/voodoopad/
 
+
+
+
+
+**Source:** http://trac.wikidpad2.webfactional.com/wiki/VoodooPad
+
