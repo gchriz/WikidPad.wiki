@@ -1,9 +1,11 @@
 # The Trac User and Administration Guide
+
 [[TracGuideToc]]
 
 The [[TracGuide]] is meant to serve as a starting point for all documentation regarding Trac usage and development. The guide is a free document, a collaborative effort, and a part of the [Trac Project](http://trac.edgewall.org) itself.
 
 ## Table of Contents
+
 Currently available documentation:
 * [[TracGuide]] (This page)  -- Documentation starting point.
 * **Administrator Guide**
@@ -11,7 +13,8 @@ Currently available documentation:
  * [[TracUpgrade]] -- How to upgrade existing installations.
  * [[TracAdmin]] -- Administering a Trac project.
  * [[TracImport]] -- Importing tickets from other bug databases.
- * [[TracIni]] -- Trac configuration file reference. 
+ * [[TracIni]] -- Trac configuration file reference.
+
  * [[TracPermissions]] -- Access control and permissions.
  * [[TracInterfaceCustomization]] -- Customizing the Trac interface.
  * [[TracPlugins]] -- Installing and managing Trac extensions.
@@ -34,6 +37,7 @@ Currently available documentation:
 * [Trac FAQ](http://trac.edgewall.org/wiki/TracFaq) - A collection of Frequently Asked Questions (on the project website).
 
 ## Support and Other Sources of Information
+
 If you are looking for a good place to ask a question about Trac, look no further than the [MailingList](http://trac.edgewall.org/wiki/MailingList). It provides a friendly environment to discuss openly among Trac users and developers.
 
 See also the [[TracSupport]] page for more information resources.

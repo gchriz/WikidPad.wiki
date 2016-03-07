@@ -1,20 +1,27 @@
 # How to create a new wiki language (since 2.0)?
-In installation directory copy file "extensions\wikidPadParser\WikidPadParser.py" to directory "user_extensions" (not "user_extensions\wikidPadParser"!). If the directory doesn't exist, create it as sibling of "extensions". 
 
-Rename the file "WikidPadParser.py" in "user_extensions" to something else. 
+In installation directory copy file "extensions\wikidPadParser\WikidPadParser.py" to directory "user_extensions" (not "user_extensions\wikidPadParser"!). If the directory doesn't exist, create it as sibling of "extensions".
 
-In the file, find (about line 1927): 
+
+Rename the file "WikidPadParser.py" in "user_extensions" to something else.
+
+
+In the file, find (about line 1927):
+
 
 ```
     return (("wikidpad_default_2_0", u"WikidPad default 2.0", parserFactory,
              True, languageHelperFactory, True),)
 ```
 
-and change the strings "wikidpad_default_2_0" and u"WikidPad default 2.0" to something else (the internal and human readable name of your modified wiki language). 
+and change the strings "wikidpad_default_2_0" and u"WikidPad default 2.0" to something else (the internal and human readable name of your modified wiki language).
 
-You can now modify the file further to change the language. 
 
-In WikidPad choose for your wiki(s) your new language in options dialog, page "Current Wiki". 
+You can now modify the file further to change the language.
+
+
+In WikidPad choose for your wiki(s) your new language in options dialog, page "Current Wiki".
+
 
 **Remarks**
 

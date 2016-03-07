@@ -1,4 +1,5 @@
 # Trac Logging
+
 [[TracGuideToc]]
 
 Trac supports logging of system messages using the standard [logging module](http://docs.python.org/lib/module-logging.html) that comes with Python.
@@ -6,24 +7,29 @@ Trac supports logging of system messages using the standard [logging module](htt
 Logging is configured in the ```[logging]``` section in [trac.ini](TracIni#logging-section).
 
 ## Supported Logging Methods
+
 The log method is set using the ```log_type``` option in [trac.ini](TracIni#logging-section), which takes any of the following values:
 
  _'none_:: Suppress all log messages.
-**file**:: Log messages to a file, specified with the ```log_file``` option in [trac.ini](TracIni#logging-section). 
+**file**:: Log messages to a file, specified with the ```log_file``` option in [trac.ini](TracIni#logging-section).
+
 **stderr**:: Output all log entries to console ([tracd](TracStandalone) only).
 **syslog**:: (UNIX) Send all log messages to the local syslogd via named pipe ```/dev/log```. By default, syslog will write them to the file /var/log/messages.
 **eventlog**:: (Windows) Use the system's NT Event Log for Trac logging.
 
 ## Log Levels
+
 The verbosity level of logged messages can be set using the ```log_level``` option in [trac.ini](TracIni#logging-section). The log level defines the minimum level of urgency required for a message to be logged, and those levels are:
 
 **CRITICAL**:: Log only the most critical (typically fatal) errors.
-**ERROR**:: Log failures, bugs and errors. 
+**ERROR**:: Log failures, bugs and errors.
+
 **WARN**:: Log warnings, non-interrupting events.
 **INFO**:: Diagnostic information, log information about all processing.
 **DEBUG**:: Trace messages, profiling, etc.
 
 ## Log Format
+
 Starting with Trac 0.10.4 (see #2844), it is possible to set the output format for log entries. This can be done through the ```log_format``` option in [trac.ini](TracIni#logging-section). The format is a string which can contain any of the [Python logging Formatter variables](http://docs.python.org/lib/node422.html). Additonally, the following Trac-specific variables can be used:
 **$(basename)s**:: The last path component of the current environment.
 **$(path)s**:: The absolute path for the current environment.
@@ -42,7 +48,7 @@ log_format = Trac[$(basename)s:$(module)s] $(levelname)s: $(message)s
 ```
 
 ----
-See also: [[TracIni]], [[TracGuide]], [[TracEnvironment]]
+See also: TracIni, TracGuide, [[TracEnvironment]]
 
 
 

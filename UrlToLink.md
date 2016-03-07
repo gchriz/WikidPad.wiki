@@ -25,10 +25,12 @@ See here: [[HowToInstallGlobalScripts]]
 #
 # Example
 #
-# dragged url: 
+# dragged url:
+
 # rel://Workdir/url%2Bdragged%20to%20the%20editor.txt
 #
-# generated link: 
+# generated link:
+
 # [rel://Workdir/url%2Bdragged%20to%20the%20editor.txt |url+dragged to the editor]
 #
 # Use:
@@ -38,7 +40,8 @@ See here: [[HowToInstallGlobalScripts]]
 from urllib import unquote_plus
 import re
 
-SelectedText = editor.GetSelectedText()	
+SelectedText = editor.GetSelectedText()
+
 
 #Trim spaces
 SelectedText = SelectedText.strip()
@@ -52,7 +55,8 @@ names = ""
 
 for url in urls:
 	names = names + re.sub(r'^[A-Za-z0-9/!#$%\'().-_]*\/', "", url) + " "
-	
+
+
 #remove trailing space and convert the string into a list
 names = names.rstrip()
 names = names.rsplit(' ')
@@ -63,18 +67,21 @@ links = ""
 for id in range(len(names)):
 	names[id] = unquote_plus(names[id])  # decode file name
 	names[id] = re.sub(r'_', " ", names[id]) # replace underscores (_) with spaces
-	
+
+
 	#If file name has an extension, remove it
 	match = re.search(r'\.[A-Za-z0-9]*$', names[id])
 	if match:
 		names[id] = re.sub(r'\.[A-Za-z0-9]*$', "", names[id])
-	
+
+
 	names[id] = names[id] + "]\n" # add new line (\n) so links will be each on its own line
 
 #Format the url part of the link
 for id in range(len(urls)):
 	urls[id] = "[" + urls[id] + " |"
-	
+
+
 	#Join urls + names according to link syntax: [url |name]
 	links = links + urls[id] + names[id]
 

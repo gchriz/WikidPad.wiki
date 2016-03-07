@@ -1,4 +1,5 @@
 # Insert Symbols version Two for Wikidpad
+
 _by alessandro orsi, version 1.1 - license GPL_
 
 
@@ -17,7 +18,8 @@ The symbols window can be moved and resized. Wikidpad will remember its size and
 
 
 ## Options
-The InsertSymbols2 plugin options are accessed by opening Wikidpad Options dialog and selecting _Insert Symbols'' under ''Plugins options_.
+
+The InsertSymbols2 plugin options are accessed by opening Wikidpad Options dialog and selecting _Insert Symbols_ under _Plugins options_.
 
 In the first field you can add or delete symbols from the the list of symbols. Separate each symbol with a comma, don't worry about the number of spaces between symbols or if there is a space at all. Next time you open the Options dialogue the symbols list will be displayed with each symbol followed by a comma and one space.
 
@@ -33,9 +35,10 @@ If you want the symbols window to close only when closing the window or pressing
 
 
 ## Keyboard navigation and shortcuts
+
 _Ctrl-Alt-I _ will open the window with the list of symbols or switch the focus to it when it's pinned
 
-_Up'' and ''Down arrows_ will move through the symbols
+_Up_ and _Down arrows_ will move through the symbols
 
 _Enter_ will insert the currently selected symbol in Wikidpad's editor
 
@@ -43,7 +46,7 @@ _Esc_ will close the window without inserting any symbol
 
 
 
-**Note:** to define a different shortcut for opening the symbols window create, if it doesn't exist already, the file _KeyBindings.py'' in your ''user_extensions_ folder and add the line:
+**Note:** to define a different shortcut for opening the symbols window create, if it doesn't exist already, the file _KeyBindings.py_ in your _user_extensions_ folder and add the line:
 
 InsertSymbols="Alt-I"  **<--** substitute Alt-I with the shortcut you want to assign to Insert Symbols
 
@@ -51,6 +54,7 @@ InsertSymbols="Alt-I"  **<--** substitute Alt-I with the shortcut you want to as
 
 
 ## Installing and upgrading
+
 If you are installing the plugin for the first time, copy the file InsertSymbols2.py to the _user_extensions_ folder and restart Wikidpad.
 
 If you are upgrading from version 1.0 and above:
@@ -62,23 +66,26 @@ If you are upgrading from version 1.0 and above:
 If you are upgrading from pre-1.0 versions:
 
 * make a copy of your custumized list of symbols
-* in the _user_extensions'' folder delete: ''InsertSymbols.py'', ''InsertSymbols.pyc'', ''InsertSymbols.cfg'', ''InsertSymbols.dat_
-* copy the file _InsertSymbols2.py to'' the ''user_extensions_ folder
+* in the _user_extensions_ folder delete: _InsertSymbols.py_, _InsertSymbols.pyc_, _InsertSymbols.cfg_, _InsertSymbols.dat_
+* copy the file _InsertSymbols2.py to_ the _user_extensions_ folder
 * restart Wikidpad
 
 
 
 ## Known bugs
+
 On Linux, after inserting a symbol when the symbols window is pinned or is kept open with a modifier key, the focus won't switch to the editor but will stay on the symbols window.
 
 
 
 ## Changelog
+
 **v1.1** - 12 Mar 2011
 
 Added: option to make the symbols window stay temporary open while pressing a modifier key
 
-Added: option to make the symbols window stay always open (pinned) 
+Added: option to make the symbols window stay always open (pinned)
+
 
 Fixed: added a space after each comma in the symbols list of the Options dialogue  to improve readability
 

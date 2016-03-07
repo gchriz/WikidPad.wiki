@@ -1,4 +1,4 @@
-** [TitleIndex Index by Title] _' | '_ Index by Date **
+** [TitleIndex Index by Title] ** | ** Index by Date **
 
 [[RecentChanges]]
 

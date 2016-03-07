@@ -1,4 +1,5 @@
 # Introduction
+
 [[PrettyCode]] is syntax highlighting plugin, which enables using Wikidpad as a well-organized code-snippets repository.
 This plugin was made by user sweinst2000. Unfortunately it was only referenced in the Yahoo mail group, so it was not easy to find information on that plugin.
 
@@ -7,6 +8,7 @@ Almost all information in this page is copied from  mailing-list messages from 2
 The plugin works best with external preview (IE). It also works with internal preview, but background colors will not be available.
 
 # Installation before WikidPad 2.3beta08
+
 * Download the plugin file prettyCode.py from [http://tech.groups.yahoo.com/group/wikidPad/files/plugins]
    * place it in the "user_extensions" directory of your Wikidpad installation
 * get the latest egg for pygments at [http://pypi.python.org/pypi/Pygments]
@@ -20,10 +22,13 @@ The plugin works best with external preview (IE). It also works with internal pr
 Note: I had to move the commands.py also into the "lib" directory.
 
 # Installation since WikidPad 2.3beta08
+
 Download [https://dl.dropboxusercontent.com/u/64131974/WikidPad/PrettyCode20140327.zip] and place it in the "user_extensions" directory of your Wikidpad installation (you may have to create this folder). If you have problems with this variant of the plugin, use mailing list [http://groups.yahoo.com/group/wikidPad/] or contact [mailto:mbutscher@gmx.de].
 
 # Usage
-* wiki syntax: 
+
+* wiki syntax:
+
 ```
 [:pc:///
 .....code.....

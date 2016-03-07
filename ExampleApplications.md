@@ -1,5 +1,5 @@
 * **Wikidpad can be used to make a book of poems or songs.**
- * The Titles of the songs can be [[WikiWords]].
+ * The Titles of the songs can be WikiWords.
  * Artists can be linked to their songs.
 
 * **Wikidpad can be used to rapidly develop a story outline.**
@@ -19,7 +19,7 @@
  * Business Analyst or Architect can maintain control over the accepted definition of the concepts.
 
 * **Wikidpad can be used for deconstructing undocumented source code for maintenance purpose.**
- * Various classes, or file names can become [[WikiWords]].
+ * Various classes, or file names can become WikiWords.
  * Reading code and capturing the understanding on each of these pages allows to create a full picture of cross linked artifacts without making changes to existing code.
 
 

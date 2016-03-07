@@ -1,10 +1,13 @@
 # Using HTML in Wiki Text
+
 Trac supports inserting HTML into any wiki context, accomplished using the HTML [WikiProcessor](WikiProcessors).
 
 HTML support is built-in, and does not require installing any additional packages.
 
 ## How to Use HTML
-To inform the wiki engine that a block of text should be treated as HTML, use the _html_ processor. 
+
+To inform the wiki engine that a block of text should be treated as HTML, use the _html_ processor.
+
 
 This example should explain:
 ```html
@@ -19,7 +22,8 @@ Results in:
 <h1 style="text-align: right; color: blue">HTML Test</h1>
 ```
 
-Note that Trac sanitizes your HTML code before displaying it. That means that if you try to use potentially dangerous constructs such as Javascript event handlers, those will be removed from the output. 
+Note that Trac sanitizes your HTML code before displaying it. That means that if you try to use potentially dangerous constructs such as Javascript event handlers, those will be removed from the output.
+
 
 Since 0.11, the filtering is done by Genshi, and as such, the produced out will be a well-formed fragment of HTML. In other words, this mean that you can no longer use two HTML blocks, one for opening a <div>, the second for closing it, in order to wrap arbitrary wiki text.
 To achieve this, you need now to use the _div_ Wiki processor:
@@ -43,11 +47,12 @@ Results in:
 
 
 ## More Information
+
 * http://www.w3.org/ -- World Wide Web Consortium
 * http://www.w3.org/MarkUp/ -- HTML Markup Home Page
 
 ----
-See also:  [[WikiProcessors]], [[WikiFormatting]], [[WikiRestructuredText]]
+See also:  WikiProcessors, WikiFormatting, WikiRestructuredText
 
 
 

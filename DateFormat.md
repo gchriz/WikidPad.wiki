@@ -1,4 +1,4 @@
-**[[DateFormat]]**
+**DateFormat**
 
 I use following date format to automatically log my entries.
 
@@ -10,7 +10,8 @@ I use following date format to automatically log my entries.
 
 I just use Ctrl-Alt-D shortcut each time I want to add an entry that must be time stamped.
 
-Result is like this (with a french os): 
+Result is like this (with a french os):
+
 
 ```
 [log:w49_11_decembre_2005]_16:46:24_
@@ -20,6 +21,7 @@ All my stamped entries are logged into Views/Log/...
 
 You can change your default Date Format by going to the Editor menu in [[WikidPad]] and choosing "Set Date Format" from the drop down.
 ## Another Approach
+
 The format above gives a very flat tree structure, as shown below left. All date stamps are lumped together under Log. You can create a deeper tree, as shown below right, by adding periods (".") to the date format. This gives year groupings under Log, and month groupings for each year.
 ```
 Flat Tree               Deep Tree

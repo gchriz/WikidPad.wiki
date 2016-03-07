@@ -24,7 +24,8 @@ class SourceView(wx.TextCtrl):
 
         self.visible = False
         self.outOfSync = True
-        
+       
+
         self.SetFont(wx.Font(10, wx.FONTFAMILY_MODERN, wx.FONTSTYLE_NORMAL,
                 wx.FONTWEIGHT_NORMAL))
 
@@ -43,7 +44,8 @@ class SourceView(wx.TextCtrl):
                 return
 
             pageAst = docPage.getLivePageAst()
-            
+           
+
             self.SetValue(pageAst.pprint())
 
         self.visible = vis
@@ -57,7 +59,8 @@ def showPageAstSource(wiki, evt):
     rc = presenter.getSubControl("pageAst source")
     if rc is None:
         rc = SourceView(presenter, presenter, -1)
-        
+       
+
         presenter.setSubControl("pageAst source", rc)
 
     presenter.switchSubControl("pageAst source")

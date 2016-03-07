@@ -2,8 +2,10 @@
 import os, urllib
 import wx
 
-''' 
-A Insertion plugin for WikidPad to count the words on the page 
+'''
+
+A Insertion plugin for WikidPad to count the words on the page
+
 
 Written by Eric Tolman (tolmaneric@gmail.com)
 '''
@@ -12,10 +14,12 @@ WIKIDPAD_PLUGIN = (("InsertionByKey", 1),)
 def describeInsertionKeys(ver, app):
 	"""
 	Adds a word count insertion.
-	
+
+
 	Examples
 	[:wordcount:]			Outputs the word count
-	
+
+
 	"""
 	return ((u"wordcount", ("wikidpad_language",), WordCountHandler),)
 

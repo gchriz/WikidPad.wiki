@@ -2,6 +2,7 @@ This insertion plugin adds links to files or images found in a specific director
 
 
 ## Filefind insertion
+
 The filefind insertion tag has the following form
 ```
 [:filefind:"PATTERN PATH";OPTION]
@@ -16,7 +17,8 @@ The path can be relative to the wiki folder or an absolute path.
 * -d : Show only links to directories
 * -f : Show only links to files
 * -s : recurse subdirs
-* -re : use full regular expression 
+* -re : use full regular expression
+
 
 **Examples**
 List all files with index.html as last part of the name in a specific folder and subfolders:
@@ -30,6 +32,7 @@ List all files ending in pdf or doc in a specific folder and subfolders:
 
 
 ## Imagefind insertion
+
 The imagefind insertion tag has the following form
 ```
 [:imagefind:"PATTERN DIRECTORY";RESIZE;OPTION]
@@ -40,14 +43,15 @@ The imagefind insertion tag has the following form
 
 **Options**
 * -s : recurse subdirs
-* -re : use full rexexp 
+* -re : use full rexexp
+
 
 **Examples**
 Show all jpg images ending with the number 7 in a specific folder and subfolders and resize to 20%:
 ```
 [:imagefind: "7\.jpg C:\Pictures";r20%;-re;-s]
 ```
-Save the code below to a file called [[FileFindIns]].py in your user_extensions directory in the wikidpad program directory.
+Save the code below to a file called FileFindIns.py in your user_extensions directory in the wikidpad program directory.
 
 
 Forum thread about this: http://tech.groups.yahoo.com/group/wikidPad/message/4666
@@ -82,14 +86,16 @@ def describeInsertionKeys(ver, app):
             (u"imagefind", ("wikidpad_language",), ImageFindHandler),
             )
 
-    
+   
+
 def locate(pattern, root=os.curdir, incl_subdirs=False, fullre=False, showOnlyFiles=False, showOnlyDirs=False):
     """
     Locate all files matching supplied filename pattern in and below
     supplied root directory.
     """
     result = []
-    def match(f, ptn, fullre): 
+    def match(f, ptn, fullre):
+
         if fullre:
             test = re.compile(ptn, re.IGNORECASE)
             return filter(test.search, f)
@@ -104,7 +110,8 @@ def locate(pattern, root=os.curdir, incl_subdirs=False, fullre=False, showOnlyFi
             if os.path.isdir(fileName):
                 files.append(fileName)
         else: files.append(fileName)
-        
+       
+
     if incl_subdirs:
         for path, dirs, files in os.walk(os.path.abspath(root)):
             for filename in match(files, pattern, fullre):
@@ -128,7 +135,8 @@ class FileFindHandler:
     """
     def __init__(self, app):
         self.app = app
-        
+       
+
 
     def taskStart(self, exporter, exportType):
         """
@@ -138,12 +146,15 @@ class FileFindHandler:
         preview or a single page or a set of pages for export.
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        
-        Calls to createContent() will only happen after a 
+       
+
+        Calls to createContent() will only happen after a
+
         call to taskStart() and before the call to taskEnd()
         """
         pass
-        
+       
+
     def taskEnd(self):
         """
         Called after export task ended and after the last call to
@@ -165,7 +176,8 @@ class FileFindHandler:
 
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        insToken -- insertion token to create content for (see also 
+        insToken -- insertion token to create content for (see also
+
                 PageAst.Insertion)
 
         An insertion token has the following member variables:
@@ -175,9 +187,11 @@ class FileFindHandler:
 
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
-        
+       
+
         For HtmlXmlExporter a unistring is returned with the HTML code
-        to insert instead of the insertion.        
+        to insert instead of the insertion.       
+
         """
         if not insToken.value:
             # Nothing in, nothing out
@@ -192,7 +206,8 @@ class FileFindHandler:
         showOnlyFiles = "-f" in insToken.appendices
         traverseSubdirs  = "-s" in insToken.appendices
         fullRegEx = "-re" in insToken.appendices
-        
+       
+
         # the firstitem is the filepattern
         pattern = values[0]
         # the second item is the path (optional)
@@ -206,15 +221,18 @@ class FileFindHandler:
         files = locate(pattern, path, traverseSubdirs, fullRegEx, showOnlyFiles, showOnlyDirs)
         files.sort()
         return self.createResult(path, pattern, files, insToken)
-        
-        
+       
+
+       
+
     def getExtraFeatures(self):
         """
         Returns a list of bytestrings describing additional features supported
         by the plugin. Currently not specified further.
         """
         return ()
-        
+       
+
 class ImageFindHandler(FileFindHandler):
     """
     This handler gets the first appendix and adds it to the file url.

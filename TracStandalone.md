@@ -1,22 +1,26 @@
 # Tracd
+
 Tracd is a lightweight standalone Trac web server. In most cases it's easier to setup and runs faster than the [CGI script](TracCgi).
 
 ## Pros
+
 * Fewer dependencies: You don't need to install apache or any other web-server.
 * Fast: Should be almost as fast as the [mod_python](TracModPython) version (and much faster than the [CGI](TracCgi)).
 * Automatic reloading: For development, Tracd can be used in _auto_reload_ mode, which will automatically restart the server whenever you make a change to the code (in Trac itself or in a plugin).
 
 ## Cons
+
 * Fewer features: Tracd implements a very simple web-server and is not as configurable or as scalable as Apache HTTPD.
 * No native HTTPS support: [sslwrap](http://www.rickk.com/sslwrap/) can be used instead,
    or [stunnel -- a tutorial on how to use stunnel with tracd](http://trac.edgewall.org/wiki/STunnelTracd) or Apache with mod_proxy.
 
 ## Usage examples
+
 A single project on port 8080. (http://localhost:8080/)
 ```
  $ tracd -p 8080 /path/to/project
 ```
-Stricly speaking this will make your Trac accessible to everybody from your network rather than _localhost only''. To truly limit it use ''--hostname_ option.
+Stricly speaking this will make your Trac accessible to everybody from your network rather than _localhost only_. To truly limit it use _--hostname_ option.
 ```
  $ tracd --hostname=localhost -p 8080 /path/to/project
 ```
@@ -37,6 +41,7 @@ To exit the server on Windows, be sure to use `CTRL-BREAK}}} -- using {{{CTRL-C`
 
 
 ## Using Authentication
+
 Using tracd with Apache .htpasswd files:
 
 To create a .htpasswd file using htpasswd:
@@ -94,11 +99,13 @@ for the project name:
 ```
 
 ## How to set up an htdigest password file
+
 If you have Apache available, you can use the htdigest command to generate the password file. Type 'htdigest' to get some usage instructions, or read [this page](http://httpd.apache.org/docs/2.0/programs/htdigest.html) from the Apache manual to get precise instructions.  You'll be prompted for a password to enter for each user that you create.  For the name of the password file, you can use whatever you like, but if you use something like ```users.htdigest``` it will remind you what the file contains. As a suggestion, put it in your <projectname>/conf folder along with the [TracIni trac.ini] file.
 
 Note that you can start tracd without the --auth argument, but if you click on the _Login_ link you will get an error.
 
 ## Generating Passwords Without Apache
+
 If you don't have Apache available, you can use this simple Python script to generate your passwords:
 
 ```python
@@ -117,7 +124,8 @@ parser.add_option("-p", "--password",action="store", dest="password", type = "st
 # check options
 if (options.username is None) or (options.password is None):
    parser.error("You must supply both the username and password")
-   
+  
+
 # Generate the string to enter into the htdigest file
 realm = 'trac'
 kd = lambda x: md5.md5(':'.join(x)).hexdigest()
@@ -140,34 +148,45 @@ echo -e "${user}:trac:${password}\c" | md5sum - >>to-file
 and manually delete " -" from the end and add "${user}:trac:" to the start of line from 'to-file'. You can see attachment:trac-digest-corrected.sh for detail.
 
 ## Tips
+
 ### Serving static content
-If ```tracd``` is the only webserver used for the project, 
-it can also be used to distribute static content 
+
+If ```tracd``` is the only webserver used for the project,
+
+it can also be used to distribute static content
+
 (tarballs, Doxygen documentation, etc.)
 
 This static content should be put in the ```$TRAC_ENV/htdocs``` folder,
 and is accessed by URLs like ```<project_URL>/chrome/site/...```.
 
 Example: given a ```$TRAC_ENV/htdocs/software-0.1.tar.gz``` file,
-the corresponding relative URL would be ```/<project_name>/chrome/site/software-0.1.tar.gz```, 
-which in turn can be written using the relative link syntax
-in the Wiki: ```[/<project_name>/chrome/site/software-0.1.tar.gz]``` 
+the corresponding relative URL would be ```/<project_name>/chrome/site/software-0.1.tar.gz```,
 
-The development version of Trac supports a new ```htdocs:``` [[TracLinks]] 
-syntax for the above. With this, the example link above can be written simply 
-```htdocs:software-0.1.tar.gz```. 
+which in turn can be written using the relative link syntax
+in the Wiki: ```[/<project_name>/chrome/site/software-0.1.tar.gz]```
+
+
+The development version of Trac supports a new ```htdocs:``` [[TracLinks]]
+
+syntax for the above. With this, the example link above can be written simply
+
+```htdocs:software-0.1.tar.gz```.
+
 
 ### Using apache rewrite rules
+
 In some situations when you choose to use tracd behind apache, you might experience issues with redirects, like being redirected to URLs with the wrong host or protocol. In this case (and only in this case), setting the ```[trac] use_base_url_for_redirect``` to ```true``` can help, as this will force Trac to use the value of ```[trac] base_url``` for doing the redirects.
 
 ### Serving a different base path than /
+
 Tracd supports serving projects with different base urls then /<project>. The parameter name to change this is
 ```
 tracd --base-path=/some/path
 ```
 
 ----
-See also: [[TracInstall]], [[TracCgi]], [[TracModPython]], [[TracGuide]]
+See also: TracInstall, TracCgi, TracModPython, [[TracGuide]]
 
 
 

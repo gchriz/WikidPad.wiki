@@ -11,7 +11,8 @@ def describeMenuItems(wiki):
 def URLifyFile(wiki, evt):
 	text = wiki.getActiveEditor().GetSelectedText()
 	url = urllib.pathname2url(text)
-	wiki.getActiveEditor().ReplaceSelection("file:%s" % url)	
+	wiki.getActiveEditor().ReplaceSelection("file:%s" % url)
+
 ```
 
 

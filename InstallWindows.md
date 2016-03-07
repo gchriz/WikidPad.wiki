@@ -2,7 +2,9 @@
 
 
 
+
 ## What you will need
+
 * **Python 2.6**,  download from [here](http://www.python.org/download/releases/)
 * **wxPython 2.8**, download from [here](http://www.wxpython.org/)
 * **SQLite3.dll**, download from [here](http://www.sqlite.org/index.html)
@@ -19,43 +21,47 @@ Of course you will also need:
 
 
 ## Install
+
 To make the examples easier, we'll suppose that:
 
 
- - Python is installed in _C:\Python_
+* Python is installed in _C:\Python_
 
- - Wikidpad source code has been unpacked in _C:\Wikidpad_
+* Wikidpad source code has been unpacked in _C:\Wikidpad_
 
 Replace the paths above with the corresponding ones in your computer.
 
 
 
-1. Install Python and wxPython 
+1. Install Python and wxPython
+
 
 1. Unpack Wikidpad source package in a folder of your choice
 
-1. In _C:\Python\Lib\site-packages'' create a new file named ''Wikidpad_lib.pth''. Open the file with a text editor and add a line with the path to Wikidpad ''lib'' folder, in our example: ''C:\Wikidpad\lib_
+1. In _C:\Python\Lib\site-packages_ create a new file named _Wikidpad_lib.pth_. Open the file with a text editor and add a line with the path to Wikidpad _lib_ folder, in our example: _C:\Wikidpad\lib_
 
-1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set'', find the line that starts with ''Path''**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file ''WikidPadStarter.py_ thus:Find, around line 22:`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}[[BR]][[BR]]And just before this line add:[[BR]][[BR]]{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
+1. Extract the SQLite package and copy sqlite3.dll in a folder included in your %PATH%, for example in your Python folder. To find out which folders are in the path, open a console window (Start -> Run -> cmd.exe) and type _set_, find the line that starts with _Path_**NOTE:** putting SQLite in your %PATH% can lead to problems if other programs need a different version of the library. A better solution is to put sqlite3.dll in the main Wikidpad folder, but to have Wikidpad find it there, you need to modify the file _WikidPadStarter.py_ thus:Find, around line 22:`from Consts import CONFIG_FILENAME, CONFIG_GLOBALS_DIRNAME}}}[[BR]][[BR]]And just before this line add:[[BR]][[BR]]{{{os.environ["PATH"] = os.path.dirname(os.path.abspath(sys.argv[0])) + ";" + os.environ["PATH"]`
 
 1. If you want to use Internet Explorer as a preview renderer, install _Comtypes_
 
 
 ## Associate .wiki extension
+
 To associate the .wiki extension with Wikidpad, so that your wikis open automatically in Wikidpad when you double-click on them:
 
 
 1. Open an _Explorer_ window
 
- 1. In the menu select: _Tools'' -> ''Folder Opions'', then click on the tab that reads ''File types_
 
-1. Click on _New'' and create a new extension called ''wiki_
+1. In the menu select: _Tools_ -> _Folder Opions_, then click on the tab that reads _File types_
 
-1. Select _wiki'' from the extensions list, click on ''Advanced'', then ''New_:
+1. Click on _New_ and create a new extension called _wiki_
 
- In the _Action'' field choose a name for the action, for example ''open_
+1. Select _wiki_ from the extensions list, click on _Advanced_, then _New_:
 
- In the _Application used to perform action'' field write, in quotes: the path to ''pythonw.exe'', followed by the path to ''Wikidpad.py_, followed by "%1". Quotes are necessary if any of the paths contains spaces.
+ In the _Action_ field choose a name for the action, for example _open_
+
+ In the _Application used to perform action_ field write, in quotes: the path to _pythonw.exe_, followed by the path to _Wikidpad.py_, followed by "%1". Quotes are necessary if any of the paths contains spaces.
 
  In our example it would be:
 
@@ -73,7 +79,8 @@ Now every time you double click on a file with .wiki extension it will open auto
 
 
 
- 
+
+
 
 
 

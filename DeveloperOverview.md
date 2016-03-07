@@ -1,5 +1,7 @@
 # Developer Overview
+
 ## Layout
+
 * lib - The core wikidPad source code.
 * docs - wikidPad documentation
 * export - Resources used when exporting.
@@ -15,25 +17,32 @@ The sql_mar files in the root are the gadfly grammar, and compiled grammar. The 
 gadfly has been modified to use these since py2exe doesn't seem to support adding the
 pyc to the exe. The sql_mar files are copied into the dist.
 
-``` 
-sql_mar.pyc 
-sql_mar.pyo 
-``` 
+```
+
+sql_mar.pyc
+
+sql_mar.pyo
+
+```
+
 
 ## Source Overview
-* [[WikidPad]].py (in root): Essentially the "main" method for [[PersonalWikiFrame]].py.
-* [[PersonalWikiFrame]].py: This is the meat of wikidPad. Start here.
-* [[WikiData]].py: 2nd most important class. All data access is mediated through this class.
-* [[WikiTxtCtrl]].py: This is the code dealing with Scintilla.
-* [[WikiTreeCtrl]].py: Tree control code.
-* [[WikiFormatting]].py: Container for regex's, and styles.
+
+* WikidPad.py (in root): Essentially the "main" method for PersonalWikiFrame.py.
+* PersonalWikiFrame.py: This is the meat of wikidPad. Start here.
+* WikiData.py: 2nd most important class. All data access is mediated through this class.
+* WikiTxtCtrl.py: This is the code dealing with Scintilla.
+* WikiTreeCtrl.py: Tree control code.
+* WikiFormatting.py: Container for regex's, and styles.
 * Exporters.py: html/xml export code.
-* [[TextWrapper]].py: I snagged this from somewhere. This runs when you press Ctrl-W.
+* TextWrapper.py: I snagged this from somewhere. This runs when you press Ctrl-W.
 * Enum.py: Also snagged from somewhere, python enums.
 * Config.py: Default fonts. I think I meant to do more with this file. Actually, I think it did do some registration stuff before.
 
 ## API
-See [[WikidPadApi]] 
+
+See [[WikidPadApi]]
+
 
 
 

@@ -1,15 +1,18 @@
 
 
 # NOTE
+
 If you don't need all the functions in this plugin, consider using the newer and more user-friendly [[EditExtensionsRevamp]]
 
 
 
 ## Edit Extensions plugin for [[WikidPad]]
+
 By alessandro orsi, license GPL, version 0.4
 
 
 ### What it does
+
 Adds to Wikidpad the following edit functions:
 
 * UPPERCASE
@@ -40,6 +43,7 @@ See help page for more information.
 
 
 ### Install and Upgrade
+
 Put the file EditExtensions.py into the 'user_extensions' folder of your Wikidpad installation (create the folder if it doesn't exist). Then restart Wikidpad.
 
 To upgrade, quit Wikidpad, delete the old EditExtensions.py and replace with the new one.
@@ -58,6 +62,7 @@ This version had been tested with:
 * Wikidpad 2.1alpha01
 
 ### Changelog
+
 v 0.4 (29 May 2010)
 * Added: 'Fast enclose selection' command
 * Fixed: 'Sentence case' did not convert caps to lower case

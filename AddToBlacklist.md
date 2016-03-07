@@ -1,4 +1,5 @@
-This plugin adds the currently selected word to the wiki's blacklist (Views > Func. pages > Wiki cc. blacklist). 
+This plugin adds the currently selected word to the wiki's blacklist (Views > Func. pages > Wiki cc. blacklist).
+
 If nothing is selected, the currently selected tree node is added to the blacklist. This allows you to quickly add items from the list of "undefined" wikiwords, found under Views > undefined-nodes.
 
 ```

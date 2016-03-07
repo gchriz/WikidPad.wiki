@@ -13,13 +13,15 @@ def listPublicMembersPlugin(wiki, evt):
 	editor=wiki.getActiveEditor()
 	editor.GotoPos(editor.GetLength())
 	globals=['wiki','editor']
-	
+
+
 	for var in globals:
 		editor.AddText("++"+var+": "+str(eval(var).__doc__)+"\n")
 		editor.AddText("<<\n")
 		for subvar in dir(eval(var)):
 			editor.AddText(subvar+", ")
-			
+		
+
 		editor.AddText("\n>>\n")
 ```
 

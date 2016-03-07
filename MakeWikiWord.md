@@ -1,7 +1,7 @@
 Here is a script you can use to replace any highlighted word with it's equivalent wrapped in brackets
 so Frodo => [Frodo]
 
-1) If you go into your \user_extensions\[[EvalLibrary]].py file (copy it from \extensions\ if not available and add the following:
+1) If you go into your \user_extensions\EvalLibrary.py file (copy it from \extensions\ if not available and add the following:
 ```
 
 def WWord(editor):
@@ -47,7 +47,7 @@ def WWord(wiki, evt):
 
 ```
 
-Added by **jaysen** - heres an adaptation that will work with many words ("test one two" changes to "[[TestOneTwo]]")
+Added by **jaysen** - heres an adaptation that will work with many words ("test one two" changes to "TestOneTwo")
 ```
 # Select a word, press CTRL-Shift-W and it will turn the word into a wikiWord
 # Install: Put the source below into "WikidPad/user_extensions/WWord.py"

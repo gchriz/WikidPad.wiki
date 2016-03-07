@@ -1,10 +1,13 @@
 # Colorizer
+
 Select any text and choose the desired color from Plugins->Color and your selection will be wrapped in font tags with the color attribute. So in preview/eport the tagged text will be shown colorized.
 
 Added by Morphone on 05. July .2010:
 ### Installation
+
  Unpack the attached zip-archive into the "WikidPad/user_extensions/" folder, if the user_extensions folder doesn't   exist, create it first
 ### Sourcecode
+
 ```
 """
 Colorizer Plugin v0.1 alpha by morphone 05072010
@@ -30,14 +33,17 @@ def Colorize(wiki,evt,color):
   if mcolor=='orange':  #simple fix for orange is not recognized by the internal preview
     mcolor='#ffa500'
   text = "<font color='"+mcolor+"'>" + text + "</font>"			# Wrap it in font tag
-  wiki.getActiveEditor().ReplaceSelection(text)	# Replace the selection 
-  
+  wiki.getActiveEditor().ReplaceSelection(text)	# Replace the selection
+
+ 
+
 
 def Decolorize(wiki, evt):
 	text = wiki.getActiveEditor().GetSelectedText()	# Get Text that is selected from the editor
 	newtext = re.sub(r"<\s*font color='[a-zA-Z]+'\s*>","",text) 			# Remove opening font tags
 	newtext=re.sub(r"</font>","",newtext) #remove closing tags
-	wiki.getActiveEditor().ReplaceSelection(newtext)	# Replace the selection 
+	wiki.getActiveEditor().ReplaceSelection(newtext)	# Replace the selection
+
 
 
 # Create Filename:
@@ -56,12 +62,14 @@ def CreateMenuTuple(color_t,wiki):
   return menu_t
 ```
 ### Closure
-I'm pretty new with Python and this is my first plugin for [[WikiPad]], so feel free to post any suggestions or improvements.
+
+I'm pretty new with Python and this is my first plugin for WikiPad, so feel free to post any suggestions or improvements.
 
 
 ----
 
 ### A few suggestions
+
 Changing
 ```
 # Create Filename:

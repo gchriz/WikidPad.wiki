@@ -1,4 +1,4 @@
-This plugin allows [[WikidPad]] to import notes from [[TomBoy]].
+This plugin allows [[WikidPad]] to import notes from TomBoy.
 You probably need to have [[TomBoy]] open before.
 ```
 # -*- coding: utf-8 -*-
@@ -14,12 +14,16 @@ WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 def describeMenuItems(wiki):
 	#return function, label, statustext
 	return ((importTomboyNotes, "Import from Tomboy Notes\t", "Import from Tomboy Notes"),)
-	
-	
-	
+
+
+
+
+
+
 def importTomboyNotes(pwiki, evt):
     wd = pwiki.getWikiDocument()
-    
+   
+
     import dbus, gobject, dbus.glib
 
     # Get the D-Bus session bus
@@ -39,7 +43,8 @@ def importTomboyNotes(pwiki, evt):
             if nn != l:
                 tomboynotecontents[l]= tomboynotecontents[l].replace(n,"["+n+"]")
 
-    
+   
+
     for n,t in enumerate(tomboynotetitles):
         nt = t
         i = 1
@@ -55,7 +60,8 @@ def importTomboyNotes(pwiki, evt):
             for l in range(len(tomboynotecontents)):
                 tomboynotecontents[l]= tomboynotecontents[l].replace("["+t+"]","["+nt+"]")
             tomboynotetitles[n] = nt
-            
+           
+
     for n,t in enumerate(tomboynotetitles):
         wikipage = wd.getWikiPageNoError(t)
         content = "++ "+tomboynotecontents[n]+"\n\n"

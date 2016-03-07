@@ -1,4 +1,5 @@
 # [[Pic2Plot]] plugin
+
 This plugin will convert the **PIC Graphical Language** to an image. See http://en.wikipedia.org/wiki/Pic_language for more info on the PIC language.
 You can use this to create all sorts of **freeform** drawings and diagrams.
 
@@ -18,7 +19,8 @@ You can also use this plugin to create custom shapes to be used with Graphviz. J
 Just for fun I wrote a PIC script to generate [SuperFormula](http://en.wikipedia.org/wiki/Superformula) shapes. See Examples further down the page.
 
 ## Prerequisites
-You will need pic2plot which is included in [GNU [[PlotUtils]]](http://www.gnu.org/software/plotutils/plotutils.html)
+
+You will need pic2plot which is included in [GNU PlotUtils](http://www.gnu.org/software/plotutils/plotutils.html)
 
 The output image has a large canvas. If you want to crop this you will also need [ImageMagick](http://www.imagemagick.org/script/index.php)
 
@@ -28,6 +30,7 @@ The plugin has an options panel where you can configure the following settings:
 * always crop output image
 
 ## Examples
+
 The images are drawn by the code below it:
 
 **Stick figure**
@@ -87,6 +90,7 @@ box "END"
 ```
 
 ### Arguments
+
 The plugin supports passing arguments to pic2plot. The arguments appendix has to start with 'args=' and must be completely quoted. The following example will make the image larger, and use a specified font:
 ```
 [:pic:'''
@@ -97,6 +101,7 @@ arrow "ow!"
 ```
 
 ### Crop
+
 If you want to crop the whitespace around the picture you can do it like this:
 ```
 [:pic:'''
@@ -115,6 +120,7 @@ arrow "ow!"
 ```
 
 ### Super Formula PIC script
+
 [[attachments/Pic2Plot/superformula.png]]
 
 The script below contains a macro for the [SuperFormula](http://en.wikipedia.org/wiki/Superformula) and is used to create the image above:
@@ -122,7 +128,8 @@ The script below contains a macro for the [SuperFormula](http://en.wikipedia.org
 ```
 [:pic:///
 .PS 7
-# Custom formula shapes 
+# Custom formula shapes
+
 #
 # sf2d(a, b, m, n1, n2, n3, [periods, [transformation, [rotation]]])
 #
@@ -137,12 +144,14 @@ The script below contains a macro for the [SuperFormula](http://en.wikipedia.org
 #    7: 1+sin(x)²
 #    8: 1+cos(x)²
 #    9: atan(x)
-# 
+#
+
 define sf2d {
     pi = atan2(0,-1)
     a = $1
     b = $2
-    
+   
+
     m = $3
     n1 = $4
     n2 = $5
@@ -162,7 +171,8 @@ define sf2d {
     if ("$9" == "") then {degrees = 0} else {degrees = $9}
 
     S: [
-    
+   
+
         for phi = start to stop by step do {
 
             if transformation == 1 then { f = phi } else {
@@ -181,15 +191,19 @@ define sf2d {
             if (r1 < 0) then {r1 = -r1};
             r2 = sin(phi*m/4)/b
             if (r2 < 0) then {r2 = -r2};
-           
-            r = (r1^n2 + r2^n3)^(1/n1) 
+          
+
+            r = (r1^n2 + r2^n3)^(1/n1)
+
 
             if (r == 0) then {
                 x = 0
                 y = 0
-            } else {    
+            } else {   
+
                 r = f/r
-                x = r * cos(phi) 
+                x = r * cos(phi)
+
                 y = r * sin(phi)
             }
 
@@ -224,6 +238,7 @@ Some other examples:
 
 
 ### UML sequence diagram
+
 [[attachments/Pic2Plot/sequence_diagram.png]]
 
 ```
@@ -333,6 +348,7 @@ complete(U);
 Have fun!
 
 ## Sourcecode
+
 Save the code below to a file called pic2plot.py in your user_extensions folder in the wikidpad program folder.
 ```
 """
@@ -360,7 +376,8 @@ Arguments:
     pic2plot:
         If you want to pass arguments to pic2plot use the
         'args=' string as an appendix, see example
-    
+   
+
     crop:
         pic2plot renders an image on a large canvas.
         Use the crop argument if you want the image cropped.
@@ -418,7 +435,8 @@ class P2PHandler:
     def __init__(self, app):
         self.app = app
         self.extAppExe = None
-        
+       
+
     def taskStart(self, exporter, exportType):
         """
         This is called before any call to createContent() during an
@@ -427,14 +445,17 @@ class P2PHandler:
         preview or a single page or a set of pages for export.
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        
-        Calls to createContent() will only happen after a 
+       
+
+        Calls to createContent() will only happen after a
+
         call to taskStart() and before the call to taskEnd()
         """
         # Find Gnuplot executable by configuration setting
         self.extAppExe = self.app.getGlobalConfig().get("main",
                 "plugin_pic2plot_exePath", "")
-        
+       
+
         self.imExtAppExe = self.app.getGlobalConfig().get("main",
                 "plugin_imagemagick_dirPath", "")
 
@@ -455,7 +476,8 @@ class P2PHandler:
 
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        insToken -- insertion token to create content for (see also 
+        insToken -- insertion token to create content for (see also
+
                 PageAst.Insertion)
 
         An insertion token has the following member variables:
@@ -465,14 +487,17 @@ class P2PHandler:
 
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
-        
+       
+
         For HtmlXmlExporter a unistring is returned with the HTML code
-        to insert instead of the insertion.        
+        to insert instead of the insertion.       
+
         """
         if not insToken.value:
             # Nothing in, nothing out
             return u""
-        
+       
+
         if self.extAppExe == "":
             # No path to pic2plot executable -> show message
             return u"<pre>" + _(u"[Please set path to pic2plot executable]") +\
@@ -494,7 +519,8 @@ class P2PHandler:
         dstFullPath = tfs.createTempFile("", ".png", relativeTo="")
 
         url = tfs.getRelativeUrl(None, dstFullPath, pythonUrl=pythonUrl)
-        
+       
+
         baseDir = os.path.dirname(exporter.getMainControl().getWikiConfigPath())
 
         # find arguments in appendices
@@ -515,7 +541,8 @@ class P2PHandler:
         srcfilepath = createTempFile(bstr, ".pic")
         try:
             cmdline = '%s %s -T png %s > "%s"' % (self.extAppExe, arguments, srcfilepath, dstFullPath)
-            
+           
+
             # Run external application
             from subprocess import Popen, PIPE
             p = Popen(cmdline, shell=True, stdin=PIPE, stdout=PIPE, stderr=PIPE, close_fds=False)
@@ -527,7 +554,8 @@ class P2PHandler:
                 cropcmd = '%s -trim "%s" "%s"' % (os.path.join(self.imExtAppExe, 'convert'), dstFullPath, dstFullPath)
                 p2 = Popen(cropcmd, shell=True, stdin=PIPE, stdout=PIPE, stderr=PIPE, close_fds=False)
                 p2.wait()
-                childIn2, childOut2, childErr2 =(p2.stdin, p2.stdout, p2.stderr) 
+                childIn2, childOut2, childErr2 =(p2.stdin, p2.stdout, p2.stderr)
+
 
             if u"noerror" in [a.strip() for a in insToken.appendices]:
                 childErr.read()
@@ -536,7 +564,8 @@ class P2PHandler:
                 errResponse = childErr.read()
         finally:
             os.unlink(srcfilepath)
-            
+           
+
         # Open logfile
         if LOG:
             f = open(baseDir + '\pic2plot.log', 'a')
@@ -572,7 +601,8 @@ class P2PHandler:
         by the plugin. Currently not specified further.
         """
         return ()
-        
+       
+
 
 def registerOptions(ver, app):
     """
@@ -599,9 +629,11 @@ class Pic2plotOptionsPanel(wx.Panel):
         """
         wx.Panel.__init__(self, parent)
         self.app = app
-        
+       
+
         pt = self.app.getGlobalConfig().get("main", "plugin_pic2plot_exePath", "")
-        
+       
+
         self.tfPath = wx.TextCtrl(self, -1, pt)
 
         mainsizer = wx.BoxSizer(wx.VERTICAL)
@@ -611,7 +643,8 @@ class Pic2plotOptionsPanel(wx.Panel):
                 wx.ALL | wx.EXPAND, 5)
         inputsizer.Add(self.tfPath, 1, wx.ALL | wx.EXPAND, 5)
         mainsizer.Add(inputsizer, 0, wx.EXPAND)
-        
+       
+
 
         pt = self.app.getGlobalConfig().get("main", "plugin_imagemagick_dirPath", "")
         self.ifPath = wx.TextCtrl(self, -1, pt)
@@ -648,7 +681,8 @@ class Pic2plotOptionsPanel(wx.Panel):
         """
         Called when panel is shown or hidden. The actual wxWindow.Show()
         function is called automatically.
-        
+       
+
         If a panel is visible and becomes invisible because another panel is
         selected, the plugin can veto by returning False.
         When becoming visible, the return value is ignored.
@@ -660,7 +694,8 @@ class Pic2plotOptionsPanel(wx.Panel):
         Called when "OK" is pressed in dialog. The plugin should check here if
         all input values are valid. If not, it should return False, then the
         Options dialog automatically shows this panel.
-        
+       
+
         There should be a visual indication about what is wrong (e.g. red
         background in text field). Be sure to reset the visual indication
         if field is valid again.

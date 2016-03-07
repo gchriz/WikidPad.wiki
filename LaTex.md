@@ -1,12 +1,13 @@
 This is a keyword plugin to render formulas with [[LaTex]] becaus mimetex isn't so nice (but mimetex doesn't need dependencies).
 Dependencies:
 * dvipng (usually included in latex distributions, like texlive)
-* latex 
+* latex
+
 You have to set the latex and dvipng executables (in Linux usually installed in /usr/bin/latex and /usr/bin/dvipng ).
 the keyword is eq.
 [:eq:"H \Psi = E \Psi"]
 
-(Note: Another Latex rendering plugin you may wish to consider is the [[MathJaxPlugin]].)
+(Note: Another Latex rendering plugin you may wish to consider is the MathJaxPlugin.)
 
 
 
@@ -49,7 +50,8 @@ class EqnHandler:
         #self.extAppExe = "/usr/bin/latex"
         self.extAppExe = ""
         self.extConvExe=""
-        
+       
+
     def taskStart(self, exporter, exportType):
         """
         This is called before any call to createContent() during an
@@ -58,20 +60,25 @@ class EqnHandler:
         preview or a single page or a set of pages for export.
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        
-        Calls to createContent() will only happen after a 
+       
+
+        Calls to createContent() will only happen after a
+
         call to taskStart() and before the call to taskEnd()
         """
         self.extAppExe = self.app.getGlobalConfig().get("main",
         "plugin_laTex_exePath", "")
         self.extConvExe = self.app.getGlobalConfig().get("main",
         "plugin_dvipng_exePath", "")
-        
+       
+
         if self.extAppExe:
             self.extAppExe = os.path.join(self.app.getWikiAppDir(),
                     self.extAppExe)
-        
-        
+       
+
+       
+
     def taskEnd(self):
         """
         Called after export task ended and after the last call to
@@ -95,9 +102,11 @@ class EqnHandler:
 
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
-        
+       
+
         For HtmlExporter a unistring is returned with the HTML code
-        to insert instead of the insertion.        
+        to insert instead of the insertion.       
+
         """
         bstr = urllib.quote(mbcsEnc(insToken.value, "replace")[0])
         formula=insToken.value
@@ -105,7 +114,8 @@ class EqnHandler:
         if not bstr:
             # Nothing in, nothing out
             return u""
-        
+       
+
         if self.extAppExe == "":
             # No path to LaTeX executable -> show message
             return u"<pre>" + _(u"[Please set path to LaTeX executable]") + \
@@ -122,7 +132,8 @@ class EqnHandler:
         dstFullPath = tfs.createTempFile("", ".png", relativeTo="")
         # file:/qualcosa/qualcosaltro
         url = tfs.getRelativeUrl(None, dstFullPath, pythonUrl=pythonUrl)
-        # Input for LateX process        
+        # Input for LateX process       
+
         template=ur'''\documentclass[12pt]{article}
  \pagestyle{empty}
  \begin{document}
@@ -131,7 +142,8 @@ class EqnHandler:
  \end{displaymath}
  \end{document}''' % formula
         urltex = dstFullPath[:-4]+".tex" # Temporary url for tex file
-        
+       
+
         texfile=open(urltex, "w")
         texfile.write(template)
         texfile.close()
@@ -196,7 +208,8 @@ class LaTexOptionsPanel(wx.Panel):
         """
         wx.Panel.__init__(self, parent)
         self.app = app
-        
+       
+
         pt = self.app.getGlobalConfig().get("main", "plugin_laTex_exePath", "")
         dp= self.app.getGlobalConfig().get("main", "plugin_dvipng_exePath", "")
         self.tfPath = wx.TextCtrl(self, -1, pt)
@@ -207,12 +220,14 @@ class LaTexOptionsPanel(wx.Panel):
         inputsizer.Add(wx.StaticText(self, -1, _(u"Path to LaTeX:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer.Add(self.tfPath, 1, wx.ALL | wx.EXPAND, 5)
-        
+       
+
         inputsizer1 = wx.BoxSizer(wx.HORIZONTAL)
         inputsizer1.Add(wx.StaticText(self, -1, _(u"Path to dvipng:")), 0,
                 wx.ALL | wx.EXPAND, 5)
         inputsizer1.Add(self.dpPath, 1, wx.ALL | wx.EXPAND, 5)
-        
+       
+
         mainsizer.Add(inputsizer, 0, wx.EXPAND)
         mainsizer.Add(inputsizer1, 0, wx.EXPAND)
         self.SetSizer(mainsizer)
@@ -222,7 +237,8 @@ class LaTexOptionsPanel(wx.Panel):
         """
         Called when panel is shown or hidden. The actual wxWindow.Show()
         function is called automatically.
-        
+       
+
         If a panel is visible and becomes invisible because another panel is
         selected, the plugin can veto by returning False.
         When becoming visible, the return value is ignored.
@@ -234,7 +250,8 @@ class LaTexOptionsPanel(wx.Panel):
         Called when "OK" is pressed in dialog. The plugin should check here if
         all input values are valid. If not, it should return False, then the
         Options dialog automatically shows this panel.
-        
+       
+
         There should be a visual indication about what is wrong (e.g. red
         background in text field). Be sure to reset the visual indication
         if field is valid again.
@@ -249,7 +266,8 @@ class LaTexOptionsPanel(wx.Panel):
         """
         pt = self.tfPath.GetValue()
         dp = self.dpPath.GetValue()
-        
+       
+
         self.app.getGlobalConfig().set("main", "plugin_laTex_exePath", pt)
         self.app.getGlobalConfig().set("main", "plugin_dvipng_exePath", dp)
 

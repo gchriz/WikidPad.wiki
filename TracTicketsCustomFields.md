@@ -1,7 +1,9 @@
 # Custom Ticket Fields
+
 Trac supports adding custom, user-defined fields to the ticket module. Using custom fields, you can add typed, site-specific properties to tickets.
 
 ## Configuration
+
 Configuring custom ticket fields is done in the [trac.ini](TracIni) file. All field definitions should be under a section named ```[ticket-custom]```.
 
 The syntax of each field definition is:
@@ -13,6 +15,7 @@ The syntax of each field definition is:
 The example below should help to explain the syntax.
 
 ### Available Field Types and Options
+
 * **text**: A simple (one line) text field.
  * label: Descriptive label.
  * value: Default value.
@@ -26,7 +29,7 @@ The example below should help to explain the syntax.
  * options: List of values, separated by **|** (vertical pipe).
  * value: Default value (one of the values from options).
  * order: Sort order placement.
-* **radio_': Radio buttons. Essentially the same as '_select**.
+* **radio**: Radio buttons. Essentially the same as **select**.
  * label: Descriptive label.
  * options: List of values, separated by **|** (vertical pipe).
  * value: Default value (one of the values from options).
@@ -39,6 +42,7 @@ The example below should help to explain the syntax.
  * order: Sort order placement.
 
 ### Sample Config
+
 ```
 [ticket-custom]
 
@@ -73,6 +77,7 @@ test_six.rows = 30
 _Note: To make entering an option for a ```select``` type field optional, specify a leading ```|``` in the ```fieldname.options``` option._
 
 ### Reports Involving Custom Fields
+
 Custom ticket fields are stored in the ```ticket_custom``` table, not in the ```ticket``` table. So to display the values from custom fields in a report, you will need a join on the 2 tables. Let's use an example with a custom ticket field called ```progress```.
 
 ```sql
@@ -83,7 +88,7 @@ SELECT p.value AS __color__,
 AND p.name = t.priority AND p.type = 'priority'
   ORDER BY p.value
 ```
-**Note_' that this will only show tickets that have progress set in them, which is '''not the same as showing all tickets**. If you created this custom ticket field ''after_ you have already created some tickets, they will not have that field defined, and thus they will never show up on this ticket query. If you go back and modify those tickets, the field will be defined, and they will appear in the query. If that's all you want, you're set.
+**Note** that this will only show tickets that have progress set in them, which is **not the same as showing all tickets**. If you created this custom ticket field _after_ you have already created some tickets, they will not have that field defined, and thus they will never show up on this ticket query. If you go back and modify those tickets, the field will be defined, and they will appear in the query. If that's all you want, you're set.
 
 However, if you want to show all ticket entries (with progress defined and without), you need to use a ```JOIN``` for every custom field that is in the query.
 ```sql
@@ -104,16 +109,19 @@ SELECT p.value AS __color__,
 Note in particular the ```LEFT OUTER JOIN``` statement here.
 
 ### Updating the database
+
 As noted above, any tickets created before a custom field has been defined will not have a value for that field. Here's a bit of SQL (tested with SQLite) that you can run directly on the Trac database to set an initial value for custom ticket fields. Inserts the default value of 'None' into a custom field called 'request_source' for all tickets that have no existing value:
 
 ```sql
 INSERT INTO ticket_custom
    (ticket, name, value)
-   SELECT 
+   SELECT
+
       id AS ticket,
       'request_source' AS name,
       'None' AS value
-   FROM ticket 
+   FROM ticket
+
    WHERE id NOT IN (
       SELECT ticket FROM ticket_custom
    );
@@ -124,18 +132,20 @@ If you added multiple custom fields at different points in time, you should be m
 ```sql
 INSERT INTO ticket_custom
    (ticket, name, value)
-   SELECT 
+   SELECT
+
       id AS ticket,
       'request_source' AS name,
       'None' AS value
-   FROM ticket 
+   FROM ticket
+
    WHERE id NOT IN (
       SELECT ticket FROM ticket_custom WHERE name = 'request_source'
    );
 ```
 
 ----
-See also: [[TracTickets]], [[TracIni]]
+See also: TracTickets, TracIni
 
 
 

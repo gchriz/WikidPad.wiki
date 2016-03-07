@@ -10,7 +10,8 @@ Ctrl-3 will decrease.
 Installing this: See here: [[HowToInstallGlobalScripts]]
 
 ```
-<% 2: 
+<% 2:
+
 import re
 
 beginSel=editor.GetSelectionStart()
@@ -27,7 +28,8 @@ editor.SetSelectionStart(beginSel)
 editor.SetSelectionEnd(endSel-replacements)
 %>
 
-<% 3: 
+<% 3:
+
 import re
 
 beginSel=editor.GetSelectionStart()

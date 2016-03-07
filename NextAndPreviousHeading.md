@@ -1,4 +1,5 @@
-Creates two shortcuts Alt+Up and Alt+Down to move cursor to previous or next heading respectively. 
+Creates two shortcuts Alt+Up and Alt+Down to move cursor to previous or next heading respectively.
+
 UPDATE:v2 with regex code.
 
 
@@ -31,12 +32,15 @@ def PrevHeading(pwiki, evt):
 				else:
 					break
 
-				
 			
+
+		
+
 	    else:
 	    	last=matches.pop()
 
-	    editor.GotoPos(last) 
+	    editor.GotoPos(last)
+
 
 def NextHeading(pwiki, evt):
 	import re
@@ -51,11 +55,16 @@ def NextHeading(pwiki, evt):
 				last=i
 				break
 
-		editor.GotoPos(last) 
-				
-		
-		
-		
+		editor.GotoPos(last)
+
+			
+
+	
+
+	
+
+	
+
 ```
 
 

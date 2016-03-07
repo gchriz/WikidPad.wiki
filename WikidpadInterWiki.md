@@ -1,5 +1,6 @@
 # [[InterWiki]] inside [[WikidPad]]
-Wouldn't you like to use a proper [[InterWiki]] syntax in your [[WikidPad]]?
+
+Wouldn't you like to use a proper [[InterWiki]] syntax in your WikidPad?
 
 Means - have Shortcuts for URLs outside your [[WikidPad]] (types: http, file, etc...), based on your "interwiki map"
 See Also (explanations on what is interwiki and examples of usage):
@@ -134,8 +135,10 @@ Add in a page (example):
 
 In "Preview" you will see:
 ```
-Wikibooks: C++_Programming/Code/Design_Patterns 
-Wikipedia: Design_pattern_(computer_science) 
+Wikibooks: C++_Programming/Code/Design_Patterns
+
+Wikipedia: Design_pattern_(computer_science)
+
 ```
 When the text above is linked to the desired target.
 Note: There is some problem with closing (right) paren - no way to keep it inside the link...

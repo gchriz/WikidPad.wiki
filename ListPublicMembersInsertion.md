@@ -2,8 +2,10 @@
 import os, urllib
 import wx
 
-''' 
-A Insertion plugin for WikidPad to show the members of WikidPad objects 
+'''
+
+A Insertion plugin for WikidPad to show the members of WikidPad objects
+
 
 Written by Eric Tolman (tolmaneric@gmail.com)
 '''
@@ -14,12 +16,14 @@ def describeInsertionKeys(ver, app):
 	Adds a list member insertion.  The listmember can specific a specific variable to list, and a recursion depth.
 	If no variables are given, it uses a set of defaults.
 	If no depth is given, it recurses just once.
-	
+
+
 	Examples
 	[:listmembers:]			Would output the default set (wiki, editor, exporter, exporttype, insToken
 	[:listmembers:wiki;2] 	Would output the members of wiki and the members of each of wiki's data members
 	[:listmembers:wiki.BackgroundColour]	Would output the members of wiki.BackgroundColour
-	
+
+
 	"""
 	return ((u"listmembers", ("wikidpad_language",), ListMembersHandler),)
 
@@ -36,7 +40,8 @@ class ListMembersHandler:
 
 	def taskEnd(self):
 		pass
-		
+	
+
 	def outputSubVariables(self, depth, maxDepth, parent, variables, wiki, editor, exporter, exportType, insToken):
 		result = u""
 		tabstring = "\t" * depth
@@ -56,7 +61,8 @@ class ListMembersHandler:
 				if depth < maxDepth:
 					result += self.outputSubVariables(depth + 1, maxDepth, wholeVar, dir(eval(wholeVar)), wiki, editor, exporter, exportType, insToken)
 		return result
-	
+
+
 
 	def createContent(self, exporter, exportType, insToken):
 		"""
@@ -67,11 +73,13 @@ class ListMembersHandler:
 		if insToken.value != None and len(insToken.value) > 0:
 			variables = [ insToken.value ]
 		result = u""
-		
+	
+
 		maxDepth = 1;
 		if len(insToken.appendices) > 0:
 			maxDepth = int(insToken.appendices[0]);
-		
+	
+
 		wiki = exporter.mainControl
 		editor = wiki.getActiveEditor()
 		result += self.outputSubVariables(0, maxDepth, "", variables, wiki, editor, exporter, exportType, insToken)

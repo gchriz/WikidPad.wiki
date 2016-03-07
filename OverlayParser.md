@@ -1,4 +1,5 @@
-This is a demonstration plugin for constructing a wiki language parser based on the default parser which doesn't need permanent updates (but maybe from time to time). 
+This is a demonstration plugin for constructing a wiki language parser based on the default parser which doesn't need permanent updates (but maybe from time to time).
+
 
 Until now it was only possible to create a copy of the default parser plugin and modify it in the desired way. This meaned that each change in the default parser had to be done to the copied parser as well.
 
@@ -53,12 +54,15 @@ def describeWikiLanguage(ver, app):
 
 
 # The PAYLOAD looks like Python code but has to use a much simpler syntax:
-# 
+#
+
 # <identifier to overlay> = <Python expression>
-# 
+#
+
 # If the expression spans multiple lines each except the last one has to end
 # with backslash '\'
-# 
+#
+
 # Comments are not allowed
 
 PAYLOAD = """
@@ -96,7 +100,8 @@ class _ReplacementDictWrapper(dict):
     def __setitem__(self, key, value):
         if self.replaceExprDict.has_key(key):
             value = eval(self.replaceExprDict[key][0], self)
-        
+       
+
         self.realDict[key] = value
         dict.__setitem__(self, key, value)
 
@@ -107,7 +112,8 @@ class _ReplacementDictWrapper(dict):
     @staticmethod
     def overlayToReplaceExprDict(overlay):
         overlay = _joinLineConts(overlay)
-        
+       
+
         result = {}
         for line in _splitLines(overlay):
             sp = line.split("=", 1)
@@ -125,7 +131,8 @@ _realLanguageHelperFactory = None
 
 def _loadWorkerModule():
     global _realParserFactory, _realLanguageHelperFactory
-    
+   
+
     from os.path import join
     from imp import new_module
     from pwiki.StringOps import loadEntireTxtFile
@@ -143,14 +150,17 @@ def _loadWorkerModule():
                 "../extensions/wikidPadParser/WikidPadParser.py")
 
     original = loadEntireTxtFile(targetPath)
-    
+   
+
     module = new_module("")
-    
+   
+
     glSpace = _ReplacementDictWrapper(module.__dict__,
         _ReplacementDictWrapper.overlayToReplaceExprDict(PAYLOAD))
 
     exec original in glSpace
-    
+   
+
     _realParserFactory = module.parserFactory
     _realLanguageHelperFactory = module.languageHelperFactory
 
@@ -170,7 +180,8 @@ def parserFactory(intLanguageName, debugMode):
         identify wiki language to process by parser
     """
     global _realParserFactory
-    
+   
+
     if _realParserFactory is None:
         _loadWorkerModule()
 
@@ -187,7 +198,8 @@ def languageHelperFactory(intLanguageName, debugMode):
         identify wiki language to process by helper
     """
     global _realLanguageHelperFactory
-    
+   
+
     if _realLanguageHelperFactory is None:
         _loadWorkerModule()
 

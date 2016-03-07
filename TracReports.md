@@ -1,11 +1,13 @@
 # Trac Reports
+
 [[TracGuideToc]]
 
 The Trac reports module provides a simple, yet powerful reporting facility
 to present information about tickets in the Trac database.
 
 Rather than have its own report definition format, [[TracReports]] relies on standard SQL
-```SELECT``` statements for custom report definition. 
+```SELECT``` statements for custom report definition.
+
 
 **Note:** _The report module is being phased out in its current form because it seriously limits the ability of the Trac team to make adjustments to the underlying database schema. We believe that the [query module](TracQuery) is a good replacement that provides more flexibility and better usability. While there are certain reports that cannot yet be handled by the query module, we intend to further enhance it so that at some point the reports module can be completely removed. This also means that there will be no major enhancements to the report module anymore._
 
@@ -16,21 +18,25 @@ Rather than have its own report definition format, [[TracReports]] relies on sta
   ```
   _This will make the query module the default handler for the “View Tickets” navigation item. We encourage you to try this configuration and report back what kind of features of reports you are missing, if any._
 
-**_You will almost definitely need to restart your httpd at this point._**
+**_You will almost definitely need to restart your httpd at this point.**_
 
 A report consists of these basic parts:
-* **ID** -- Unique (sequential) identifier 
+* **ID** -- Unique (sequential) identifier
+
 * **Title**  -- Descriptive title
 * **Description**  -- A brief description of the report, in [[WikiFormatting]] text.
 * **Report Body** -- List of results from report query, formatted according to the methods described below.
 * **Footer** -- Links to alternative download formats for this report.
 
 ## Changing Sort Order
-Simple reports - ungrouped reports to be specific - can be changed to be sorted by any column simply by clicking the column header. 
+
+Simple reports - ungrouped reports to be specific - can be changed to be sorted by any column simply by clicking the column header.
+
 
 If a column header is a hyperlink (red), click the column you would like to sort by. Clicking the same header again reverses the order.
 
 ## Changing Report Numbering
+
 There may be instances where you need to change the ID of the report, perhaps to organize the reports better. At present this requires changes to the trac database. The _report_ table has the following schema (as of 0.10):
 * id integer PRIMARY KEY
 * author text
@@ -44,28 +50,35 @@ update report set id=5 where id=3;
 Keep in mind that the integrity has to be maintained (i.e., ID has to be unique, and you don't want to exceed the max, since that's managed by SQLite someplace).
 
 ## Navigating Tickets
-Clicking on one of the report results will take you to that ticket. You can navigate through the results by clicking the _Next Ticket'' or ''Previous Ticket'' links just below the main menu bar, or click the ''Back to Report_ link to return to the report page.
 
-You can safely edit any of the tickets and continue to navigate through the results using the Next/Previous/Back to Report links after saving your results, but when you return to the report, there will be no hint about what has changed, as would happen if you were navigating a list of tickets obtained from a query (see [[TracQuery]]#[[NavigatingTickets]]). _(since 0.11)_
+Clicking on one of the report results will take you to that ticket. You can navigate through the results by clicking the _Next Ticket_ or _Previous Ticket_ links just below the main menu bar, or click the _Back to Report_ link to return to the report page.
+
+You can safely edit any of the tickets and continue to navigate through the results using the Next/Previous/Back to Report links after saving your results, but when you return to the report, there will be no hint about what has changed, as would happen if you were navigating a list of tickets obtained from a query (see TracQuery#NavigatingTickets). _(since 0.11)_
 
 ## Alternative Download Formats
+
 Aside from the default HTML view, reports can also be exported in a number of alternative formats.
-At the bottom of the report page, you will find a list of available data formats. Click the desired link to 
+At the bottom of the report page, you will find a list of available data formats. Click the desired link to
+
 download the alternative report format.
 
 ### Comma-delimited - CSV (Comma Separated Values)
+
 Export the report as plain text, each row on its own line, columns separated by a single comma (',').
 **Note:** Carriage returns, line feeds, and commas are stripped from column data to preserve the CSV structure.
 
 ### Tab-delimited
+
 Like above, but uses tabs (\t) instead of comma.
 
 ### RSS - XML Content Syndication
+
 All reports support syndication using XML/RSS 2.0. To subscribe to an RSS feed, click the orange 'XML' icon at the bottom of the page. See [[TracRss]] for general information on RSS support in Trac.
 
 ----
 
 ## Creating Custom Reports
+
 _Creating a custom report requires a comfortable knowledge of SQL._
 
 A report is basically a single named SQL query, executed and presented by
@@ -76,14 +89,17 @@ Typically, a report consists of a SELECT-expression from the 'ticket' table,
 using the available columns and sorting the way you want it.
 
 ## Ticket columns
+
 The _ticket_ table has the following columns:
 * id
 * type
 * time
 * changetime
 * component
-* severity  
-* priority 
+* severity 
+
+* priority
+
 * owner
 * reporter
 * cc
@@ -101,8 +117,10 @@ See [[TracTickets]] for a detailed description of the column fields.
 
 **Example:** _All active tickets, sorted by priority and time_
 ```
-SELECT id AS ticket, status, severity, priority, owner, 
-       time as created, summary FROM ticket 
+SELECT id AS ticket, status, severity, priority, owner,
+
+       time as created, summary FROM ticket
+
   WHERE status IN ('new', 'assigned', 'reopened')
   ORDER BY priority, time
 ```
@@ -112,10 +130,13 @@ SELECT id AS ticket, status, severity, priority, owner,
 
 
 ## Advanced Reports: Dynamic Variables
-For more flexible reports, Trac supports the use of _dynamic variables_ in report SQL statements. 
+
+For more flexible reports, Trac supports the use of _dynamic variables_ in report SQL statements.
+
 In short, dynamic variables are _special_ strings that are replaced by custom data before query execution.
 
 ### Using Variables in a Query
+
 The syntax for dynamic variables is simple, any upper case word beginning with '$' is considered a variable.
 
 Example:
@@ -139,7 +160,9 @@ Example:
 
 
 ### Special/Constant Variables
-There is one _magic_ dynamic variable to allow practical reports, its value automatically set without having to change the URL. 
+
+There is one _magic_ dynamic variable to allow practical reports, its value automatically set without having to change the URL.
+
 
 * $USER -- Username of logged in user.
 
@@ -153,34 +176,43 @@ SELECT id AS ticket,summary FROM ticket WHERE owner=$USER
 
 
 ## Advanced Reports: Custom Formatting
+
 Trac is also capable of more advanced reports, including custom layouts,
 result grouping and user-defined CSS styles. To create such reports, we'll use
 specialized SQL statements to control the output of the Trac report engine.
 
 ## Special Columns
+
 To format reports, [[TracReports]] looks for 'magic' column names in the query
-result. These 'magic' names are processed and affect the layout and style of the 
+result. These 'magic' names are processed and affect the layout and style of the
+
 final report.
 
 ### Automatically formatted columns
-* **ticket** -- Ticket ID number. Becomes a hyperlink to that ticket. 
+
+* **ticket** -- Ticket ID number. Becomes a hyperlink to that ticket.
+
 * **created, modified, date, time** -- Format cell as a date and/or time.
 
 * **description** -- Ticket description field, parsed through the wiki engine.
 
 **Example:**
 ```
-SELECT id as ticket, created, status, summary FROM ticket 
+SELECT id as ticket, created, status, summary FROM ticket
+
 ```
 
 ### Custom formatting columns
+
 Columns whose names begin and end with 2 underscores (Example: **```__color__```**) are
 assumed to be _formatting hints_, affecting the appearance of the row.
 
- * **```__group__```** -- Group results based on values in this column. Each group will have its own header and table.
+
+* **```__group__```** -- Group results based on values in this column. Each group will have its own header and table.
 * **```__color__```** -- Should be a numeric value ranging from 1 to 5 to select a pre-defined row color. Typically used to color rows by issue priority.
 ```html
-<div style="margin-left:7.5em">Defaults: 
+<div style="margin-left:7.5em">Defaults:
+
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #fdc; border-color: #e88; color: #a22">Color 1</span>
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #ffb; border-color: #eea; color: #880">Color 2</span>
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #fbfbfb; border-color: #ddd; color: #444">Color 3</span>
@@ -188,7 +220,8 @@ assumed to be _formatting hints_, affecting the appearance of the row.
 <span style="border: none; color: #333; background: transparent;  font-size: 85%; background: #e7eeff; border-color: #cde; color: #469">Color 5</span>
 </div>
 ```
-* **```__style__```** -- A custom CSS style expression to use for the current row. 
+* **```__style__```** -- A custom CSS style expression to use for the current row.
+
 
 **Example:** _List active tickets, grouped by milestone, colored by priority_
 ```
@@ -197,7 +230,8 @@ SELECT p.value AS __color__,
      (CASE owner WHEN 'daniel' THEN 'font-weight: bold; background: red;' ELSE '' END) AS __style__,
        t.id AS ticket, summary
   FROM ticket t,enum p
-  WHERE t.status IN ('new', 'assigned', 'reopened') 
+  WHERE t.status IN ('new', 'assigned', 'reopened')
+
     AND p.name=t.priority AND p.type='priority'
   ORDER BY t.milestone, p.value, t.severity, t.time
 ```
@@ -206,6 +240,7 @@ SELECT p.value AS __color__,
 numeric representation from the _enum_ table.
 
 ### Changing layout of report rows
+
 By default, all columns on each row are display on a single row in the HTML
 report, possibly formatted according to the descriptions above. However, it's
 also possible to create multi-line report entries.
@@ -221,8 +256,10 @@ also possible to create multi-line report entries.
 ```
 SELECT p.value AS __color__,
        t.milestone AS __group__,
-       (CASE owner 
-          WHEN 'daniel' THEN 'font-weight: bold; background: red;' 
+       (CASE owner
+
+          WHEN 'daniel' THEN 'font-weight: bold; background: red;'
+
           ELSE '' END) AS __style__,
        t.id AS ticket, summary AS summary_,             -- ## Break line here
        component,version, severity, milestone, status, owner,
@@ -230,20 +267,22 @@ SELECT p.value AS __color__,
        description AS _description_,                    -- ## Uses a full row
        changetime AS _changetime, reporter AS _reporter -- ## Hidden from HTML output
   FROM ticket t,enum p
-  WHERE t.status IN ('new', 'assigned', 'reopened') 
+  WHERE t.status IN ('new', 'assigned', 'reopened')
+
     AND p.name=t.priority AND p.type='priority'
   ORDER BY t.milestone, p.value, t.severity, t.time
 ```
 
 ### Reporting on custom fields
-If you have added custom fields to your tickets (a feature since v0.8, see [[TracTicketsCustomFields]]), you can write a SQL query to cover them. You'll need to make a join on the ticket_custom table, but this isn't especially easy.
+
+If you have added custom fields to your tickets (a feature since v0.8, see TracTicketsCustomFields), you can write a SQL query to cover them. You'll need to make a join on the ticket_custom table, but this isn't especially easy.
 
 If you have tickets in the database _before_ you declare the extra fields in trac.ini, there will be no associated data in the ticket_custom table. To get around this, use SQL's "LEFT OUTER JOIN" clauses. See [[TracIniReportCustomFieldSample]] for some examples.
 
 **Note that you need to set up permissions in order to see the buttons for adding or editing reports.**
 
 ----
-See also: [[TracTickets]], [[TracQuery]], [[TracGuide]], [Query Language Understood by SQLite](http://www.sqlite.org/lang_expr.html)
+See also: TracTickets, TracQuery, TracGuide, [Query Language Understood by SQLite](http://www.sqlite.org/lang_expr.html)
 
 
 

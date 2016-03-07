@@ -1,4 +1,5 @@
 # How to transfer WikidPad to a new computer
+
 **Currently this only describes a transfer from Windows to Windows system.**
 
 WikidPad consists of three parts at different locations on the hard drive:
@@ -10,6 +11,7 @@ WikidPad consists of three parts at different locations on the hard drive:
 
 
 ## 1. Program
+
 It is normally located at a path like e.g. "C:\Program Files\WikidPad"
 
 To transfer the program it is the cleanest way to install it freshly on
@@ -22,6 +24,7 @@ It should match the main version of WikidPad you are currently using
 
 
 ## 2. User configuration information
+
 It is normally located at a path like e.g.
 "C:\Documents and Settings\<Windows username>\Application Data\WikidPad"
 
@@ -43,6 +46,7 @@ answer "Yes".
 
 
 ## 3. Data
+
 It is often located at a path below e.g.
 "C:\Documents and Settings\<Windows username>\My Files" but may also be
 somewhere else.

@@ -2,7 +2,8 @@ This plugin automatically evals wikipages when opened. To allow a wikipage to be
 
 ```
 """AutoEval.py
-	Automatically evals the page when opened if marked with autoeval property. 
+	Automatically evals the page when opened if marked with autoeval property.
+
 	v0.1 by chaosct, 28 Apr 2009
 """
 

@@ -1,4 +1,5 @@
 # The Trac Wiki Engine
+
 [[TracGuideToc]]
 
 Trac has a built-in wiki engine, used for text and documentation throughout the system. [[WikiFormatting]] is used in [wiki pages](TitleIndex), [tickets](TracTickets) and [check-in log messages](TracChangeset).  This allows for formatted text and hyperlinks in and between all Trac modules.
@@ -18,7 +19,7 @@ For more help on editing wiki text, see these pages:
 * [[WikiProcessors]]
 * [[PageTemplates]]
 
-If you want to practice editing, please use the [[SandBox]].
+If you want to practice editing, please use the SandBox.
 
 Some more information about wiki on the web:
 * http://wikipedia.org/wiki/Wiki
@@ -26,7 +27,7 @@ Some more information about wiki on the web:
 * http://www.usemod.com/cgi-bin/mb.pl?WhyWikiWorks
 
 ----
-See also: [[TracGuide]]
+See also: TracGuide
 
 
 

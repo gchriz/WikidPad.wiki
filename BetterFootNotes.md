@@ -6,7 +6,8 @@ Usage from WikidPad:
 To create the footnote marker add a [:fn:Content of my footnote] in the page content where the marker is desired.
 The content of the footnote will show in the list of footnotes. To show this list, add [:fl:] wherever the list is desired.
 
-If the "footnotes as wiki words"-option is set, it will still work. 
+If the "footnotes as wiki words"-option is set, it will still work.
+
 Licence: cc0
 """
 WIKIDPAD_PLUGIN = (('InsertionByKey', 1),)
@@ -29,7 +30,8 @@ class FootNoteHandler(object):
 
     def taskEnd(self):
         pass
-    
+   
+
     def getExtraFeatures(self):
         return ()
 
@@ -41,7 +43,8 @@ class FootNoteHandler(object):
 
 class FootListHandler(object):
     """
-    Handles the list of the footnotes at the end of the text 
+    Handles the list of the footnotes at the end of the text
+
     """
     def __init__(self, app):
         self.app = app
@@ -51,7 +54,8 @@ class FootListHandler(object):
 
     def taskEnd(self):
         pass
-    
+   
+
     def getExtraFeatures(self):
         return ()
 

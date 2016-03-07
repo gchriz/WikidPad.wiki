@@ -1,4 +1,5 @@
 # Trac with FastCGI
+
 Since version 0.9, Trac supports being run through the [FastCGI](http://www.fastcgi.com/) interface. Like [mod_python](TracModPython), this allows Trac to remain resident, and is faster than external CGI interfaces which must start a new process for each request. However, unlike mod_python, it is able to support [SuEXEC](http://httpd.apache.org/docs/suexec.html). Additionally, it is supported by much wider variety of web servers.
 
 ```html
@@ -8,6 +9,7 @@ Since version 0.9, Trac supports being run through the [FastCGI](http://www.fast
 ```
 
 ## Simple Apache configuration
+
 There are two FastCGI modules commonly available for Apache: ```mod_fastcgi``` and
 ```mod_fcgid```.  The ```FastCgiIpcDir``` and ```FastCgiConfig``` directives discussed
 below are ```mod_fastcgi``` directives; the ```DefaultInitEnv``` is a ```mod_fcgid```
@@ -21,13 +23,14 @@ file:
 # this is probably already present)
 <IfModule mod_fastcgi.c>
    AddHandler fastcgi-script .fcgi
-   FastCgiIpcDir /var/lib/apache2/fastcgi 
+   FastCgiIpcDir /var/lib/apache2/fastcgi
+
 </IfModule>
 LoadModule fastcgi_module /usr/lib/apache2/modules/mod_fastcgi.so
 ```
 Setting ```FastCgiIpcDir``` is optional if the default is suitable. Note that the ```LoadModule``` line must be after the ```IfModule``` group.
 
-Configure ```ScriptAlias``` or similar options as described in [[TracCgi]], but
+Configure ```ScriptAlias``` or similar options as described in TracCgi, but
 calling ```trac.fcgi``` instead of ```trac.cgi```.
 
 You can set up the ```TRAC_ENV``` as an overall default:
@@ -71,9 +74,11 @@ ScriptAlias / /srv/tracsite/cgi-bin/trac.fcgi/
 ```
 
 ## Simple Cherokee Configuration
+
 Configuration wanted.
 
 ## Simple Lighttpd Configuration
+
 The FastCGI front-end was developed primarily for use with alternative webservers, such as [lighttpd](http://www.lighttpd.net/).
 
 lighttpd is a secure, fast, compliant and very flexible web-server that has been optimized for high-performance
@@ -242,7 +247,7 @@ fastcgi.server = ("/trac" =>
 ```
 For details about languages specification see [[TracFaq]] question 2.13.
 
-Other important information like [this updated [[TracInstall]] page](http://trac.lighttpd.net/trac/wiki/TracInstall), [and this](TracCgi#[[MappingStaticResources]]) are useful for non-fastcgi specific installation aspects.
+Other important information like [this updated [[TracInstall]] page](http://trac.lighttpd.net/trac/wiki/TracInstall), [and this](TracCgi#MappingStaticResources) are useful for non-fastcgi specific installation aspects.
 
 If you use trac-0.9, read [about small bug](http://lists.edgewall.com/archive/trac/2005-November/005311.html)
 
@@ -250,10 +255,11 @@ Relaunch lighttpd, and browse to ```http://yourhost.example.org/trac``` to acces
 
 Note about running lighttpd with reduced permissions:
 
-  If nothing else helps and trac.fcgi doesn't start with lighttpd settings _server.username = "www-data"__, __server.groupname = "www-data"_, then in the ```bin-environment``` section set ```PYTHON_EGG_CACHE``` to the home directory of ```www-data``` or some other directory accessible to this account for writing.
+  If nothing else helps and trac.fcgi doesn't start with lighttpd settings _server.username = "www-data"_, _server.groupname = "www-data"_, then in the ```bin-environment``` section set ```PYTHON_EGG_CACHE``` to the home directory of ```www-data``` or some other directory accessible to this account for writing.
 
 
 ## Simple [[LiteSpeed]] Configuration
+
 The FastCGI front-end was developed primarily for use with alternative webservers, such as [LiteSpeed](http://www.litespeedtech.com/).
 
 [[LiteSpeed]] web server is an event-driven asynchronous Apache replacement designed from the ground-up to be secure, scalable, and operate with minimal resources. [[LiteSpeed]] can operate directly from an Apache config file and is targeted for business-critical environments.
@@ -262,7 +268,7 @@ Setup
 
 1) Please make sure you have first have a working install of a Trac project. Test install with “tracd” first.
 
-2) Create a Virtual Host for this setup. From now on we will refer to this vhost as [[TracVhost]]. For this tutorial we will be assuming that your trac project will be accessible via:
+2) Create a Virtual Host for this setup. From now on we will refer to this vhost as TracVhost. For this tutorial we will be assuming that your trac project will be accessible via:
 
 ```
 http://yourdomain.com/trac/
@@ -271,7 +277,8 @@ http://yourdomain.com/trac/
 3) Go “[[TracVhost]] → External Apps” tab and create a new “External Application”.
 
 ```
-Name: MyTracFCGI	
+Name: MyTracFCGI
+
 Address: uds://tmp/lshttpd/mytracfcgi.sock
 Max Connections: 10
 Environment: TRAC_ENV=/fullpathto/mytracproject/ <--- path to root folder of trac project
@@ -279,7 +286,8 @@ Initial Request Timeout (secs): 30
 Retry Timeout (secs): 0
 Persistent Connection	Yes
 Connection Keepalive Timeout: 30
-Response Bufferring: No	
+Response Bufferring: No
+
 Auto Start: Yes
 Command: /usr/share/trac/cgi-bin/trac.fcgi  <--- path to trac.fcgi
 Back Log: 50
@@ -299,7 +307,8 @@ If you don’t have a htpasswd file or don’t know how to create the entries wi
 5) Go to “[[PythonVhost]] → Contexts” and create a new “FCGI Context”.
 
 ```
-URI: /trac/                              <--- URI path to bind to python fcgi app we created	
+URI: /trac/                              <--- URI path to bind to python fcgi app we created
+
 Fast CGI App: [VHost Level] MyTractFCGI  <--- select the trac fcgi extapp we just created
 Realm: TracUserDB                        <--- only if (4) is set. select realm created in (4)
 ```
@@ -313,14 +322,15 @@ url = http://yourdomain.com/trac/      <--- link of project
 link = http://yourdomain.com/trac/     <--- link of graphic logo
 ```
 
-7) Restart [[LiteSpeed]], “lswsctrl restart”, and access your new Trac project at: 
+7) Restart LiteSpeed, “lswsctrl restart”, and access your new Trac project at:
+
 
 ```
 http://yourdomain.com/trac/
 ```
 
 ----
-See also [[TracCgi]], [[TracModPython]], [[TracInstall]], [[TracGuide]]
+See also TracCgi, TracModPython, TracInstall, TracGuide
 
 
 

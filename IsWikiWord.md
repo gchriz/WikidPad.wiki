@@ -1,4 +1,4 @@
-you should retrieve the formatting object (of class [[WikiFormatting]], defined in [[WikiFormatting]].py) by calling
+you should retrieve the formatting object (of class WikiFormatting, defined in WikiFormatting.py) by calling
 
 formatting = wikidPad.getFormatting()
 or

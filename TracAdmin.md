@@ -1,4 +1,5 @@
 # [[TracAdmin]]
+
 [[TracGuideToc]]
 
 Trac is distributed with a powerful command-line configuration tool. This tool can be used  to configure and customize your Trac-installation to better fit your needs.
@@ -6,6 +7,7 @@ Trac is distributed with a powerful command-line configuration tool. This tool c
 Some of those operations can also be performed via the _Admin_ web interface, an updated version of the [WebAdmin](http://trac.edgewall.org/wiki/WebAdmin) plugin now integrated within Trac (since version 0.11).
 
 ## Usage
+
 You can get a comprehensive list of the available options, commands and sub-commands by invoking ```trac-admin``` with the ```help``` command:.
 ```
 trac-admin help
@@ -17,6 +19,7 @@ trac-admin /path/to/projenv wiki list
 ```
 
 ## Interactive Mode
+
 When passing the environment path as the only argument, ```trac-admin``` starts in interactive mode.
 Commands can then be executed on the selected environment using the prompt, which offers tab-completion
 (on non-Windows environments, and when the Python ```readline``` module is available) and automatic repetition of the last command issued.
@@ -34,13 +37,15 @@ To get help on all the Wiki-related commands, run:
 ```
 
 ## Full Command Reference
+
 [[TracAdminHelp()]]
 
 ### Notes
+
 The ```initenv``` also supports an extra ```--inherit``` option, which can be used to specify the ```[inherit] file``` option at environment creation time so that only the options _not_ already specified in the global configuration file will be written in the conf/trac.ini file of the newly created environment.
-See [[TracIni]]#[[GlobalConfiguration]].
+See TracIni#GlobalConfiguration.
 ----
-See also: [[TracGuide]], [[TracBackup]], [[TracPermissions]], [[TracEnvironment]], [[TracIni]], [[TracMigrate]]
+See also: TracGuide, TracBackup, TracPermissions, TracEnvironment, TracIni, [[TracMigrate]]
 
 
 

@@ -21,7 +21,8 @@ def codify(wiki, evt):
 		editor.AddText("</code>")
 		editor.GotoPos(bytePos)
 	else:
-		editor.AddText(text + "</code>")	
+		editor.AddText(text + "</code>")
+
 
 
 ```

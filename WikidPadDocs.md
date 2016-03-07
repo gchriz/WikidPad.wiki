@@ -1,5 +1,7 @@
 # [[WikidPad]] Documentation
+
 ## Table of Contents
+
 [Introduction](IntroDuction)
 
 [WikidPad Features](WikidPadFeatures)
@@ -10,11 +12,12 @@
 
 [Frequently Asked Questions (FAQ)](FrequentlyAskedQuestions)
 
-[Using [[WikidPad]]](UsingWikidPad)
+[Using WikidPad](UsingWikidPad)
 
 [WikidPad for Power Users](ForPowerUsers)
 
 ### Learn more about the Wiki Way
+
 * [Wiki on Wikipedia](http://en.wikipedia.org/wiki/WikiWiki)
 * [C2 where the wiki got started](http://c2.com/cgi/wiki)
 

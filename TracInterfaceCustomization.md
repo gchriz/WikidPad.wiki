@@ -1,10 +1,13 @@
 # Customizing the Trac Interface
+
 [[TracGuideToc]]
 
 ## Introduction
+
 This page is meant to give users suggestions on how they can customize the look of Trac.  Topics on this page cover editing the HTML templates and CSS files, but not the program code itself.  The topics are intended to show users how they can modify the look of Trac to meet their specific needs.  Suggestions for changes to Trac's interface applicable to all users should be filed as tickets, not listed on this page.
 
 ## Project Logo and Icon
+
 The easiest parts of the Trac interface to customize are the logo and the site icon.  Both of these can be configured with settings in [trac.ini](TracIni).
 
 The logo or icon image should be put in a folder named "htdocs" in your project's environment folder.  (_Note: in projects created with a Trac version prior to 0.9 you will need to create this folder_)
@@ -14,6 +17,7 @@ The logo or icon image should be put in a folder named "htdocs" in your project'
 Now configure the appropriate section of your [trac.ini](TracIni):
 
 ### Logo
+
 Change the ```src``` setting to ```site/``` followed by the name of your image file.  The ```width``` and ```height``` settings should be modified to match your image's dimensions (the Trac chrome handler uses "```site/```" for files within the project directory ```htdocs``` and "```common/```" for the common ones).
 
 ```
@@ -25,6 +29,7 @@ height = 100
 ```
 
 ### Icon
+
 Icons should be a 16x16 image in ```.gif``` or ```.ico``` format.  Change the ```icon``` setting to ```site/``` followed by the name of your icon file.  Icons will typically be displayed by your web browser next to the site's URL and in the ```Bookmarks``` menu.
 
 ```
@@ -99,7 +104,8 @@ Example snippet of adding introduction text to the new ticket form (hide when pr
   <py:if test="req.environ['PATH_INFO'] == '/newticket' and (not 'preview' in req.args)">
     <p>Please make sure to search for existing tickets before reporting a new one!</p>
   </py:if>
-  ${select('*')} 
+  ${select('*')}
+
 </form>
 }}}
 
@@ -108,17 +114,20 @@ If the environment is upgraded from 0.10 and a ```site_newticket.cs``` file alre
 #!xml
 <form py:match="div[@id='content' and @class='ticket']/form" py:attrs="select('@*')"
         xmlns:xi="http://www.w3.org/2001/XInclude">
-  <py:if test="req.environ['PATH_INFO'] == '/newticket' and (not 'preview' in req.args)"> 
+  <py:if test="req.environ['PATH_INFO'] == '/newticket' and (not 'preview' in req.args)">
+
     <xi:include href="site_newticket.cs"><xi:fallback /></xi:include>
   </py:if>
-  ${select('*')} 
+  ${select('*')}
+
 </form>
 }}}
 
 Also note that the ```site.html``` (despite its name) can be put in a common templates directory - see the ```[inherit] templates_dir``` option. This could provide easier maintainence (and a migration path from 0.10 for larger installations) as one new global ```site.html``` file can be made to include any existing header, footer and newticket snippets.
 
 == Project List ==
-You can use a custom Genshi template to display the list of projects if you are using Trac with multiple projects.  
+You can use a custom Genshi template to display the list of projects if you are using Trac with multiple projects. 
+
 
 The following is the basic template used by Trac to display a list of links to the projects.  For projects that could not be loaded it displays an error message. You can use this as a starting point for your own index template.
 
@@ -167,17 +176,17 @@ SetEnv TRAC_ENV_INDEX_TEMPLATE /path/to/template
 }}}
 
 For [wiki:TracStandalone], you'll need to set up the ```TRAC_ENV_INDEX_TEMPLATE` environment variable in the shell used to launch tracd:
- - Unix
+* Unix
    ```sh
 $ export TRAC_ENV_INDEX_TEMPLATE=/path/to/template
    ```
- - Windows
+* Windows
    ```sh
 $ set TRAC_ENV_INDEX_TEMPLATE=/path/to/template
    ```
 
 ----
-See also [[TracGuide]], [[TracIni]]
+See also TracGuide, [[TracIni]]
 
 
 

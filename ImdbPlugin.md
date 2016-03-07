@@ -18,7 +18,8 @@ Usage:
   5. Create a page named "ImdbTop250NotSeen", when it is opened for the first time, the contents should be automatically filled with all of the movies from the ImdbTop250 (because you haven't marked them yet as seen)
   6. Create a page named "WatchedMovies" and enter the imdb movie IDs there of the movies you have seen. IDs are in the format "tt1234567" that you can see in IMDB web site's URLs.
   7. Go back to "ImdbTop250NotSeen" and the changes should be reflected there.
-  8. Whenever the top250 list is updated on the web, you can just select "Update from IMDB" and your lists will be automatically updated. 
+  8. Whenever the top250 list is updated on the web, you can just select "Update from IMDB" and your lists will be automatically updated.
+
 
 NOTE:
   * ImdbTop250 and ImdbTop250NotSeen contents are DELETED when automatically updating, not not edit them or your changes will get lost in the next update.

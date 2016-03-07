@@ -22,13 +22,15 @@ def resetPresentation(wiki, evt):
     wikiData = wiki.getWikiData()
     if wikiData is None:
         return
-    
+   
+
     for word in wikiData.getAllDefinedWikiPageNames():
         try:
             wikiData.setPresentationBlock(word, "")
         except:
             traceback.print_exc()
-    
+   
+
     wikiData.commit()
 ```
 

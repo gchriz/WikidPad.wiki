@@ -1,15 +1,19 @@
 # Introduction
+
 This plugin is used to enable Emacs-style keyboard shortcuts for editing.
 
 You may need disable mnemonics to use all the Alt shortcuts.
 Add following line in `~/.gtkrc` file
- 
+
+
 ```
-gtk-enable-mnemonics = 0 
+gtk-enable-mnemonics = 0
+
 ```
 
 
 # Usage
+
 * Ctrl+N: Move cursor vertically down one line.
 * Ctrl+P: Move cursor vertically up one line.
 * Ctrl+E: Move point to end of current line.

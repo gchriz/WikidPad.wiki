@@ -1,13 +1,15 @@
-TagView adds functions, scripts and plugins for using the [[TagMetaphor]] in [[WikidPad]]. To use this additional view, add the Tags.py file to your [[UserExtensionsFolder]]. Its working well, but still in progress - i'm cleaning it up and introducing [[TagExpressions]], and thinking about [[CombiningTagsAndCategoryLookups]]  
+TagView adds functions, scripts and plugins for using the [[TagMetaphor]] in WikidPad. To use this additional view, add the Tags.py file to your UserExtensionsFolder. Its working well, but still in progress - i'm cleaning it up and introducing TagExpressions, and thinking about [[CombiningTagsAndCategoryLookups]] 
+
 
 The functions and plugins below, assume that you use [[WikidPadAttributes]] [tag:tagname] (comment from Helge: "tagname" must be all lowercase I think.)
 
 * to quick enter '[tag:' to your wikipages, press Ctrl-F3
 * to print list of pages tagged with user-entered list of tags, Ctrl-F1
 
-Copy the code below into a file called Tags.py in your [[UserExtensionsFolder]]. 
+Copy the code below into a file called Tags.py in your UserExtensionsFolder.
 
-_20090228: minor adjustments made by wwwald for compatibility with [[WikidPad]] 2.0 alpha versions.''''Note: this version also incorporates the code to avoid having to edit [[WikidPadHooks]].py, mentioned near the bottom of this page._
+
+_20090228: minor adjustments made by wwwald for compatibility with [[WikidPad]] 2.0 alpha versions.__Note: this version also incorporates the code to avoid having to edit WikidPadHooks.py, mentioned near the bottom of this page._
 
 ```
 """ Tags.py
@@ -20,7 +22,8 @@ _20090228: minor adjustments made by wwwald for compatibility with [[WikidPad]] 
 jaysen naidoo 2007/03/20
 changelog:
     v1.2 - 20080303: add [import_scripts:ScriptsForTagPages] statement to bottom of any gen'd Tag page.to genTags()
-    
+   
+
 todo:
     #TODO: a FindPagesByTags form with a TagCloud
     #TODO: include negative tags here. eg. tag1+tag2-tag3
@@ -60,7 +63,8 @@ def setArea(ed,headerStr = 'auto',showTime=True):
     ed.GotoPos(pos1)
     if showTime:         # write date and time of generation:
         from time import strftime
-        ed.ReplaceSelection(strftime("..Generated at %Y.%m.%d - %X:\n"))  
+        ed.ReplaceSelection(strftime("..Generated at %Y.%m.%d - %X:\n")) 
+
 
 #---wikiword functions---#000000#FEC849------------------------------------------
 def getEditorControl(wikidPad):
@@ -126,10 +130,13 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
         if heading is supplied its used instead of the default
     """
     ed = getEditorControl(wikidPad)
-    #ed.AppendText(str(wikidPad))    
-    pages = getPagesByAllTags(wikidPad,tags) 
+    #ed.AppendText(str(wikidPad))   
 
-    #set area and display pages:    
+    pages = getPagesByAllTags(wikidPad,tags)
+
+
+    #set area and display pages:   
+
     tagnames = " AND ".join('*'+tag+'*' for tag in tags)
     if heading == '':
         heading = 'pages with TAGS = ' + tagnames
@@ -137,7 +144,8 @@ def showPagesByAllTags(wikidPad,tags,sorted=True,heading=''):
     else:
         setArea(ed,heading)
         ed.AddText('pages with TAGS = %s\n' %tagnames)
-    
+   
+
     if sorted:
         pages.sort()
     if version > "1.9":
@@ -170,7 +178,8 @@ def genTags(wikidPad,wikiWord):
             tags =[wikiWord[3:]] #handles single tag
         ed = wikidPad.getActiveEditor()
         showPagesByAllTags(wikidPad,tags)
-        
+       
+
         # add [import_scripts: ScriptsForTagPages]
         ##importStr = "[import_scripts:ScriptsForTagPages]"
         ##if ed.FindText(0, ed.GetLength(), importStr,   0)<0:
@@ -193,7 +202,8 @@ def describeMenuItems(wiki):
             (displayPagesByTags, "Pages By Tags\tCtrl-F3", "print pages by tags"))
 
 def displayPagesByTags(wiki,evt):
-    """ asks for a list of tags,(separate multiple tags by '+' without spaces), 
+    """ asks for a list of tags,(separate multiple tags by '+' without spaces),
+
     and prints out a list of pages with all those tags
     """
     taglist = wiki.stdDialog("text","Show pages with following Tags","insert Tags you're looking for  (separate multiple tags by '+' without spaces)")
@@ -206,7 +216,8 @@ def displayPagesByTags(wiki,evt):
 
 def addTag(wiki,evt):
     """ prints the text needed to create a tag '[tag:' at the cursor
-    """ 
+    """
+
     ed = getEditorControl(wiki)
     ed.AddText('[tag:')
     tagNamePos = ed.GetCurrentPos()
@@ -214,12 +225,13 @@ def addTag(wiki,evt):
     ed.GotoPos(tagNamePos)
 ```
 
-Auto-generated lists of pages can be placed into a page named with the form [[TagTag1Tag2Tag3]] (comment from Helge: Each Tag must begin with a capital letter). for example [[TagWikidpadScripts]] will automatically list all pages tagged with 'wikidpad' and 'scripts'. To use this, paste the following into the your [[WikidPadHooks]].py file
+Auto-generated lists of pages can be placed into a page named with the form [[TagTag1Tag2Tag3]] (comment from Helge: Each Tag must begin with a capital letter). for example [[TagWikidpadScripts]] will automatically list all pages tagged with 'wikidpad' and 'scripts'. To use this, paste the following into the your WikidPadHooks.py file
 ```
 import sys
 userextpath = 'C:\\Program Files\\WikidPad\\user_extensions' #replace this path with your wikidpad location if different
 if userextpath not in sys.path:
-    sys.path.append(userextpath) 
+    sys.path.append(userextpath)
+
 import Tags
 ```
 and the following in the openedWikiWord definition:
@@ -229,9 +241,9 @@ if wikiWord[:3] == "Tag" and wikiWord[3].isupper():
 ```
 
 
-Note: You can avoid changing the file [[WikidPadHooks]].py only for making the above automatic.
+Note: You can avoid changing the file WikidPadHooks.py only for making the above automatic.
 
-Just change the following line in the [[TagsView]].py (or Tags.py, however you named it):
+Just change the following line in the TagsView.py (or Tags.py, however you named it):
 ```
 WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 ```
@@ -249,7 +261,8 @@ def openedWikiWord(docPagePresenter, wikiWord):
 That works in [[WikidPad]] 1.9.
 Perhaps it's needed to change "docPagePresenter" to "wikidPad" in version 1.8.
 
-## If you have [[CamelCase]]-linking turned off
+## If you have CamelCase-linking turned off
+
 You should replace
 ```
     for pagename in pages:

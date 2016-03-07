@@ -1,16 +1,20 @@
 # Support for [[InterWiki]] links
+
 _(since [milestone:0.10])_
 
 ## Definition
+
 An [[InterWiki]] link can be used for referring to a Wiki page
 located in another Wiki system, and by extension, to any object
-located in any other Web application, provided a simple URL 
+located in any other Web application, provided a simple URL
+
 mapping can be done.
 
 At the extreme, [[InterWiki]] prefixes can even be used to simply introduce
-links to new protocols, such as ```tsvn:``` used by [[TortoiseSvn]].
+links to new protocols, such as ```tsvn:``` used by TortoiseSvn.
 
 ## Link Syntax
+
 ```
 <target_wiki>(:<identifier>)+
 ```
@@ -20,11 +24,13 @@ followed by a colon (e.g. ```MeatBall:```),
 followed by a page specification in the target.
 Note that, as for [[InterTrac]] prefixes, **[[InterWiki]] prefixes are case insensitive**.
 
-The target Wiki URL is looked up in the [[InterMapTxt]] wiki page, 
-modelled after [[MeatBall]]:[[InterMapTxt]].
+The target Wiki URL is looked up in the [[InterMapTxt]] wiki page,
+
+modelled after MeatBall:InterMapTxt.
 
 In addition to traditional [[InterWiki]] links, where the target
-is simply _appended_ to the URL, 
+is simply _appended_ to the URL,
+
 Trac supports parametric [[InterWiki]] URLs:
 identifiers ```$1```, ```$2```, ... in the URL
 will be replaced by corresponding arguments.
@@ -32,6 +38,7 @@ The argument list is formed by splitting the page identifier
 using the ":" separator.
 
 ## Examples
+
 If the following is an excerpt of the [[InterMapTxt]] page:
 
 ```
@@ -44,7 +51,8 @@ This page is modelled after the MeatBall:InterMapTxt page.
 In addition, an optional comment is allowed after the mapping.
 ----
 {{{
-PEP      http://www.python.org/peps/pep-$1.html           # Python Enhancement Proposal $1 
+PEP      http://www.python.org/peps/pep-$1.html           # Python Enhancement Proposal $1
+
 Trac-ML  http://thread.gmane.org/gmane.comp.version-control.subversion.trac.general/$1  # Message $1 in Trac Mailing List
 
 tsvn     tsvn:                                            # Interact with TortoiseSvn
@@ -57,14 +65,15 @@ MoinMoin http://moinmoin.wikiwikiweb.de/
 ```
 }}}
 
-Then, 
-* ```MoinMoin:InterWikiMap``` should be rendered as [[MoinMoin]]:[[InterWikiMap]]
+Then,
+
+* ```MoinMoin:InterWikiMap``` should be rendered as MoinMoin:[[InterWikiMap]]
    and the _title_ for that link would be "InterWikiMap in MoinMoin"
 * ```Trac-ML:4346``` should be rendered as Trac-ML:4346
    and the _title_ for that link would be "Message 4346 in Trac Mailing List"
 
 ----
-See also: [[InterTrac]], [[InterMapTxt]]
+See also: InterTrac, InterMapTxt
 
 
 

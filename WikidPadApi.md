@@ -1,10 +1,13 @@
 # [[WikidPad]] Api
+
 **Q: Which version(s) of [[WikidPad]] does this API apply to?**
 
 ## wikidPad functions
+
 ```
 newWiki(wikiName, wikiDir)
-    create a new wiki     
+    create a new wiki    
+
 
 openWiki(wikiConfigFile, wikiWordToOpen)
     open a wiki, and optionally a page in that wiki.
@@ -48,19 +51,26 @@ saveCurrentWikiPage()
 showWikiWordOpenDialog()
 showWikiWordRenameDialog()
 showWikiWordRenameConfirmDialog()
-showSearchDialog()               
-showSavedSearchesDialog()        
-showWikiWordDeleteDialog()       
-showFindReplaceDialog()          
+showSearchDialog()              
+
+showSavedSearchesDialog()       
+
+showWikiWordDeleteDialog()      
+
+showFindReplaceDialog()         
+
 
 displayMessage(title, msg)
     Popup a dialog with the message passed in.
 
 displayErrorMessage(errorStr, exception)
-    Popup an exception dialog.          
-```                                     
+    Popup an exception dialog.         
+
+```                                    
+
 
 ## wikidPad variables
+
 ```
 globalConfigDir
     The directory of the wikidPad.config file.
@@ -100,15 +110,19 @@ currentWikiPage
 
 editor
     The text editor for wikidPad. This is a wxStyledTextCtrl. More on this below.
-```                                                                              
+```                                                                             
+
 
 ## wikiData - The wiki database interface
+
 ```
 getPage(wikiWord, itemsToLoad)
     Get the data for a wiki word. Pass in an array of strings for the items to load.
-    Valid items are: info, parents, children, props, todos.                         
+    Valid items are: info, parents, children, props, todos.                        
+
     For performance you specify which items should be loaded from the db. If you only
-    need info and children call:                                                     
+    need info and children call:                                                    
+
 
     getPage(word, ["info", "children"])
 
@@ -130,24 +144,30 @@ getAllRelations()
     Get all of the relationships in the wiki. Returns array of tuples, (word, relatedTo).
 
 getWikiWordsStartingWith(string)
-getWikiWordsWith(string)        
+getWikiWordsWith(string)       
+
 getWikiWordsModifiedWithin(days)
-getParentLessWords()            
+getParentLessWords()           
+
 
 renameWord(word, toWord)
-    Rename a wiki word. 
+    Rename a wiki word.
+
 
 deleteWord(word)
     Delete a wiki word.
 
 getWordsWithPropertyValue(key, value)
     Get all of the wiki words with a certain property value. For example
-    getWordsWithPropertyValue("icon", "pin") would get all of the wiki  
-    words with "icon" set to "pin".                                     
+    getWordsWithPropertyValue("icon", "pin") would get all of the wiki 
+
+    words with "icon" set to "pin".                                    
+
 
 findBestPathFromWordToWord(word, toWord)
     Returns the shortest path in the wiki from "word" to "toWord". Returned
-    as an array of wiki words.                                             
+    as an array of wiki words.                                            
+
 
 search(forPattern)
     Search the entire wiki using a regex.
@@ -158,6 +178,7 @@ getTodos()
 ```
 
 ## wikiPage object
+
 ```
 wikiWord
     The word.
@@ -182,9 +203,11 @@ getContent()
 
 save()
     Save the changes to this page to disk.
-```                                       
+```                                      
+
 
 ## tree control
+
 ```
 collapse()
     collapse the tree.

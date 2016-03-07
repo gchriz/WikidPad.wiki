@@ -1,8 +1,10 @@
-The scripts shown here use the [[DynamicTodoList]] script as found in Erik Neumann 's [[GettingThingsDone]] script, but changed to add functionality which sorts the page according to TAG words or todo.TYPE. 
+The scripts shown here use the [[DynamicTodoList]] script as found in Erik Neumann 's [[GettingThingsDone]] script, but changed to add functionality which sorts the page according to TAG words or todo.TYPE.
+
 
 there's a few versions here, starting with...
 
 ### [[SortedTodos]] by Jaysen Naidoo
+
 it works with all [[WikiWords]] starting with [[ToDo]] / TODO / Todo:
 
 * Opening a page called [[ToDo]] -> generates a list of ALL Todos with 'todo' in it
@@ -16,9 +18,9 @@ Todos that have more than one Tag Word in it are displayed in the category that 
 **How To Use This Script :**
 
 * Create **user_extensions** directory under your [[WikidPad]] directory
-* Copy there "[[WikidPadHooks]].py" and "[[WikiSyntax]].py" from **extensions** directory
-* Never edit original files in **extensions_', only copies in '_user_extensions** directory
-* Edit **[[WikidPadHooks]].py_' file: add following script into '_openedWikiWord** function
+* Copy there "WikidPadHooks.py" and "WikiSyntax.py" from **extensions** directory
+* Never edit original files in **extensions**, only copies in **user_extensions** directory
+* Edit **WikidPadHooks.py** file: add following script into **openedWikiWord** function
 * **CLOSE AND RESTART** [[WikidPad]] to activate the changes
 
 
@@ -45,7 +47,8 @@ def openedWikiWord(wikidPad, wikiWord):
                 ('VeryLow','Tagged as Very LOW')]
 
         srchstr = wikiWord[4:]
-    
+   
+
         # get all todos with 'todo' in them to seperate list to be used here:
         todosFull = wikidPad.wikiData.getTodos()
         todos = [todo for todo in todosFull if ('todo' in todo[1] and srchstr in todo[1]) ]
@@ -56,18 +59,22 @@ def openedWikiWord(wikidPad, wikiWord):
         st = editor.PositionFromLine(1+editor.LineFromPosition(st))
         editor.SetSelection(st, editor.GetLength())
         editor.ReplaceSelection("\n")
-    
+   
+
         # handle the page by displaying all keywords with srchstr  -> list all todos :
         tagAdded = True    #used to stop two spacers in a row
-        
+       
+
         for tag in tags:
             wroteHeader = False   #used to make sure that header is written only once - in a non-empty category
-            
+           
+
             # handle special tag '_spec.SPACER' by writing SPACERs in the tag list:
             if tag[0] == '_spec.SPACER' and tagAdded:
                 editor.AddText('\n' + ('-'*70) + '\n')
                 tagAdded = False
-    
+   
+
             # handle special NOTAG in the tag list
             # This displays all untagged todos   :
             elif tag[0] == '_spec.NOTAGS':
@@ -77,7 +84,8 @@ def openedWikiWord(wikidPad, wikiWord):
                         if t[0] in todo[1]:
                             foundTag = True
                             break
-                        
+                       
+
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
                             editor.AddText('\n++ ' + tag[1] + ' :\n')
@@ -87,7 +95,8 @@ def openedWikiWord(wikidPad, wikiWord):
 
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
-    
+   
+
             # handle normal Tags - write the todos for that tag:
             else:
                 for todo in todos:
@@ -99,15 +108,17 @@ def openedWikiWord(wikidPad, wikiWord):
                         editor.AddText(' * '+ str(todo[0]) + ': '+  s[s.find(':')+1:] + '\n')
                         todos[todos.index(todo)] = ('DEL','DEL') #marks that todo to be ignored
                         tagAdded = True
-   
+  
+
 ```
 
 
 **Alternative using todos.py :**
 
 * save Todos.py (attached to this wiki page) in \user_extensions folder
-* change [[WikidPadHooks]].py is as follows :
-  * add the following to use todo.py (i'm not sure if this is the best or only way to do this).. 
+* change WikidPadHooks.py is as follows :
+  * add the following to use todo.py (i'm not sure if this is the best or only way to do this)..
+
 ```python
 from sys import path
 path.append("C:\Program Files\WikidPad\user_extensions")  # replace this with the location of your Todos.py file
@@ -133,14 +144,16 @@ editor = wikidPad.editor
 ```
 
 to
- 
+
+
 ```
 editor = wikidPad.activeEditor
 ```
 
 ----
 
-It would be cleaner to use 
+It would be cleaner to use
+
 
 ```
 editor = wikidPad.getActiveEditor()
@@ -149,12 +162,14 @@ editor = wikidPad.getActiveEditor()
 instead.
 
 ### Mods from Mike Crowe
+
 Email me at mike at mikeandkellycrowe dot com
 
 I wanted my list to have dynamic tags, rather than the pre-defined tags always being hard-coded.  Added code to scan todos for unknown tags, append them with description of "Tagged (tag)":
 _Notes_:
 * For dumb people like me, make sure you put it in _openedWikiWord_ and not _openWikiWord_.  Big Difference  ;)
-* This is compatible with 1.7a.  
+* This is compatible with 1.7a. 
+
 * In your main page, enter a link of ![Todo] to activate
 Code:
 ```python
@@ -179,7 +194,8 @@ def openedWikiWord(wikidPad, wikiWord):
                 ('Low','Tagged as LOW'),
                 ('_spec.SPACER',''),
                 ('VeryLow','Tagged as Very LOW')]
-        
+       
+
         # MikeCrowe -- Untagged always at end of list
         tagEnd = [
                 ('_spec.SPACER',''),
@@ -187,7 +203,8 @@ def openedWikiWord(wikidPad, wikiWord):
 
 
         srchstr = wikiWord[4:]
-    
+   
+
         # get all todos with 'todo' in them to seperate list to be used here:
         todosFull = wikidPad.wikiData.getTodos()
         todos = [todo for todo in todosFull if ('todo' in todo[1]) ] # and srchstr in todo[1]) ]
@@ -216,12 +233,14 @@ def openedWikiWord(wikidPad, wikiWord):
 
         for tag in tags:
             wroteHeader = False   #used to make sure that header is written only once - in a non-empty category
-            
+           
+
             # handle special tag '_spec.SPACER' by writing SPACERs in the tag list:
             if tag[0] == '_spec.SPACER' and tagAdded:
                 editor.AddText('\n' + ('-'*70) + '\n')
                 tagAdded = False
-    
+   
+
             # handle special NOTAG in the tag list
             # This displays all untagged todos   :
             elif tag[0] != '_spec.NOTAGS':
@@ -242,7 +261,8 @@ def openedWikiWord(wikidPad, wikiWord):
                         if t[0] in todo[1]:
                             foundTag = True
                             break
-                        
+                       
+
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
                             editor.AddText('\n++ ' + tag[1] + ' :\n')
@@ -256,9 +276,11 @@ def openedWikiWord(wikidPad, wikiWord):
 
 
 ### Another version by Christian Ziemski
+
 Loosely based on the above and [[GettingThingsDone]] I wrote my own version.
 
-Due to handling issues I stored it on my site and not here in the wiki. 
+Due to handling issues I stored it on my site and not here in the wiki.
+
 Probably I'll change that later.
 
 Here is the address: http://www.ziemski.net/wikidpad/

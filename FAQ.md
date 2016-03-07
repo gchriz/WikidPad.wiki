@@ -1,4 +1,4 @@
-See [[FrequentlyAskedQuestions]].
+See FrequentlyAskedQuestions.
 
 
 

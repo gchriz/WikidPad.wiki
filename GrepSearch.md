@@ -1,17 +1,21 @@
 # GrepSearch Plugin
+
 Unfortunately [[WikidPads]] built-in search can be a little slow when searching a large number of files.
 
 The plugin below is a quick hack to allow searching a via grep from within Wikidpad. If you do a large amount of searching you will notice a dramatic speedup (especially on subsequent searches due to caching).
 
 ## Notes
+
 * It is not particularly polished code and is missing a few features that I may add in the future.
 * WARNING: your search is passed to the shell 'grep -ni "{--your search term--}" {--your wiki data dir--/*.wiki}' when searching.
 
 ## Requirements
+
 Grep - Should be installed by default on all *nix based os' (It may well work on windows if you install [grep](http://gnuwin32.sourceforge.net/packages/grep.htm) or another compatible clone)
 
 
 ## Code
+
 ```
 import os, wx, subprocess, re
 from collections import defaultdict
@@ -76,9 +80,12 @@ class ResultsList(wx.HtmlListBox):
                 #print self.parent.search_string
 
                 editor.SearchAnchor()
-                editor.SearchNext(wx.stc.STC_FIND_REGEXP, self.parent.search_string) 
-                #editor.SetCaretLineVisible(True) 
-                #editor.SetCaretLineBack("red") 
+                editor.SearchNext(wx.stc.STC_FIND_REGEXP, self.parent.search_string)
+
+                #editor.SetCaretLineVisible(True)
+
+                #editor.SetCaretLineBack("red")
+
 
 
 class GrepDialog(wx.Dialog):
@@ -151,7 +158,8 @@ class GrepDialog(wx.Dialog):
         #t.join()
 
     def LoadResults(self):
-        
+       
+
         results = []
         pages = set()
 

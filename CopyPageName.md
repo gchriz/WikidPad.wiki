@@ -5,7 +5,8 @@
 # Copies the name of the current page to the clipboard.
 # The keybindung as it is now in code (Ctrl-t) will only work if you put
 # ShowTreeControl=""
-# into your KeyBindings.py, because otherwise ShowTreeControls lives on that key. 
+# into your KeyBindings.py, because otherwise ShowTreeControls lives on that key.
+
 # Or change the "Ctrl-t" in the code.
 
 import re

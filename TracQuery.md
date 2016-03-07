@@ -1,11 +1,14 @@
 # Trac Ticket Queries
+
 [[TracGuideToc]]
 
-In addition to [reports](TracReports), Trac provides support for _custom ticket queries_, used to display lists of tickets meeting a specified set of criteria. 
+In addition to [reports](TracReports), Trac provides support for _custom ticket queries_, used to display lists of tickets meeting a specified set of criteria.
 
-To configure and execute a custom query, switch to the _View Tickets'' module from the navigation bar, and select the ''Custom Query_ link.
+
+To configure and execute a custom query, switch to the _View Tickets_ module from the navigation bar, and select the _Custom Query_ link.
 
 ## Filters
+
 When you first go to the query page the default filters will display all open tickets, or if you're logged in it will display open tickets assigned to you.  Current filters can be removed by clicking the button to the right with the minus sign on the label.  New filters are added from the pulldown list in the bottom-right corner of the filters box.  Filters with either a text box or a pulldown menu of options can be added multiple times to perform an _or_ of the criteria.
 
 You can use the fields just below the filters box to group the results based on a field, or display the full description for each ticket.
@@ -13,16 +16,21 @@ You can use the fields just below the filters box to group the results based on 
 Once you've edited your filters click the _Update_ button to refresh your results.
 
 ## Navigating Tickets
-Clicking on one of the query results will take you to that ticket.  You can navigate through the results by clicking the _Next Ticket'' or ''Previous Ticket'' links just below the main menu bar, or click the ''Back to Query_ link to return to the query page.  
 
-You can safely edit any of the tickets and continue to navigate through the results using the _Next/Previous/Back to Query'' links after saving your results.  When you return to the query ''any tickets which was edited_ will be displayed with italicized text.  If one of the tickets was edited such that [[html(<span style="color: grey">it no longer matches the query criteria </span>)]] the text will also be greyed. Lastly, if **a new ticket matching the query criteria has been created**, it will be shown in bold. 
+Clicking on one of the query results will take you to that ticket.  You can navigate through the results by clicking the _Next Ticket_ or _Previous Ticket_ links just below the main menu bar, or click the _Back to Query_ link to return to the query page. 
+
+
+You can safely edit any of the tickets and continue to navigate through the results using the _Next/Previous/Back to Query_ links after saving your results.  When you return to the query _any tickets which was edited_ will be displayed with italicized text.  If one of the tickets was edited such that [[html(<span style="color: grey">it no longer matches the query criteria </span>)]] the text will also be greyed. Lastly, if **a new ticket matching the query criteria has been created**, it will be shown in bold.
+
 
 The query results can be refreshed and cleared of these status indicators by clicking the _Update_ button again.
 
 ## Saving Queries
+
 While Trac does not yet allow saving a named query and somehow making it available in a navigable list, you can save references to queries in Wiki content, as described below.
 
 ### Using [[TracLinks]]
+
 You may want to save some queries so that you can come back to them later.  You can do this by making a link to the query from any Wiki page.
 ```
 [query:status=new|assigned|reopened&version=1.0 Active tickets against 1.0]
@@ -32,7 +40,7 @@ You may want to save some queries so that you can come back to them later.  You 
 Which is displayed as:
   [query:status=new|assigned|reopened&version=1.0 Active tickets against 1.0]
 
-This uses a very simple query language to specify the criteria (see [Query Language](TracQuery#[[QueryLanguage]])).
+This uses a very simple query language to specify the criteria (see [Query Language](TracQuery#QueryLanguage)).
 
 Alternatively, you can copy the query string of a query and paste that into the Wiki link, including the leading ```?``` character:
 ```
@@ -44,7 +52,8 @@ Which is displayed as:
   [query:?status=new&status=assigned&status=reopened&group=owner Assigned tickets by owner]
 
 ### Using the ```[[TicketQuery]]``` Macro
-The [[TicketQuery]] macro lets you display lists of tickets matching certain criteria anywhere you can use [[WikiFormatting]].
+
+The [[TicketQuery]] macro lets you display lists of tickets matching certain criteria anywhere you can use WikiFormatting.
 
 Example:
 ```
@@ -54,7 +63,7 @@ Example:
 This is displayed as:
   [[TicketQuery(version=0.6|0.7&resolution=duplicate)]]
 
-Just like the [query: wiki links](TracQuery#[[UsingTracLinks]]), the parameter of this macro expects a query string formatted according to the rules of the simple [ticket query language](TracQuery#[[QueryLanguage]]).
+Just like the [query: wiki links](TracQuery#UsingTracLinks), the parameter of this macro expects a query string formatted according to the rules of the simple [ticket query language](TracQuery#QueryLanguage).
 
 A more compact representation without the ticket summaries is also available:
 ```
@@ -93,7 +102,7 @@ All of these operators can also be negated:
 || **!$=** || the field content does not end with any of the values ||
 
 ----
-See also: [[TracTickets]], [[TracReports]], [[TracGuide]]
+See also: TracTickets, TracReports, TracGuide
 
 
 

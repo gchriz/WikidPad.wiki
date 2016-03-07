@@ -1,16 +1,21 @@
 ## Commandline insertion plugin
+
 Very simple plugin that executes a cmdline command and inserts the output in your page. Make sure the command you use does not prompt for userinput otherwise wikidpad will keep waiting for it and you have to kill the wikidpad process.
 
 ## Update 2008-12-02
+
 I have added a simple security mechanism. The default setting for this plugin is that a cmdline tag needs a security token, which has to be set first in the options. Otherwise the command will not be executed. Keep your security token to yourself and keep the security on. This security mechanism offers some protection when you paste in foreign content into your wiki but it still allows you to do really stupid things. _The security mechanism can be turned off but this is not recommended._ **If you can not be trusted with the power of shell commands then using this plugin is not recommended.**
 
 ## WARNING
-**Before installing this plugin make sure you understand what it does. If you install this plugin and the string `[:cmdline: "SOME DESTRUCTIVE COMMAND"]` is present in your page and you turned of the security token or added the security token to your cmdline tag, then upon previewing your page the "SOME DESTRUCTIVE COMMAND" will be send to your operating system shell and executed WITHOUT WARNING. If you decide to install this plugin, make sure you understand the risk. Copying content in your page or opening somebody elses wiki and previewing it can be potentially dangerous when this plugin is installed and the security mechanism is turned off. Use it at your own risk.** 
+
+**Before installing this plugin make sure you understand what it does. If you install this plugin and the string `[:cmdline: "SOME DESTRUCTIVE COMMAND"]` is present in your page and you turned of the security token or added the security token to your cmdline tag, then upon previewing your page the "SOME DESTRUCTIVE COMMAND" will be send to your operating system shell and executed WITHOUT WARNING. If you decide to install this plugin, make sure you understand the risk. Copying content in your page or opening somebody elses wiki and previewing it can be potentially dangerous when this plugin is installed and the security mechanism is turned off. Use it at your own risk.**
+
 
 See also the forum thread about this: http://tech.groups.yahoo.com/group/wikidPad/message/4666
 
 
 ## Examples
+
 For example, adding the insertion command below in your page will result in the directory listing being inserted in your page.
 ```
 [:cmdline: "dir /b"]
@@ -25,7 +30,8 @@ Example with an example security token which must have been set in the options p
 
 
 ## Sourcecode
-Save the code below to a file called [[CmdLineIns]].py in your user_extensions folder in the wikidpad program folder.
+
+Save the code below to a file called CmdLineIns.py in your user_extensions folder in the wikidpad program folder.
 ```
 """
 2008-12-02: added simple security mechanism
@@ -65,7 +71,8 @@ class CmdLineHandler:
         self.app = app
         self.securityToken = None
         self.useSecurityToken = None
-        
+       
+
     def taskStart(self, exporter, exportType):
         """
         This is called before any call to createContent() during an
@@ -74,13 +81,16 @@ class CmdLineHandler:
         preview or a single page or a set of pages for export.
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        
-        Calls to createContent() will only happen after a 
+       
+
+        Calls to createContent() will only happen after a
+
         call to taskStart() and before the call to taskEnd()
         """
         self.securityToken = self.app.getGlobalConfig().get("main",
                 "plugin_cmdLine_security_token", u"")
-        
+       
+
         self.useSecurityToken = str(self.app.getGlobalConfig().get("main",
                 "plugin_cmdLine_use_security_token", u"")) == "True"
 
@@ -99,7 +109,8 @@ class CmdLineHandler:
 
         exporter -- Exporter object calling the handler
         exportType -- string describing the export type
-        insToken -- insertion token to create content for (see also 
+        insToken -- insertion token to create content for (see also
+
                 PageAst.Insertion)
 
         An insertion token has the following member variables:
@@ -109,9 +120,11 @@ class CmdLineHandler:
 
         Meaning and type of return value is solely defined by the type
         of the calling exporter.
-        
+       
+
         For HtmlXmlExporter a unistring is returned with the HTML code
-        to insert instead of the insertion.        
+        to insert instead of the insertion.       
+
         """
         if not insToken.value:
             # Nothing in, nothing out
@@ -131,7 +144,8 @@ class CmdLineHandler:
         try:
             # Run external application
             childIn, childOut, childErr = os.popen3(cmdline, "b")
-            
+           
+
             if u"noerror" in [a.strip() for a in insToken.appendices]:
                 childErr.read()
                 errResponse = ""
@@ -145,15 +159,18 @@ class CmdLineHandler:
         result += "*End output*\n----\n"
 
         return result
-        
-        
+       
+
+       
+
     def getExtraFeatures(self):
         """
         Returns a list of bytestrings describing additional features supported
         by the plugin. Currently not specified further.
         """
         return ()
-        
+       
+
 
 
 def registerOptions(ver, app):
@@ -182,7 +199,8 @@ class CmdLineOptionsPanel(wx.Panel):
         """
         wx.Panel.__init__(self, parent)
         self.app = app
-        
+       
+
         pt = self.app.getGlobalConfig().get("main",
                 "plugin_cmdLine_security_token", u"")
         self.securityTokenField = wx.TextCtrl(self, -1, pt)
@@ -229,7 +247,8 @@ class CmdLineOptionsPanel(wx.Panel):
         """
         Called when panel is shown or hidden. The actual wxWindow.Show()
         function is called automatically.
-        
+       
+
         If a panel is visible and becomes invisible because another panel is
         selected, the plugin can veto by returning False.
         When becoming visible, the return value is ignored.
@@ -241,7 +260,8 @@ class CmdLineOptionsPanel(wx.Panel):
         Called when "OK" is pressed in dialog. The plugin should check here if
         all input values are valid. If not, it should return False, then the
         Options dialog automatically shows this panel.
-        
+       
+
         There should be a visual indication about what is wrong (e.g. red
         background in text field). Be sure to reset the visual indication
         if field is valid again.
@@ -249,7 +269,8 @@ class CmdLineOptionsPanel(wx.Panel):
         if self.useSecurityTokenCheckBox.GetValue():
             token = self.securityTokenField.GetValue()
             if len(token) < 6:
-                wx.SafeShowMessage("Security alert", "Security token must be set and longer then 6 characters") 
+                wx.SafeShowMessage("Security alert", "Security token must be set and longer then 6 characters")
+
                 return False
 
         return True

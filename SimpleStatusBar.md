@@ -26,7 +26,8 @@ class StatusHandler(object):
 
     def taskEnd(self):
         pass
-    
+   
+
     def getExtraFeatures(self):
         return ()
 

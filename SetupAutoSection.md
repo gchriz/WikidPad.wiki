@@ -2,7 +2,8 @@
 
 def setArea(ed,headerStr = 'auto'):
 	""" Selects the Auto Generated Area between the '+++ <headerStr>' & '+++ end of <headerStr>' markers
-		and clears it. leaving the cursor ready for insertion in the (now empty) area. 
+		and clears it. leaving the cursor ready for insertion in the (now empty) area.
+
 		If area isnt found - its created
 	"""
 	sectBegin = '+++ %s' %headerStr

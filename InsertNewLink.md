@@ -27,7 +27,8 @@ WIKIDPAD_PLUGIN = (("MenuFunctions",1),)
 def describeMenuItems(wiki):
 
     kb = wiki.getKeyBindings()
-    
+   
+
     return ((newLink, _(u"Insert new link") + u"\tShift-Ctrl-I" +
             kb.Plugin_new_link, _(u"Insert new link")),)
 
@@ -43,7 +44,8 @@ def newLink(wiki, evt):
     else:
     	candidates = wiki.getWikiData().getWikiLinksStartingWith(u"New",
             	includeAliases=True)
-       
+      
+
     candidates = filter(lambda w: _testRE.match(w), candidates)
     numbers = map(lambda w: int(w[3:]), candidates)
 

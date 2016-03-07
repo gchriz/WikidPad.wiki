@@ -16,7 +16,7 @@
 **SECTION : Startup Problems:**
 
 * In General:
- If there is a directory "user_extensions" in your [[WikidPad]] installation directory then rename it and restart [[WikidPad]]. If it works now then one of the installed user extensions causes the problem.
+ If there is a directory "user_extensions" in your [[WikidPad]] installation directory then rename it and restart WikidPad. If it works now then one of the installed user extensions causes the problem.
 
 * Symptom:
  On [[WikidPad]] application startup, the following message appears:
@@ -24,10 +24,10 @@
  The application closes.
 
 * Cause:
- The file "[[WikiSyntax]].py" was changed in 1.20beta. Your own old modified version is not compatible.
+ The file "WikiSyntax.py" was changed in 1.20beta. Your own old modified version is not compatible.
 
 * Fix:
- Go to your "user_extensions" directory and rename file "[[WikiSyntax]].py" with some other filename extension, for example "[[WikiSyntax]].py.do_not_load". Restart [[WikidPad]] and everything should be ok. Next compare the two [[WikiSyntax]].py files and copy your modifications from old to new.
+ Go to your "user_extensions" directory and rename file "WikiSyntax.py" with some other filename extension, for example "WikiSyntax.py.do_not_load". Restart [[WikidPad]] and everything should be ok. Next compare the two WikiSyntax.py files and copy your modifications from old to new.
 
 * Symptom:
 ```

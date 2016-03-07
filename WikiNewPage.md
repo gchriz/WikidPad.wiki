@@ -1,4 +1,5 @@
 # Steps to Add a New Wiki Page
+
 [[TracGuideToc]]
 
 1. Choose a name for your new page. See [[WikiPageNames]] for naming conventions.
@@ -9,7 +10,7 @@
 
 You can skip the second step by entering the [[CamelCase]] name of the page in the quick-search field at the top of the page. But note that the page will effectively be "orphaned" unless you link to it from somewhere else.
 ----
-See also: [[TracWiki]], [[PageTemplates]], [[WikiFormatting]], [[TracLinks]], [[WikiDeletePage]]
+See also: TracWiki, PageTemplates, WikiFormatting, TracLinks, [[WikiDeletePage]]
 
 
 

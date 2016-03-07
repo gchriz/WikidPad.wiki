@@ -1,4 +1,5 @@
 # Using Search
+
 Trac has a built-in search engine to allow finding occurrences of keywords and substrings in wiki pages, tickets and changeset descriptions.
 
 Using the Trac search facility is straightforward and its interface should be familiar to most users.
@@ -6,6 +7,7 @@ Using the Trac search facility is straightforward and its interface should be fa
 Apart from the [search: Search module], you will also find a small search field above the navigation bar at all time. It provides convenient access to the search module from all pages.
 
 ## "Quickjump" searches
+
 For quick access to various project resources, the quick-search field at the top of every page can be used to enter a [TracLinks wiki link], which will take you directly to the resource identified by that link.
 
 For example:
@@ -16,18 +18,23 @@ For example:
 * /trunk -- Opens the browser for the ```trunk``` directory
 
 ## Advanced
+
 ### Disabling Quickjumps
+
 To disable the quickjump feature for a search keyword - for example when searching for occurences of the literal word TracGuide - begin the query with an exclamation mark (!).
 
 ### Search Links
+
 From the Wiki, it is possible to link to a specific search, using
 ```search:``` links:
-* ```search:?q=crash``` will search for the string "crash" 
-* ```search:?q=trac+link&wiki=on``` will search for "trac" and "link" 
+* ```search:?q=crash``` will search for the string "crash"
+
+* ```search:?q=trac+link&wiki=on``` will search for "trac" and "link"
+
    in wiki pages only
 
 ----
-See also: [[TracGuide]], [[TracLinks]], [[TracQuery]]
+See also: TracGuide, TracLinks, TracQuery
 
 
 

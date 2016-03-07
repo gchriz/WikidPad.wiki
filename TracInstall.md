@@ -1,4 +1,5 @@
 # Trac Installation Guide for 0.11
+
 [[TracGuideToc]]
 
 Trac is written in the Python programming language and needs a database, [SQLite](http://sqlite.org/), [PostgreSQL](http://www.postgresql.org/), or [MySQL](http://mysql.com/). For HTML rendering, Trac uses the [Genshi](http://genshi.edgewall.org) templating system.
@@ -6,18 +7,20 @@ Trac is written in the Python programming language and needs a database, [SQLite
 What follows are generic instructions for installing and setting up Trac and its requirements. While you can find instructions for installing Trac on specific systems at [[TracInstallPlatforms]] on the main Trac site, please be sure to **first read through these general instructions** to get a good understanding of the tasks involved.
 
 ## Short - Install a released version
+
 For the quick install, make sure you have [Python-2.5](http://python.org), [easy_install](http://peak.telecommunity.com/DevCenter/EasyInstall#installing-easy-install) and SQlite-3.3.4 installed (or above).
 ```
 sudo easy_install Trac==0.11
 ```
 
 ## Requirements - also older versions possible
+
 To install Trac, the following software packages must be installed:
 
 * [Python](http://www.python.org/), version >= 2.3
  * if using mod_python together with xml-related things, use python-2.5. expat is namespaced there and does not cause apache to crash any more(see [here](http://www.dscpl.com.au/wiki/ModPython/Articles/ExpatCausingApacheCrash) for details).
  * For RPM-based systems you might also need the ```python-devel``` and ```python-xml``` packages.
- * See instructions in ["[[TracOnWindows]]/Python2.5"]
+ * See instructions in ["TracOnWindows/Python2.5"]
 * [setuptools](http://peak.telecommunity.com/DevCenter/setuptools), version >= 0.6
 * [Genshi](http://genshi.edgewall.org/wiki/Download), version >= 0.4.1
 * You also need a database system and the corresponding python drivers for it.
@@ -25,6 +28,7 @@ To install Trac, the following software packages must be installed:
 * optional if some plugins require it: [ClearSilver](http://www.clearsilver.net/)
 
 ### For SQLite
+
 * [SQLite](http://www.sqlite.org/), version 3.3.4 and above preferred.
 * If not using Python-2.5: [PySQLite](http://pysqlite.org/), version 1.x (for SQLite 2.x) or version 2.x (for SQLite 3.x), version 2.3.2 preferred. For details see [[PySqlite]]
 
@@ -33,48 +37,56 @@ _Note: It appears that PySQLite 2.x is required for Trac 0.9+/SQLite 3.x if you 
 _Note: Users of Mac OS X please take care; the Apple-supplied SQLite contains additional code to support file locking on network filesystems like AFP or SMB. This is not presently (3.3.6) in the mainline sources, so if you build your own SQLite from source it will not function correctly on such filesystems - typically it gives the error "`database is locked`". [A patch](http://www.alastairs-place.net/2006/07/sqlite_and_mac/) is available for version 3.3.6, based on Apple's code, otherwise you're probably best off using the Apple supplied version (presently 3.1.3)._
 
 ### For PostgreSQL
+
 * [PostgreSQL](http://www.postgresql.org/)
 * [psycopg2](http://initd.org/projects/psycopg2) or [pyPgSQL](http://pypgsql.sourceforge.net/)
 
 **Warning**: PostgreSQL 8.3 uses a strict type checking mechanism. To use Trac with the 8.3 Version of PostgreSQL, you will need [trac-0.11](http://trac.edgewall.org/changeset/6512) or later.
 
 ### For MySQL
+
 **Warning**: MySQL support is currently _still_ experimental. That means it works for some people, but several issues remain, in particular regarding the use of unicode and the key length in the repository cache. See [[MySqlDb]] for more detailed information.
 
 * [MySQL](http://mysql.com/), version 4.1 or later
 * [MySQLdb](http://sf.net/projects/mysql-python), version 1.2.1 or later
 
 ### Optional Requirements
-#### Version Control System
-**Please note:_' if using Subversion, Trac must be installed on the '_same machine**. Remote repositories are currently not supported.
 
-* [Subversion](http://subversion.tigris.org/), version >= 1.0. (versions recommended: 1.2.4, 1.3.2 or 1.4.2) and the **_corresponding_** Python bindings. For troubleshooting, check [[TracSubversion]]
+#### Version Control System
+
+**Please note:** if using Subversion, Trac must be installed on the **same machine**. Remote repositories are currently not supported.
+
+* [Subversion](http://subversion.tigris.org/), version >= 1.0. (versions recommended: 1.2.4, 1.3.2 or 1.4.2) and the **_corresponding**_ Python bindings. For troubleshooting, check [[TracSubversion]]
  * Trac uses the [SWIG](http://svnbook.red-bean.com/svnbook-1.1/ch08s02.html#svn-ch-8-sect-2.3) bindings included in the Subversion distribution, **not** [PySVN](http://pysvn.tigris.org/) (which is sometimes confused with the standard SWIG bindings).
  * If Subversion was already installed without the SWIG bindings, on Unix you'll need to re-```configure``` Subversion and ```make swig-py```, ```make install-swig-py```.
- * There are [pre-compiled bindings](http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=91) available for win32. 
-* Support for other version control systems is provided via third-parties. See [[PluginList]] and [[VersioningSystemBackend]].
+ * There are [pre-compiled bindings](http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=91) available for win32.
+
+* Support for other version control systems is provided via third-parties. See [[PluginList]] and VersioningSystemBackend.
 
 #### Web Server
-* A CGI-capable web server (see [[TracCgi]]), or
-* a [FastCGI](http://www.fastcgi.com/)-capable web server (see [[TracFastCgi]]), or
+
+* A CGI-capable web server (see TracCgi), or
+* a [FastCGI](http://www.fastcgi.com/)-capable web server (see TracFastCgi), or
 * [Apache](http://httpd.apache.org/) with [mod_wsgi](http://code.google.com/p/modwsgi/) (see [[TracModWSGI]])
   * This should work with Apache 1.3, 2.0 or 2.2 and promises to deliver more performance than using mod_python. A little less mature than mod_python.
-* [Apache](http://httpd.apache.org/) with [mod_python 3.1.3+](http://www.modpython.org/) (see [[TracModPython]])
+* [Apache](http://httpd.apache.org/) with [mod_python 3.1.3+](http://www.modpython.org/) (see TracModPython)
   * When installing mod_python the development versions of Python and Apache are required (actually the libraries and header files)
 
 For those stuck with Apache 1.3, it is also possible to get Trac working with [mod_python 2.7](http://www.modpython.org/) (see [TracModPython2.7](TracModPython2.7)). This guide hasn't been updated since 0.84, so it may or may not work.
 
 #### Other Python Utilities
-* [docutils](http://docutils.sourceforge.net/), version >= 0.3.9 for [[WikiRestructuredText]].
+
+* [docutils](http://docutils.sourceforge.net/), version >= 0.3.9 for WikiRestructuredText.
 * [Pygments](http://pygments.pocoo.org) for [syntax highlighting](TracSyntaxColoring), also [SilverCity](http://silvercity.sourceforge.net/) and/or [Enscript](http://gnu.org/software/enscript/enscript.html) may still be used.
   * Note that SilverCity 0.9.6 has a [bug](http://sourceforge.net/tracker/index.php?func=detail&aid=1424436&group_id=45693&atid=443739) that breaks Python syntax highlighting in Trac. Until an update is made available, we recommend using version 0.9.5.
 * [pytz](http://pytz.sf.net) to get a complete list of time zones, otherwise Trac will fall back on a shorter list from an internal time zone implementation.
 
-**Attention**: The various available versions of these dependencies are not necessarily interchangable, so please pay attention to the version numbers above. If you are having trouble getting Trac to work please double-check all the dependencies before asking for help on the [[MailingList]] or [[IrcChannel]].
+**Attention**: The various available versions of these dependencies are not necessarily interchangable, so please pay attention to the version numbers above. If you are having trouble getting Trac to work please double-check all the dependencies before asking for help on the [[MailingList]] or IrcChannel.
 
 Please refer to the documentation of these packages to find out how they are best installed. In addition, most of the [platform-specific instructions](TracInstallPlatforms) also describe the installation of the dependencies. Keep in mind however that the information there _probably concern older versions of Trac than the one you're installing_ (there are even some pages that are still talking about Trac 0.8!).
 
 ## Installing Trac
+
 One way to install Trac is using ```setuptools```.
 With setuptools you can install Trac from the subversion repository; for example,
 to install release version 0.11b2 do:
@@ -95,6 +107,7 @@ of your Python installation. The .egg will also contain all other resources need
 The script will also install the [trac-admin](TracAdmin) command-line tool, used to create and maintain [project environments](TracEnvironment), as well as the [tracd](TracStandalone) standalone server.
 
 ### Advanced Options
+
 To install Trac to a custom location, or find out about other advanced installation options, run:
 ```
 easy_install --help
@@ -114,6 +127,7 @@ easy_install --prefix=/usr/local --install-dir=/Library/Python/2.5/site-packages
 The above will place your ```tracd``` and ```trac-admin``` commands into ```/usr/local/bin``` and will install the Trac libraries and dependencies into ```/Library/Python/2.5/site-packages```, which is Apple's preferred location for third-party Python application installations.
 
 ## Creating a Project Environment
+
 A [Trac environment](TracEnvironment) is the backend storage where Trac stores information like wiki pages, tickets, reports, settings, etc. An environment is basically a directory that contains a human-readable configuration file and various other files and directories.
 
 A new environment is created using [trac-admin](TracAdmin):
@@ -121,7 +135,7 @@ A new environment is created using [trac-admin](TracAdmin):
 $ trac-admin /path/to/myproject initenv
 ```
 
-[trac-admin](TracAdmin) will prompt you for the information it needs to create the environment, such as the name of the project, the type and the path to an existing [source code repository](TracEnvironment#[[SourceCodeRepository]]), the [database connection string](TracEnvironment#[[DatabaseConnectionStrings]]), and so on. If you're not sure what to specify for one of these options, just leave it blank to use the default value. The database connection string in particular will always work as long as you have SQLite installed. Leaving the path to the source code repository empty will disable any functionality related to version control, but you can always add that back when the basic system is running.
+[trac-admin](TracAdmin) will prompt you for the information it needs to create the environment, such as the name of the project, the type and the path to an existing [source code repository](TracEnvironment#SourceCodeRepository), the [database connection string](TracEnvironment#DatabaseConnectionStrings), and so on. If you're not sure what to specify for one of these options, just leave it blank to use the default value. The database connection string in particular will always work as long as you have SQLite installed. Leaving the path to the source code repository empty will disable any functionality related to version control, but you can always add that back when the basic system is running.
 
 Also note that the values you specify here can be changed later by directly editing the [[TracIni]] configuration file.
 
@@ -131,6 +145,7 @@ _Note: The user account under which the web server runs will require write permi
 
 
 ## Running the Standalone Server
+
 After having created a Trac environment, you can easily try the web interface by running the standalone server [tracd](TracStandalone):
 ```
 $ tracd --port 8000 /path/to/myproject
@@ -143,21 +158,25 @@ $ tracd -s --port 8000 /path/to/myproject
 
 
 ## Running Trac on a Web Server
+
 Trac provides three options for connecting to a "real" web server: [CGI](TracCgi), [FastCGI](TracFastCgi) and [mod_python](TracModPython). For decent performance, it is recommended that you use either FastCGI or mod_python.
 
 If you're not afraid of running development code, you can also try running Trac on [mod_wsgi](TracModWSGI). This should deliver even better performance than mod_python, but the module is not considered stable just yet.
 
 ## Configuring Authentication
-The process of adding, removing, and configuring user accounts for authentication depends on the specific way you run Trac. The basic procedure is described in the ["Adding Authentication"](TracCgi#[[AddingAuthentication]]) section on the [[TracCgi]] page. To learn how to setup authentication for the frontend you're using, please refer to one of the following pages:
+
+The process of adding, removing, and configuring user accounts for authentication depends on the specific way you run Trac. The basic procedure is described in the ["Adding Authentication"](TracCgi#AddingAuthentication) section on the [[TracCgi]] page. To learn how to setup authentication for the frontend you're using, please refer to one of the following pages:
 
 * [[TracStandalone]] if you use the standalone server, ```tracd```.
 * [[TracCgi]] if you use the CGI or FastCGI methods.
 * [[TracModPython]] if you use the mod_python method.
 
 ## Trac 0.11 & SVN on Mac OS X Leopard (10.5)
+
 * [[TracOnLeopardServer]]
 
 ## Using Trac
+
 Once you have your Trac site up and running, you should be able to browse your subversion repository, create tickets, view the timeline, etc.
 
 Keep in mind that anonymous (not logged in) users can by default access most but not all of the features. You will need to configure authentication and grant additional [permissions](TracPermissions) to authenticated users to see the full set of features.
@@ -167,7 +186,7 @@ _ Enjoy! _
 [The Trac Team](TracTeam)
 
 ----
-See also:  [[TracGuide]], [[TracCgi]], [[TracFastCgi]], [[TracModPython]], [[TracModWSGI]], [[TracUpgrade]], [[TracPermissions]]
+See also:  TracGuide, TracCgi, TracFastCgi, TracModPython, [[TracModWSGI]], TracUpgrade, [[TracPermissions]]
 
 
 

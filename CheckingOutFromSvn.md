@@ -1,9 +1,11 @@
 # Checking Out the sources from SVN (outdated)
-**This is the old repository up to and including 2.3beta12 and final 2.2**. The repository was migrated to Git. For the active repository see [[CheckingOutFromGit]].
+
+**This is the old repository up to and including 2.3beta12 and final 2.2**. The repository was migrated to Git. For the active repository see CheckingOutFromGit.
 
 Point your SVN client to http://svn.wikidpad2.webfactional.com/ , and checkout.
 
 # More details for Windows users
+
 **Installation**
 
 * download and install [RapidSVN](http://rapidsvn.tigris.org/)
@@ -24,6 +26,7 @@ Point your SVN client to http://svn.wikidpad2.webfactional.com/ , and checkout.
 http://wikidpad.python-hosting.com/attachment/wiki/CheckingOutFromSvn/rapidsvn.png
 
 # Note
+
 If you check out from the root of the repository there is a lot of things there!
 You probably just want to get one of the branches.
 

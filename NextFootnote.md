@@ -1,4 +1,5 @@
 ## 1. Simple footnote insertion
+
 This plugin adds the next footnote number at at the cursors position and then jumps to the end of the page where the footnote text can be edited.
 ```python
 # Footnotes plugin for WikidPad
@@ -42,6 +43,7 @@ def nextFootnote(pwiki, evt):
 ```
 
 ## 2. Footnote dialog insertion
+
 This plugin uses a dialog for footnote insertion, which can be useful in long pages if you don't want to jump up and down on a page. It inserts the footnote number at the cursors position and, at the same time, the text at the bottom of the current wiki word. If text is entered, it keeps the cursor at the footnote numbers position. If no text is entered, it inserts the footnote number and then jumps to the end of the page for editing the footnote text.
 
 ```python

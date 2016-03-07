@@ -1,4 +1,5 @@
 # The Trac Timeline
+
 [[TracGuideToc]]
 
 The timeline provides a historic view of the project in a single report.
@@ -19,10 +20,11 @@ a brief excerpt of the actual comment or text, if available.
 See [TracIni](TracIni#timeline) for timeline configuration options.
 
 ## RSS Support
+
 The Timeline module supports subscription using RSS 2.0 syndication. To subscribe to project events, click the orange **XML** icon at the bottom of the page. See [[TracRss]] for more information on RSS support in Trac.
 
 ----
-See also: [[TracGuide]], [[TracWiki]], [[WikiFormatting]], [[TracRss]], [[TracNotification]]
+See also: TracGuide, TracWiki, WikiFormatting, TracRss, TracNotification
 
 
 

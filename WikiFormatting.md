@@ -1,16 +1,19 @@
 # [[WikiFormatting]]
+
 [[TracGuideToc]]
 
 Wiki markup is a core feature in Trac, tightly integrating all the other parts of Trac into a flexible and powerful whole.
 
 Trac has a built in small and powerful wiki rendering engine. This wiki engine implements an ever growing subset of the commands from other popular Wikis,
-especially [MoinMoin](http://moinmoin.wikiwikiweb.de/). 
+especially [MoinMoin](http://moinmoin.wikiwikiweb.de/).
+
 
 
 This page demonstrates the formatting syntax available anywhere [[WikiFormatting]] is allowed.
 
 
 ## Font Styles
+
 The Trac wiki supports the following font styles:
 ```
  * '''bold''', '''!''' can be bold too''', and '''! '''
@@ -19,18 +22,20 @@ The Trac wiki supports the following font styles:
  * __underline__
  * {{#14#}} or {{#0#}}
  * ~~strike-through~~
- * ^superscript^ 
+ * ^superscript^
+
  * ,,subscript,,
 ```
 
 Display:
-* **bold_', '''!''' can be bold too''', and '_! **
+* **bold**, **!** can be bold too**, and **! '''
 * _italic_
-* **_bold italic_**
+* **_bold italic**_
 * _underline_
 * `monospace` or ```monospace```
 * ~~strike-through~~
-* ^superscript^ 
+* ^superscript^
+
 * ,,subscript,,
 
 Notes:
@@ -38,8 +43,10 @@ Notes:
 * ` ! ` tells wiki parser to not take the following characters as wiki format, so pay attention to put a space after !, e.g. when ending bold.
 
 ## Headings
+
 You can create heading by starting a line with one up to five _equal_ characters ("=")
-followed by a single space and the headline text. The line should end with a space 
+followed by a single space and the headline text. The line should end with a space
+
 followed by the same number of _=_ characters.
 The heading might optionally be followed by an explicit id. If not, an implicit but nevertheless readable id will be generated.
 
@@ -53,11 +60,15 @@ Example:
 
 Display:
 # Heading
+
 ## Subheading
+
 ### About _this_
+
 === Explicit id === #using-explicit-id-in-heading
 
 ## Paragraphs
+
 A new text paragraph is created whenever two blocks of text are separated by one or more empty lines.
 
 A forced line break can also be inserted, using:
@@ -70,13 +81,15 @@ Line 1Line 2
 
 
 ## Lists
+
 The wiki supports both ordered/numbered and unordered lists.
 
 Example:
 ```
  * Item 1
    * Item 1.1
-      * Item 1.1.1   
+      * Item 1.1.1  
+
       * Item 1.1.2
       * Item 1.1.3
    * Item 1.2
@@ -114,6 +127,7 @@ Note that there must be one or more spaces preceding the list item markers, othe
 
 
 ## Definition Lists
+
 The wiki also supports definition lists.
 
 Example:
@@ -136,8 +150,10 @@ Note that you need a space in front of the defined term.
 
 
 ## Preformatted Text
+
 Block containing preformatted text are suitable for source code snippets, notes and examples. Use three _curly braces_ wrapped around the text to define a block quote. The curly braces need to be on a separate line.
-  
+ 
+
 Example:
 ```
  {{{
@@ -154,6 +170,7 @@ Display:
 
 
 ## Blockquotes
+
 In order to mark a paragraph as blockquote, indent that paragraph with two spaces.
 
 Example:
@@ -165,7 +182,9 @@ Display:
   This text is a quote from someone else.
 
 ## Discussion Citations
-To delineate a citation in an ongoing discussion thread, such as the ticket comment area, e-mail-like citation marks (">", ">>", etc.) may be used.  
+
+To delineate a citation in an ongoing discussion thread, such as the ticket comment area, e-mail-like citation marks (">", ">>", etc.) may be used. 
+
 
 Example:
 ```
@@ -182,6 +201,7 @@ My reply text
 _Note: Some [[WikiFormatting]] elements, such as lists and preformatted text, are  lost in the citation area.  Some reformatting may be necessary to create a clear citation._
 
 ## Tables
+
 Simple tables can be created like this:
 ```
 ||Cell 1||Cell 2||Cell 3||
@@ -193,10 +213,11 @@ Display:
 ||Cell 4||Cell 5||Cell 6||
 
 Note that more complex tables can be created using
-[reStructuredText](WikiRestructuredText#[[BiggerRe]]STExample).
+[reStructuredText](WikiRestructuredText#BiggerReSTExample).
 
 
 ## Links
+
 Hyperlinks are automatically created for [[WikiPageNames]] and URLs. WikiPageLinks can be disabled by prepending an exclamation mark "!" character, such as `!WikiPageLink`.
 
 Example:
@@ -205,7 +226,7 @@ Example:
 ```
 
 Display:
- [[TitleIndex]], http://www.edgewall.com/, NotAlink
+ TitleIndex, http://www.edgewall.com/, NotAlink
 
 Links can be given a more descriptive title by writing the link followed by a space and a title and all this inside square brackets.  If the descriptive title is omitted, then the explicit prefix is discarded, unless the link is an external link. This can be useful for wiki pages not adhering to the [[WikiPageNames]] convention.
 
@@ -222,6 +243,7 @@ Display:
 * [[ISO9000]]
 
 ## Trac Links
+
 Wiki pages can link directly to other parts of the Trac system. Pages can refer to tickets, reports, changesets, milestones, source files and other Wiki pages using the following notations:
 ```
  * Tickets: #1 or ticket:1
@@ -234,12 +256,14 @@ Display:
 * Tickets: #1 or ticket:1
 * Reports: {1} or report:1
 * Changesets: r1, [1] or changeset:1
-* ... 
+* ...
+
 
 There are many more flavors of Trac links, see [[TracLinks]] for more in-depth information.
 
 
 ## Escaping Links and [[WikiPageNames]]
+
 You may avoid making hyperlinks out of [[TracLinks]] by preceding an expression with a single "!" (exclamation mark).
 
 Example:
@@ -254,6 +278,7 @@ Display:
 
 
 ## Images
+
 Urls ending with ```.png```, ```.gif``` or ```.jpg``` are no longer automatically interpreted as image links, and converted to ```<img>``` tags.
 
 You now have to use the ![[Image]] macro. The simplest way to include an image is to upload it as attachment to the current page, and put the filename in a macro call like ```[[Image(picture.gif)]]```.
@@ -271,6 +296,7 @@ See [[WikiMacros]] for further documentation on the ```[[Image()]]``` macro.
 
 
 ## Macros
+
 Macros are _custom functions_ to insert dynamic content in a page.
 
 Example:
@@ -285,8 +311,11 @@ See [[WikiMacros]] for more information, and a list of installed macros.
 
 
 ## Processors
-Trac supports alternative markup formats using [[WikiProcessors]]. For example, processors are used to write pages in 
-[reStructuredText](WikiRestructuredText) or [HTML](WikiHtml). 
+
+Trac supports alternative markup formats using WikiProcessors. For example, processors are used to write pages in
+
+[reStructuredText](WikiRestructuredText) or [HTML](WikiHtml).
+
 
 Example 1:
 ```html
@@ -335,6 +364,7 @@ See [[WikiProcessors]] for more information.
 
 
 ## Comments
+
 Comments can be added to the plain text. These will not be rendered and will not display in any other format than plain text.
 ```
 
@@ -342,6 +372,7 @@ Comments can be added to the plain text. These will not be rendered and will not
 
 
 ## Miscellaneous
+
 Four or more dashes will be replaced by a horizontal line (<HR>)
 
 Example:
@@ -355,7 +386,7 @@ Display:
 
 
 ----
-See also: [[TracLinks]], [[TracGuide]], [[WikiHtml]], [[WikiMacros]], [[WikiProcessors]], [[TracSyntaxColoring]].
+See also: TracLinks, TracGuide, WikiHtml, WikiMacros, WikiProcessors, TracSyntaxColoring.
 
 
 

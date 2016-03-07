@@ -1,42 +1,48 @@
 # The Trac Ticket System
+
 [[TracGuideToc]]
 
 The Trac ticket database provides simple but effective tracking of issues and bugs within a project.
 
-As the central project management element of Trac, tickets are used for **project tasks_', '''feature requests''', '''bug reports''' and '_software support issues**. 
+As the central project management element of Trac, tickets are used for **project tasks**, **feature requests**, **bug reports** and **software support issues**.
 
-As with the [[TracWiki]], this subsystem has been designed with the goal of making user contribution and participation as simple as possible. It should be as easy as possible to report bugs, ask questions and suggest improvements.
+
+As with the TracWiki, this subsystem has been designed with the goal of making user contribution and participation as simple as possible. It should be as easy as possible to report bugs, ask questions and suggest improvements.
 
 An issue is assigned to a person who must resolve it or reassign the ticket to someone else.
 All tickets can be edited, annotated, assigned, prioritized and discussed at any time.
 
 ## Ticket Fields
+
 A  ticket contains the following information attributes:
 
- * **Reporter** - The author of the ticket.
+
+* **Reporter** - The author of the ticket.
 * **Type** - The nature of the ticket (for example, defect or enhancement request)
 
 * **Component** - The project module or subsystem this ticket concerns.
 * **Version** - Version of the project that this ticket pertains to.
 * **Keywords** - Keywords that a ticket is marked with.  Useful for searching and report generation.
 
-* **Priority** - The importance of this issue, ranging from _trivial'' to ''blocker_.
+* **Priority** - The importance of this issue, ranging from _trivial_ to _blocker_.
 * **Milestone** - When this issue should be resolved at the latest.
 * **Assigned to/Owner** - Principal person responsible for handling the issue.
 * **Cc** - A comma-separated list of other users or E-Mail addresses to notify. _Note that this does not imply responsiblity or any other policy._
 
- * **Resolution** - Reason for why a ticket was closed. One of `fixed}}}, {{{invalid}}}, {{{wontfix}}}, {{{duplicate}}}, {{{worksforme`.
+
+* **Resolution** - Reason for why a ticket was closed. One of `fixed}}}, {{{invalid}}}, {{{wontfix}}}, {{{duplicate}}}, {{{worksforme`.
 * **Status** - What is the current status? One of `new}}}, {{{assigned}}}, {{{closed}}}, {{{reopened`.
 * **Summary** - A brief description summarizing the problem or issue.
 * **Description** - The body of the ticket. A good description should be specific, descriptive and to the point.
 
-**Note:** Versions of Trac prior to 0.9 did not have the _type'' field, but instead provided a ''severity'' field and different default values for the ''priority'' field. This change was done to simplify the ticket model by removing the somewhat blurry distinction between ''priority'' and ''severity''. However, the old model is still available if you prefer it: just add/modify the default values of the ''priority'' and ''severity'', and optionally hide the ''type_ field by removing all the possible values through [trac-admin](TracAdmin).
+**Note:** Versions of Trac prior to 0.9 did not have the _type_ field, but instead provided a _severity_ field and different default values for the _priority_ field. This change was done to simplify the ticket model by removing the somewhat blurry distinction between _priority_ and _severity_. However, the old model is still available if you prefer it: just add/modify the default values of the _priority_ and _severity_, and optionally hide the _type_ field by removing all the possible values through [trac-admin](TracAdmin).
 
 **Note:** the [type](TicketTypes), [component](TicketComponent), version, priority and severity fields can be managed with [trac-admin](TracAdmin) or with the [[WebAdmin]] plugin.
 
 **Note:** Description of the builtin _priority_ values is available at [[TicketTypes#Whyistheseverityfieldgone]]
 
 ## Changing and Commenting Tickets
+
 Once a ticket has been entered into Trac, you can at any time change the
 information by **annotating** the bug. This means changes and comments to
 the ticket are logged as a part of the ticket itself.
@@ -57,6 +63,7 @@ to understand.
 **Note:** See [[TracWorkflow]] for information about the state transitions (ticket lifecycle), and how this workflow can be customized.
 
 ## Default Values for Drop-Down Fields
+
 The option selected by default for the various drop-down fields can be set in [trac.ini](TracIni), in the ```[ticket]``` section:
 
 * ```default_component```: Name of the component selected by default
@@ -70,18 +77,22 @@ If any of these options are omitted, the default value will either be the first 
 
 
 ## Hiding Fields and Adding Custom Fields
-Many of the default ticket fields can be hidden from the ticket web interface simply by removing all the possible values through [trac-admin](TracAdmin). This of course only applies to drop-down fields, such as _type'', ''priority'', ''severity'', ''component'', ''version'' and ''milestone_.
+
+Many of the default ticket fields can be hidden from the ticket web interface simply by removing all the possible values through [trac-admin](TracAdmin). This of course only applies to drop-down fields, such as _type_, _priority_, _severity_, _component_, _version_ and _milestone_.
 
 Trac also lets you add your own custom ticket fields. See [[TracTicketsCustomFields]] for more information.
 
 
 ## Assign-to as Drop-Down List
+
 If the list of possible ticket owners is finite, you can change the _assign-to_ ticket field from a text input to a drop-down list. This is done by setting the ```restrict_owner``` option of the ```[ticket]``` section in [trac.ini](TracIni) to “true”. In that case, Trac will use the list of all users who have accessed the project to populate the drop-down field.
 
-To appear in the dropdown list, a user needs be registered with the project, _i.e.'' a user session should exist in the database. Such an entry is automatically created in the database the first time the user submits a change in the project, for example when editing the user's details in the ''Settings_ page, or simply by authenticating if the user has a login. Also, the user must have ```TICKET_MODIFY``` [TracPermissions permissions].
+To appear in the dropdown list, a user needs be registered with the project, _i.e._ a user session should exist in the database. Such an entry is automatically created in the database the first time the user submits a change in the project, for example when editing the user's details in the _Settings_ page, or simply by authenticating if the user has a login. Also, the user must have ```TICKET_MODIFY``` [TracPermissions permissions].
 
 ## Preset Values for New Tickets
-To create a link to the new-ticket form filled with preset values, you need to call the ```/newticket?``` URL with variable=value separated by &. 
+
+To create a link to the new-ticket form filled with preset values, you need to call the ```/newticket?``` URL with variable=value separated by &.
+
 
 Possible variables are :
 
@@ -92,7 +103,8 @@ Possible variables are :
 * **component** - The component droplist
 * **version** - The version droplist
 * **severity** - The severity droplist
-* **keywords** - The keywords 
+* **keywords** - The keywords
+
 * **priority** - The priority droplist
 * **milestone** - The milestone droplist
 * **owner** - The person responsible for the ticket
@@ -101,7 +113,7 @@ Possible variables are :
 **Example:** _/trac/newticket?summary=Compile%20Error&version=1.0&component=gui_
 
 ----
-See also:  [[TracGuide]], [[TracWiki]], [[TracTicketsCustomFields]], [[TracNotification]], [[TracReports]], [[TracQuery]]
+See also:  TracGuide, TracWiki, TracTicketsCustomFields, TracNotification, TracReports, [[TracQuery]]
 
 
 

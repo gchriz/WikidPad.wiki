@@ -1,6 +1,7 @@
 Insert this Script to your [[GlobalScriptLibrary]] Page and use ctrl-2 to describe the selected word as a new Abbreviation
 ```
-<%2: 
+<%2:
+
 currwiki=pwiki.getCurrentWikiWord()
 selText=editor.GetSelectedText()
 pwiki.openWikiPage("Abbreviation")

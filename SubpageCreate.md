@@ -15,7 +15,8 @@ def subPagePlugin(pwiki, evt):
 	editor.AddText("[ - "+pwiki.getCurrentWikiWord()+"]")
 	editor.SetCurrentPos(oldPos+1)
 	editor.SetAnchor(oldPos+1)
-```	
+```
+
 
 
 

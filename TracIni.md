@@ -1,7 +1,9 @@
 # The Trac Configuration File
+
 [[TracGuideToc]]
 
 ## Global Configuration
+
 In versions prior to 0.11, the global configuration was by default located in ```$prefix/share/trac/conf/trac.ini``` or sometimes /etc/trac/trac.ini depending on the distribution. If you're upgrading, you may want to specify that file to inherit from.
 
 Global options will be merged with the environment-specific options, where local options override global options. The options file is specified as follows:
@@ -12,12 +14,14 @@ file = /usr/share/trac/conf/trac.ini
 
 Note that you can also specify a global option file when creating a new project,  by adding the option
 ```--inherit=/path/to/global/options``` to [TracAdmin trac-admin]'s ```initenv``` command.
-If you would not do this but nevertheless intend to use a global option file with your new environment, 
+If you would not do this but nevertheless intend to use a global option file with your new environment,
+
 you would have to go through the newly generated conf/trac.ini file and delete the entries that would
 otherwise override those set in the global file.
 
 
 ## Reference
+
 This is a brief reference of available configuration options.
 
 [[TracIni()]]
@@ -37,7 +41,7 @@ webadmin.* = enabled
 
 The first option tells Trac to disable the [report module](TracReports). The second option instructs Trac to enable all components in the ```webadmin``` package. Note that the trailing wildcard is required for module/package matching.
 
-See the _Plugins'' page on ''About Trac_ to get the list of active components (requires ```CONFIG_VIEW``` [permissions](TracPermissions).)
+See the _Plugins_ page on _About Trac_ to get the list of active components (requires ```CONFIG_VIEW``` [permissions](TracPermissions).)
 
 See also: [[TracPlugins]]
 
@@ -48,8 +52,10 @@ In this section, you can define additional fields for tickets. See [[TracTickets
 == [ticket-workflow] == #ticket-workflow-section
 _(since 0.11)_
 
-The workflow for tickets is controlled by plugins. 
-By default, there's only a ```ConfigurableTicketWorkflow``` component in charge. 
+The workflow for tickets is controlled by plugins.
+
+By default, there's only a ```ConfigurableTicketWorkflow``` component in charge.
+
 That component allows the workflow to be configured via this section in the trac.ini file.
 See [[TracWorkflow]] for more details.
 
@@ -57,8 +63,10 @@ See [[TracWorkflow]] for more details.
 _(since 0.11)_
 
 As the workflow for tickets is now configurable, there can be many ticket states,
-and simply displaying closed tickets vs. all the others is maybe not appropriate 
-in all cases. This section enables one to easily create _groups_ of states 
+and simply displaying closed tickets vs. all the others is maybe not appropriate
+
+in all cases. This section enables one to easily create _groups_ of states
+
 that will be shown in different colors in the milestone progress bar.
 
 Example configuration (which is also the default):
@@ -103,7 +111,7 @@ With the above, the ```svn://anotherserver.com/tools_repository/tags/1.1/tools``
 Note that the number used as a key in the above section is purely used as a place holder, as the URLs themselves can't be used as a key due to various limitations in the configuration file parser.
 
 ----
-See also: [[TracGuide]], [[TracAdmin]], [[TracEnvironment]]
+See also: TracGuide, TracAdmin, [[TracEnvironment]]
 
 
 

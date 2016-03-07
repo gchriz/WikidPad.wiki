@@ -2,14 +2,14 @@ After I finished writing the [[EditExtensions]] plugin I realized it had so many
 
 This is a slimmed down revamp of the Edit Extensions plugin that has only one shortcut. It triggers a pop up menu that appears somewhere near the caret and lets you choose one of the following functions:
 
- - lowercase
- - UPPERCASE
- - iNVERT cASE
- - Title Case
- - Sentence case (works on multiple lines)
- - trim spaces (works on multiple lines)
- - compress spaces
- - insert before/after lines (obviously works on multiple lines :) )
+* lowercase
+* UPPERCASE
+* iNVERT cASE
+* Title Case
+* Sentence case (works on multiple lines)
+* trim spaces (works on multiple lines)
+* compress spaces
+* insert before/after lines (obviously works on multiple lines :) )
 
 The items above are pretty self-explanatory, as with any menu, you can select directly an item by pressing the underlined letter in its name.
 
@@ -26,6 +26,7 @@ Cut line, Copy line, Duplicate line, Delete line, Swap lines, Insert blank line,
 
 
 ### Changelog
+
 v0.1 (14 Sep 2011)
 * First release
 

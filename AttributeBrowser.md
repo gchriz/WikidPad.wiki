@@ -26,9 +26,11 @@ Doubleclicking a result will take you to that page
 
 The "Search Child Attributes" will result in any children on the specified attribute being included in the results,
 
-e.g. 
+e.g.
 
-if you search for "global" you will also get results for 
+
+if you search for "global" you will also get results for
+
 
 global.language
 global.wrap

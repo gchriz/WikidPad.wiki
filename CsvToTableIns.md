@@ -1,10 +1,13 @@
 # CsvTableIns
+
 ## Description
+
 A simple plugin to insert delimited data files as a table.
 
-Save the attached [CsvTableIns.py](attachments/CsvToTableIns/CsvTableIns.py) file to your [[WikidPad]]/user_extensions folder.
+Save the attached [CsvTableIns.py](attachments/CsvToTableIns/CsvTableIns.py) file to your WikidPad/user_extensions folder.
 
 ## Usage
+
 put this tag in your page for comma separated files
 
 `[:csvtotable:'C:\path\to\file.csv']`
@@ -17,7 +20,7 @@ for tab delimited files:
 
 `[:csvtotable:'C:\path\to\file.txt';'delim=	']`
 
-**_Note: there is a literal <tab> character behind the =_**
+**_Note: there is a literal <tab> character behind the =**_
 
 Hit preview and see your cvs rendered as a table.
 

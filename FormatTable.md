@@ -1,4 +1,5 @@
 # FormatTable Plugin
+
 ```
 ########################################################################
 #
@@ -31,7 +32,8 @@
 #    >>
 #
 #    will be replaced by:
-# 
+#
+
 #    <<|
 #    this    | is | a         | table
 #    which   | is | not       | well
@@ -43,7 +45,8 @@
 # 2. Create Table
 #    If not table is selected the script will attempt to create
 #    a table from the selected text, assuming that the table is currently
-#    in the format of 
+#    in the format of
+
 #
 #    colum 1 row 1
 #    colum 1 row 2
@@ -126,7 +129,8 @@ def splitLineIntoColumns(sep, line):
 
 def buildTable(wiki, evt):
     editor = wiki.getActiveEditor()
-    
+   
+
     beginSel=editor.GetSelectionStart()
     endSel=editor.GetSelectionEnd()
 
@@ -139,7 +143,8 @@ def buildTable(wiki, evt):
     endSel = editor.GetSelectionEnd()
     editor.SetSelection(beginSel, endSel)
     text = wiki.getActiveEditor().GetSelectedText()
-    
+   
+
     if not text.strip()[:3] == "<<|" or not text.strip()[-2:] == ">>":
 
         a = text.split("\n")
@@ -149,7 +154,8 @@ def buildTable(wiki, evt):
             return
 
         b = []
-        if not len(a) % no: 
+        if not len(a) % no:
+
                 b.append("<<|")
                 n = len(a)/no
                 for i in range(n):
@@ -159,7 +165,8 @@ def buildTable(wiki, evt):
                                 line += " | " + a[j*n+i]
                         b.append(line)
                 b.append(">>")
-                c = "\n".join(b)	
+                c = "\n".join(b)
+
         else:
                 c = text
 
@@ -173,7 +180,8 @@ def buildTable(wiki, evt):
     string_length = collections.defaultdict(int)
 
     new_lines = []
-    
+   
+
     appedix_start = u"<<|"
 
     if lines[0][:4] == u"<<|t":
@@ -263,7 +271,8 @@ def buildTable(wiki, evt):
     for i in data:
         column_len[i] = max([len(column) for column in data[i]])
 
-        
+       
+
     def Blank(n):
         if n > 0:
             return n * u" "
@@ -294,7 +303,8 @@ def buildTable(wiki, evt):
                 elif not column.endswith("\\") and column_no != len(columns):
                     force_add_whitespace = True
 
-                for i in range(column_no): 
+                for i in range(column_no):
+
                     column = "".join([Blank(column_len[i]), column])
 
                 column = "".join([extra, Blank(3 * column_no - 1), column])

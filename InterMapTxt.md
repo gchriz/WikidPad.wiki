@@ -1,6 +1,8 @@
 # [[InterMapTxt]]
+
 ## This is the place for defining [[InterWiki]] prefixes
-This page was modelled after the [[MeatBall]]:[[InterMapTxt]] page.
+
+This page was modelled after the MeatBall:[[InterMapTxt]] page.
 In addition, an optional comment is allowed after the mapping.
 
 
@@ -13,10 +15,13 @@ will be interpreted as a list of InterWiki specifications:
 prefix <space> URL [<space> # comment]
 ```
 
-By using ```$1```, ```$2```, etc. within the URL, it is possible to create 
+By using ```$1```, ```$2```, etc. within the URL, it is possible to create
+
 [[InterWiki]] links which support multiple arguments, e.g. Trac:ticket:40.
-The URL itself can be optionally followed by a comment, 
-which will subsequently be used for decorating the links 
+The URL itself can be optionally followed by a comment,
+
+which will subsequently be used for decorating the links
+
 using that prefix.
 
 New InterWiki links can be created by adding to that list, in real time.
@@ -27,14 +32,17 @@ Also note that InterWiki prefixes are case insensitive.
 
 
 ## List of Active Prefixes
+
 [[InterWiki]]
 
 
 ----
 
 ## Prefix Definitions
+
 ```
-PEP     http://www.python.org/peps/pep-$1.html                                       # Python Enhancement Proposal 
+PEP     http://www.python.org/peps/pep-$1.html                                       # Python Enhancement Proposal
+
 PythonBug http://bugs.python.org/issue$1                                             # Python Issue #$1
 Trac-ML  http://thread.gmane.org/gmane.comp.version-control.subversion.trac.general/ # Message $1 in Trac Mailing List
 trac-dev http://thread.gmane.org/gmane.comp.version-control.subversion.trac.devel/   # Message $1 in Trac Development Mailing List
@@ -44,7 +52,8 @@ RFC       http://tools.ietf.org/html/rfc$1 # IETF's RFC $1
 ISO       http://en.wikipedia.org/wiki/ISO_ # ISO Standard $1 in Wikipedia
 
 CheeseShop  http://cheeseshop.python.org/pypi/  # Python Package $1 from the Cheese Shop
-SQLite      http://www.sqlite.org/cvstrac/wiki?p= 
+SQLite      http://www.sqlite.org/cvstrac/wiki?p=
+
 mysql-bugs  http://bugs.mysql.com/bug.php?id=  # Bug #$1 in MySQL's bug database
 peak        http://peak.telecommunity.com/DevCenter/ # $1 in Python Enterprise Application Kit's Wiki
 MODPYTHON   http://issues.apache.org/jira/browse/MODPYTHON- # Issue $1 in mod_python's JIRA instance

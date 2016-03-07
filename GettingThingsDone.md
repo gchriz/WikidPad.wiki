@@ -1,4 +1,5 @@
 # [[WikidPad]] and Getting Things Done
+
 Getting Things Done is a personal information management system described by **David Allen** in his books "Getting Things Done: The Art of Stress-Free Productivity" and "Ready for Anything: 52 Productivity Principles for Work and Life". Some of the main points are to remain flexible and to keep things simple. In these two issues [[WikidPad]] can help you.
 
 * Flexibility with [[WikiWord]] automatic linking
@@ -6,15 +7,17 @@ Getting Things Done is a personal information management system described by **D
 
 
 ### Beware, not compatible with 1.6beta
+
 Just so that no-one else wastes an hour or two trying to get these scripts working with 1.6beta - work is needed especially with the interface to the editor to make it work properly with 1.6beta.
 
 ### Next Actions by Erik Neumann
+
 * Create **user_extensions** directory under your [[WikidPad]] directory
-* Copy there "[[WikidPadHooks]].py" and "[[WikiSyntax]].py" from **extensions** directory
-* Never edit original files in **extensions_', only copies in '_user_extensions** directory
-* Create **[[NextActions]]_' and '_[[WaitingFor]]** pages in your wiki
-* Edit **[[WikiSyntax]].py_' file: add '_wait** into [[ToDo]]RE, [[ToDo]]REWithContent and [[ToDo]]REWithCapturing lists
-* Edit **[[WikidPadHooks]].py_' file: add following script into '_openedWikiWord** function
+* Copy there "WikidPadHooks.py" and "WikiSyntax.py" from **extensions** directory
+* Never edit original files in **extensions**, only copies in **user_extensions** directory
+* Create **NextActions** and **WaitingFor** pages in your wiki
+* Edit **WikiSyntax.py** file: add **wait** into ToDoRE, ToDoREWithContent and ToDoREWithCapturing lists
+* Edit **WikidPadHooks.py** file: add following script into **openedWikiWord** function
 * **CLOSE AND RESTART** [[WikidPad]] to activate the changes
 
 ```python
@@ -50,15 +53,18 @@ def openedWikiWord(wikidPad, wikiWord):
             editor.AddText(str(todo[0]))
             editor.AddText("  ")
             editor.AddText(str(todo[1])[5:])
-            editor.AddText("\n")        
+            editor.AddText("\n")       
+
 
 ```
 
 ### Possible Problems
+
 Make sure your python code indentation is correct
 
 
 ### Next Actions (Take Two) -- <icosahedral at gmail dot com>
+
 Thanks Eric!  I've edited the above function to organize by context instead of by project name.  If you were to enter an entry as "todo.work", it will now show up under a header entry of "@work".  Forgive the code, I'm new to python.  (Although -- now that I've played with it -- I do see the appeal!)
 
 ```python
@@ -114,39 +120,46 @@ def openedWikiWord(wikidPad, wikiWord):
             editor.AddText(str(todo[0]))
             editor.AddText("  ")
             editor.AddText(str(todo[1])[5:])
-            editor.AddText("\n")  
+            editor.AddText("\n") 
+
 ```
 
 
 ### Is there a non programmer solution ?
+
 I just do not know where to put "wait" in the python file exactly. Wikipad is giving a syntax error.
 
 ### The location for the added "wait"
+
 I'm new to [[WikidPad]] and Python too, but I think it should be added like here:
 
-[[ToDo]]REWithContent = re.compile ....
+ToDoREWithContent = re.compile ....
         ... (?:todo|done|wait|action|track|issue|question|project|wait)(?:\.[^:\s]+)?)"
 
-A small fix: No need to add 'wait' twice (Reinhard Engel): 
+A small fix: No need to add 'wait' twice (Reinhard Engel):
 
-[[ToDo]]REWithContent = re.compile ....
+
+ToDoREWithContent = re.compile ....
         ... (?:todo|done|wait|action|track|issue|question|project)(?:\.[^:\s]+)?)"
 
 
 ### One more fix
+
 I had to add
 ```
 import pwiki.srePersistent as re
 ```
-in the begining of [[WikidPadHooks]].py
+in the begining of WikidPadHooks.py
 
 ### Mods from Mike Crowe
+
 Email me at mike at mikeandkellycrowe dot com
 
-I based mine to get categories on [[SortedTodos]].  Breaks up by tags, which is what I wanted.
+I based mine to get categories on SortedTodos.  Breaks up by tags, which is what I wanted.
 _Notes_:
 * For dumb people like me, make sure you put it in _openedWikiWord_ and not _openWikiWord_.  Big Difference  ;)
-* This is compatible with 1.7a.  
+* This is compatible with 1.7a. 
+
 * In your main page, enter a link of ![Todo] to activate
 Code:
 ```python
@@ -171,7 +184,8 @@ def openedWikiWord(wikidPad, wikiWord):
                 ('Low','Tagged as LOW'),
                 ('_spec.SPACER',''),
                 ('VeryLow','Tagged as Very LOW')]
-        
+       
+
         # MikeCrowe -- Untagged always at end of list
         tagEnd = [
                 ('_spec.SPACER',''),
@@ -179,7 +193,8 @@ def openedWikiWord(wikidPad, wikiWord):
 
 
         srchstr = wikiWord[4:]
-    
+   
+
         # get all todos with 'todo' in them to seperate list to be used here:
         todosFull = wikidPad.wikiData.getTodos()
         todos = [todo for todo in todosFull if 'todo' in todo[1] ] # and srchstr in todo[1]) ]
@@ -208,12 +223,14 @@ def openedWikiWord(wikidPad, wikiWord):
 
         for tag in tags:
             wroteHeader = False   #used to make sure that header is written only once - in a non-empty category
-            
+           
+
             # handle special tag '_spec.SPACER' by writing SPACERs in the tag list:
             if tag[0] == '_spec.SPACER' and tagAdded:
                 editor.AddText('\n' + ('-'*70) + '\n')
                 tagAdded = False
-    
+   
+
             # handle special NOTAG in the tag list
             # This displays all untagged todos   :
             elif tag[0] != '_spec.NOTAGS':
@@ -234,7 +251,8 @@ def openedWikiWord(wikidPad, wikiWord):
                         if t[0] in todo[1]:
                             foundTag = True
                             break
-                        
+                       
+
                     if not foundTag and todo[0] != 'DEL':
                         if not wroteHeader:
                             editor.AddText('\n++ ' + tag[1] + ' :\n')
@@ -247,6 +265,7 @@ def openedWikiWord(wikidPad, wikiWord):
 ```
 
 ### Adding Default Icon
+
 I learned quickly using the above script, that since the page is dynamically created every time you open it, any icon assigned to distinguish it disappears.
 
 I added the following line to the end of the above script:
@@ -256,6 +275,7 @@ I added the following line to the end of the above script:
 This adds my preferred icon back into the tree view to assist me in distinguishing it.  (It's simple, but it took me longer than it should have to figure out where to locate it, not knowing Python.)
 
 ### Fix for Mike's Code
+
 As far as I see the following snippet of the code above:
 
 ```python
@@ -284,6 +304,7 @@ should read like this (fixed indention for 2 lines):
 to list all untagged todos and not only the first one.
 
 ### Another idea for Mike's code
+
 Add color to different tags. for example if you define:
 ```python
         tags = [
@@ -343,6 +364,7 @@ would somebody put up everything here into downloadable files for dummies to eas
 tia.
 
 ### Version that's compatible with v1.9beta17
+
 ```python
 def openedWikiWord(docPagePresenter, wikiWord):
     if wikiWord == "NextActions":
@@ -378,14 +400,18 @@ def openedWikiWord(docPagePresenter, wikiWord):
             editor.AddText(str(todo[0]))
             editor.AddText("  ")
             editor.AddText(str(todo[1])[5:])
-            editor.AddText("\n")        
+            editor.AddText("\n")       
+
 ```
 
 
 ### Be efficient with wikipad
+
 I wrote 2 articles to this day about GTD and the use of wikipad :
-[The main page of the blog](http://simplicityroad.livejournal.com) | 
-[Article on wikipad](http://simplicityroad.livejournal.com/730.html) | 
+[The main page of the blog](http://simplicityroad.livejournal.com) |
+
+[Article on wikipad](http://simplicityroad.livejournal.com/730.html) |
+
 [Article about the GTD inbox](http://simplicityroad.livejournal.com/970.html)
 
 
