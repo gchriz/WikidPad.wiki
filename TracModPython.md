@@ -226,7 +226,7 @@ and if Apache is using another version, this results in segmentation faults.
 As Trac 0.11 is using Genshi, which will indirectly use Expat, that problem
 can now hit you even if everything was working fine before with Trac 0.10.
 
-See Graham Dumpleton's detailed [explanation and workarounds](http://www.dscpl.com.au/wiki/[[ModPython]]/Articles/[[ExpatCausingApacheCrash]]) for the issue.
+See Graham Dumpleton's detailed [explanation and workarounds](http://www.dscpl.com.au/wiki/ModPython/Articles/ExpatCausingApacheCrash) for the issue.
 
 ### Form submission problems
 If you're experiencing problems submitting some of the forms in Trac (a common problem is that you get redirected to the start page after submission), check whether your `DocumentRoot` contains a folder or file with the same path that you mapped the mod_python handler to. For some reason, mod_python gets confused when it is mapped to a location that also matches a static resource.

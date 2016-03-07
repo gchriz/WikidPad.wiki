@@ -16,7 +16,7 @@ To create a launcher that starts [[WikidPad]] you need a script. Create a file c
 ```
 gedit wikidpad
 ```
-Paste this code into the opened document (replace /path/to/folderof/[[WikidPad]]):
+Paste this code into the opened document (replace /path/to/folderof/WikidPad):
 ```/bin/bash
 
 cd /path/to/folderof/WikidPad
@@ -26,7 +26,7 @@ Save the file and close it. Open a terminal and make the script executable:
 ```
 chmod +x wikidpad
 ```
-Finally create a launcher according to the HowTo on https://help.ubuntu.com/community/[[HowToAddaLauncher]]. Use the command
+Finally create a launcher according to the HowTo on https://help.ubuntu.com/community/HowToAddaLauncher. Use the command
 ```
 /path/to/wikidpad
 ```
@@ -48,7 +48,7 @@ For Ubuntu users that would prefer a more integrated installation of [[WikidPad]
 
 ## Log of experiences
 ### [[WikidPad]] 2.x on Ubuntu
-On ubuntu lucid and maverick, all you need are the wxpython and wxtools packages available from the [synaptic package manager](https://help.ubuntu.com/community/[[SynapticHowto]]) (which will usually already be installed). Then [[WikidPad]] 2.x will run perfectly. On lucid, it is worth checking you get wx version 2.8.11, as some annoying bugs were fixed in that version - if the default package is older, there is a PPA linked from the wxPython webpage as far as I recall. 
+On ubuntu lucid and maverick, all you need are the wxpython and wxtools packages available from the [synaptic package manager](https://help.ubuntu.com/community/SynapticHowto) (which will usually already be installed). Then [[WikidPad]] 2.x will run perfectly. On lucid, it is worth checking you get wx version 2.8.11, as some annoying bugs were fixed in that version - if the default package is older, there is a PPA linked from the wxPython webpage as far as I recall. 
 
 Alternatively, [[WikidPad]] 2.0 also appears to be included this PPA: http://www.ubuntuupdates.org/packages/show/254039
 
@@ -71,7 +71,7 @@ contain code/executables, and to create a small bash script in /usr/
 bin to chdir then run the python command, something like:
 
 #!/bin/sh
-chdir /usr/lib/[[WikidPad]]
+chdir /usr/lib/WikidPad
 python [[WikidPad]].py
 
 (might need to chmod the file to make sure it is executable by all
@@ -82,7 +82,7 @@ wikidpad script.
 Couple of other things:
 
 * I'm running Ubuntu and didn't encounter the issues listed at:
-http://wikidpad.python-hosting.com/wiki/[[IssuesUnderLinux]] - how old is
+http://wikidpad.python-hosting.com/wiki/IssuesUnderLinux - how old is
 that stuff?
 
 ### [[WikidPad]] on Fedora 7  (Dec. 2007)
@@ -93,7 +93,7 @@ I had to additionally install
 
 * wxPython-2.8.7.1-4.fc7
 
-Then I unzipped the [[WikidPad]] source file [[WikidPad]]-1.9....-src.zip into an empty directory (e.g. /home/my_name/sw/[[WikidPad]]).
+Then I unzipped the [[WikidPad]] source file [[WikidPad]]-1.9....-src.zip into an empty directory (e.g. /home/my_name/sw/WikidPad).
 For easy execution I created the following script file, made it executable and stored it somewhere in the path:
 
 ```
@@ -191,7 +191,7 @@ sys.setdefaultencoding('iso-8859-1') # or something else for your language's cha
 
 * If you have or install your distribution's Gadfly package, you may also get the compiled kjbuckets; copy Wikidpad's sql_mar.py into the gadfly directory (will this break other uses of Gadfly?)
 
-* You may find that [[WikidPad]] is unable to find SQLite. To ensure you're able to use SQite first make sure you have the python ctypes package installed. (By the way, ctypes is now included part of Python 2.5, so if you have an up to date distribution, you are likely to already have it). Second, you may need to tweak lines 95-6 of /lib/pwiki/[[SqliteThin3]].py so that [[WikidPad]] can find the Sqlite3 Library. On Ubuntu, I had to replace "libsqlite3.so" with "libsqlite3.so.0"
+* You may find that [[WikidPad]] is unable to find SQLite. To ensure you're able to use SQite first make sure you have the python ctypes package installed. (By the way, ctypes is now included part of Python 2.5, so if you have an up to date distribution, you are likely to already have it). Second, you may need to tweak lines 95-6 of /lib/pwiki/SqliteThin3.py so that [[WikidPad]] can find the Sqlite3 Library. On Ubuntu, I had to replace "libsqlite3.so" with "libsqlite3.so.0"
 
 * If your window manager is set to always activate the window which is under the mouse pointer, you may have problems with the incremental search. For FVWM, add a line in the configuration file:
 ```

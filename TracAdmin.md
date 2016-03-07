@@ -3,7 +3,7 @@
 
 Trac is distributed with a powerful command-line configuration tool. This tool can be used  to configure and customize your Trac-installation to better fit your needs.
 
-Some of those operations can also be performed via the _Admin_ web interface, an updated version of the [WebAdmin](http://trac.edgewall.org/wiki/[[WebAdmin]]) plugin now integrated within Trac (since version 0.11).
+Some of those operations can also be performed via the _Admin_ web interface, an updated version of the [WebAdmin](http://trac.edgewall.org/wiki/WebAdmin) plugin now integrated within Trac (since version 0.11).
 
 ## Usage
 You can get a comprehensive list of the available options, commands and sub-commands by invoking ```trac-admin``` with the ```help``` command:.

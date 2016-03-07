@@ -1,7 +1,7 @@
 # Scripts and Plugins for [[WikidPad]]
 
 # Plugins
-**How to install:** Put the source file into "user_extensions/[[PluginName]].py" in the WikidPad directory and restart [[WikidPad]].
+**How to install:** Put the source file into "user_extensions/PluginName.py" in the WikidPad directory and restart [[WikidPad]].
 
 ## New Plugins, new ones go on top in this section
 Please put new plugins here, because if a plugin is new is much more relevant as a sort criterium than its name.
@@ -10,7 +10,7 @@ Please put new plugins here, because if a plugin is new is much more relevant as
 * Vi Keybindings : http://xkjq.org/wikidpad/ To activate them, go to the settings of [[WikidPad]] into the "Advanced" section.
 * [[CopyPageName]] : Copies the name of the current page to the clipboard.
 * [[AttributeBrowser]]: A simple tool for browsing attributes.
-* Highlighter : Source code syntax highlighting https://github.com/mvyskoc/[[WikidPad]]-Highlighter
+* Highlighter : Source code syntax highlighting https://github.com/mvyskoc/WikidPad-Highlighter
 * [[SimpleStatusBar]]: A very simple tool for creating status bars 
 
  

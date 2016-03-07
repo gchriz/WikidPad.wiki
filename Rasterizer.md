@@ -47,9 +47,9 @@ Exporting your Wiki to HTML does not work correctly - you need to convert vector
 ### Files
 Since [[WikidPad]] internal API changed around version 2.0, there are two files provided. Please select the correct file based on [[WikidPad]] version you are using.
 
-[Rasterizer Bridge for [[WikidPad]] v1.9](http://trac.wikidpad2.webfactional.com/attachment/wiki/Rasterizer/[[RasterizerWikidPadV19]].zip)
+[Rasterizer Bridge for [[WikidPad]] v1.9](http://trac.wikidpad2.webfactional.com/attachment/wiki/Rasterizer/RasterizerWikidPadV19.zip)
 
-[Rasterizer Bridge for [[WikidPad]] v2.0 and up](http://trac.wikidpad2.webfactional.com/attachment/wiki/Rasterizer/[[RasterizerWikidPadV20]].zip)
+[Rasterizer Bridge for [[WikidPad]] v2.0 and up](http://trac.wikidpad2.webfactional.com/attachment/wiki/Rasterizer/RasterizerWikidPadV20.zip)
 
 _Thanks to Chris Drexler for providing the fix for Wikidpad V2.0_
 

@@ -20,7 +20,7 @@ The plugin works best with external preview (IE). It also works with internal pr
 Note: I had to move the commands.py also into the "lib" directory.
 
 # Installation since WikidPad 2.3beta08
-Download [https://dl.dropboxusercontent.com/u/64131974/[[WikidPad]]/[[PrettyCode20140327]].zip] and place it in the "user_extensions" directory of your Wikidpad installation (you may have to create this folder). If you have problems with this variant of the plugin, use mailing list [http://groups.yahoo.com/group/wikidPad/] or contact [mailto:mbutscher@gmx.de].
+Download [https://dl.dropboxusercontent.com/u/64131974/WikidPad/PrettyCode20140327.zip] and place it in the "user_extensions" directory of your Wikidpad installation (you may have to create this folder). If you have problems with this variant of the plugin, use mailing list [http://groups.yahoo.com/group/wikidPad/] or contact [mailto:mbutscher@gmx.de].
 
 # Usage
 * wiki syntax: 

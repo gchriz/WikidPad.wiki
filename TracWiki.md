@@ -22,8 +22,8 @@ If you want to practice editing, please use the [[SandBox]].
 
 Some more information about wiki on the web:
 * http://wikipedia.org/wiki/Wiki
-* http://c2.com/cgi/wiki?[[WikiHistory]]
-* http://www.usemod.com/cgi-bin/mb.pl?[[WhyWikiWorks]]
+* http://c2.com/cgi/wiki?WikiHistory
+* http://www.usemod.com/cgi-bin/mb.pl?WhyWikiWorks
 
 ----
 See also: [[TracGuide]]

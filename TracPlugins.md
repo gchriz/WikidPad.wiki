@@ -1,10 +1,10 @@
 # Trac Plugins
 [[TracGuideToc]]
 
-Since version 0.9, Trac supports [PluginList plugins] that extend the built-in functionality. The plugin functionality is based on the [trac:[[TracDev]]/[[ComponentArchitecture]] component architecture].
+Since version 0.9, Trac supports [PluginList plugins] that extend the built-in functionality. The plugin functionality is based on the [trac:[[TracDev]]/ComponentArchitecture component architecture].
 
 ## Requirements
-To use egg based plugins in Trac, you need to have [setuptools](http://peak.telecommunity.com/[[DevCenter]]/setuptools) (version 0.6) installed.
+To use egg based plugins in Trac, you need to have [setuptools](http://peak.telecommunity.com/DevCenter/setuptools) (version 0.6) installed.
 
 To install ```setuptools```, download the bootstrap module [ez_setup.py](http://peak.telecommunity.com/dist/ez_setup.py) and execute it as follows:
 ```
@@ -17,7 +17,7 @@ Plugins can also consist of a single ```.py``` file dropped into either the envi
 
 ## Installing a Trac Plugin
 ### For a Single Project
-Plugins are packaged as [Python eggs](http://peak.telecommunity.com/[[DevCenter]]/[[PythonEggs]]). That means they are ZIP archives with the file extension ```.egg```. 
+Plugins are packaged as [Python eggs](http://peak.telecommunity.com/DevCenter/PythonEggs). That means they are ZIP archives with the file extension ```.egg```. 
 
 If you have downloaded a source distribution of a plugin, and want to build the ```.egg``` file, follow this instruction:
 * Unpack the source. It should provide a setup.py. 
@@ -47,7 +47,7 @@ Some plugins (such as [trac:[[SpamFilter]] [[SpamFilter]]]) are downloadable as 
 easy_install TracSpamFilter
 ```
 
-If ```easy_install``` is not on your system see the Requirements section above to install it.  Windows users will need to add the ```Scripts``` directory of their Python installation (for example, ```C:\Python23\Scripts```) to their ```PATH``` environment variable (see [easy_install Windows notes](http://peak.telecommunity.com/[[DevCenter]]/[[EasyInstall]]#windows-notes) for more information).
+If ```easy_install``` is not on your system see the Requirements section above to install it.  Windows users will need to add the ```Scripts``` directory of their Python installation (for example, ```C:\Python23\Scripts```) to their ```PATH``` environment variable (see [easy_install Windows notes](http://peak.telecommunity.com/DevCenter/EasyInstall#windows-notes) for more information).
 
 If Trac reports permission errors after installing a zipped egg and you would rather not bother providing a egg cache directory writable by the web server, you can get around it by simply unzipping the egg. Just pass ```--always-unzip``` to ```easy_install```:
 ```
@@ -164,7 +164,7 @@ If you put your plugins inside plugins directories, and certainly if you have mo
 OK, so the logs don't mention plugins, the egg is readable, the python version is correct _and_ the egg has been installed globally (and is enabled in the trac.ini) and it still doesn't work or give any error messages or any other indication as to why? Hop on the [[IrcChannel]] and ask away.
 
 ----
-See also [[TracGuide]], [trac:[[PluginList]] plugin list], [trac:[[TracDev]]/[[ComponentArchitecture]] component architecture]
+See also [[TracGuide]], [trac:[[PluginList]] plugin list], [trac:[[TracDev]]/ComponentArchitecture component architecture]
 
 
 

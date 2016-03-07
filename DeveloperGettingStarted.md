@@ -1,6 +1,6 @@
 # Developer Getting Started
 * Install each of the items listed in [[BuildRequirements]].
-* [Get the code from Subversion](http://wikidpad.python-hosting.com/wiki/[[CheckingOutFromSvn]])
+* [Get the code from Subversion](http://wikidpad.python-hosting.com/wiki/CheckingOutFromSvn)
 * Open a DOS/terminal window where the code is (e.g. c:\workspace\wikidpad\work)
 
 ## To run [[WikidPad]] from source

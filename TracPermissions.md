@@ -67,7 +67,7 @@ Attention: the "view tickets" button appears with the ```REPORT_VIEW``` permissi
 || ```TIMELINE_VIEW``` || View the [timeline](TracTimeline) page ||
 || ```SEARCH_VIEW``` || View and execute [search](TracSearch) queries ||
 || ```CONFIG_VIEW``` || Enables additional pages on _About Trac_ that show the current configuration or the list of installed plugins ||
-|| ```EMAIL_VIEW``` || Shows email addresses even if [```trac show_email_addresses``` configuration option is ```false```](0.11/[[TracIni]]) ||
+|| ```EMAIL_VIEW``` || Shows email addresses even if [```trac show_email_addresses``` configuration option is ```false```](0.11/TracIni) ||
 
 ## Granting Privileges
 You grant privileges to users using [trac-admin](TracAdmin). The current set of privileges can be listed with the following command:

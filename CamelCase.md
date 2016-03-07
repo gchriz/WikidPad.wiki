@@ -14,8 +14,8 @@ Some people dislike linking by [[CamelCase]].  While Trac remains faithful to th
 See [[TracIni]] for more information on the available options.
 
 ## More information on CamelCase
-* http://c2.com/cgi/wiki?[[WikiCase]]
-* http://en.wikipedia.org/wiki/[[CamelCase]]
+* http://c2.com/cgi/wiki?WikiCase
+* http://en.wikipedia.org/wiki/CamelCase
 
 ----
 See also: [[WikiPageNames]], [[WikiNewPage]], [[WikiFormatting]], [[TracWiki]]

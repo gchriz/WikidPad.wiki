@@ -6,7 +6,7 @@ Trac is written in the Python programming language and needs a database, [SQLite
 What follows are generic instructions for installing and setting up Trac and its requirements. While you can find instructions for installing Trac on specific systems at [[TracInstallPlatforms]] on the main Trac site, please be sure to **first read through these general instructions** to get a good understanding of the tasks involved.
 
 ## Short - Install a released version
-For the quick install, make sure you have [Python-2.5](http://python.org), [easy_install](http://peak.telecommunity.com/[[DevCenter]]/[[EasyInstall]]#installing-easy-install) and SQlite-3.3.4 installed (or above).
+For the quick install, make sure you have [Python-2.5](http://python.org), [easy_install](http://peak.telecommunity.com/DevCenter/EasyInstall#installing-easy-install) and SQlite-3.3.4 installed (or above).
 ```
 sudo easy_install Trac==0.11
 ```
@@ -15,10 +15,10 @@ sudo easy_install Trac==0.11
 To install Trac, the following software packages must be installed:
 
 * [Python](http://www.python.org/), version >= 2.3
- * if using mod_python together with xml-related things, use python-2.5. expat is namespaced there and does not cause apache to crash any more(see [here](http://www.dscpl.com.au/wiki/[[ModPython]]/Articles/[[ExpatCausingApacheCrash]]) for details).
+ * if using mod_python together with xml-related things, use python-2.5. expat is namespaced there and does not cause apache to crash any more(see [here](http://www.dscpl.com.au/wiki/ModPython/Articles/ExpatCausingApacheCrash) for details).
  * For RPM-based systems you might also need the ```python-devel``` and ```python-xml``` packages.
  * See instructions in ["[[TracOnWindows]]/Python2.5"]
-* [setuptools](http://peak.telecommunity.com/[[DevCenter]]/setuptools), version >= 0.6
+* [setuptools](http://peak.telecommunity.com/DevCenter/setuptools), version >= 0.6
 * [Genshi](http://genshi.edgewall.org/wiki/Download), version >= 0.4.1
 * You also need a database system and the corresponding python drivers for it.
    The database can be either SQLite, PostgreSQL or _MySQL (experimental)_.
@@ -51,7 +51,7 @@ _Note: Users of Mac OS X please take care; the Apple-supplied SQLite contains ad
 * [Subversion](http://subversion.tigris.org/), version >= 1.0. (versions recommended: 1.2.4, 1.3.2 or 1.4.2) and the **_corresponding_** Python bindings. For troubleshooting, check [[TracSubversion]]
  * Trac uses the [SWIG](http://svnbook.red-bean.com/svnbook-1.1/ch08s02.html#svn-ch-8-sect-2.3) bindings included in the Subversion distribution, **not** [PySVN](http://pysvn.tigris.org/) (which is sometimes confused with the standard SWIG bindings).
  * If Subversion was already installed without the SWIG bindings, on Unix you'll need to re-```configure``` Subversion and ```make swig-py```, ```make install-swig-py```.
- * There are [pre-compiled bindings](http://subversion.tigris.org/servlets/[[ProjectDocumentList]]?folderID=91) available for win32. 
+ * There are [pre-compiled bindings](http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=91) available for win32. 
 * Support for other version control systems is provided via third-parties. See [[PluginList]] and [[VersioningSystemBackend]].
 
 #### Web Server

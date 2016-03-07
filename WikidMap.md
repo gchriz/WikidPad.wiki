@@ -6,7 +6,7 @@ directly related to the currently opened page.
 [[attachments/WikidMap/map2.png]] [[attachments/WikidMap/map3.png]]
 
 ## Requirements
-[FloatCanvas](http://wiki.wxpython.org/[[FloatCanvas]]) (the version included with wxpython is old and does not work correctly)
+[FloatCanvas](http://wiki.wxpython.org/FloatCanvas) (the version included with wxpython is old and does not work correctly)
 Numpy
 
 ## Notes

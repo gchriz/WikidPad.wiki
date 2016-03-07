@@ -48,9 +48,9 @@ Append your language at the end of this list and save the file. This file define
 ## Step 4: Get language template file
 Retrieve the file "[[WikidPad]].pot", rename it (this file may change with each new beta version of [[WikidPad]], but does normally not change between release candidates of the same minor version) and put the file in the [[WikidPad]] application directory.
 
-For file of version 2.2 see https://raw.githubusercontent.com/butscher/[[WikidPad]]/stable-2.2/[[WikidPad]].pot
+For file of version 2.2 see https://raw.githubusercontent.com/butscher/WikidPad/stable-2.2/WikidPad.pot
 
-For file of latest alpha/beta version: https://raw.githubusercontent.com/butscher/[[WikidPad]]/master/[[WikidPad]].pot
+For file of latest alpha/beta version: https://raw.githubusercontent.com/butscher/WikidPad/master/WikidPad.pot
 
 
 ## Step 5: Create/update your language file

@@ -1,11 +1,11 @@
 # +Automated installation of wikidpad
 ## 2014_01
-After upgrading to MacOS 10.9 (Mavericks), an error "[[ImportError]]: cannot import name mbcs_encode" prevented Wikidpad from loading.  Changing line 59 from 'if isOSX():' to 'if True:' in /usr/local/share/wikidpad/lib/pwiki/[[StringOps]].py (version 2.3 beta 11) fixed the problem.  This was with Python 2.7 from Macports, and wxWidgets 2.8.
+After upgrading to MacOS 10.9 (Mavericks), an error "[[ImportError]]: cannot import name mbcs_encode" prevented Wikidpad from loading.  Changing line 59 from 'if isOSX():' to 'if True:' in /usr/local/share/wikidpad/lib/pwiki/StringOps.py (version 2.3 beta 11) fixed the problem.  This was with Python 2.7 from Macports, and wxWidgets 2.8.
 
 ## ++2013_12
 I am still using the installation which I did with the instruction below on MacOS 10.9.
 
-Also I updated it to [[WikidPad]] 2.3 beta 11. I just exchanged everything in the source folder ('~/bin-install/[[WikidPad]]-2.2beta05-src') with the new source.
+Also I updated it to [[WikidPad]] 2.3 beta 11. I just exchanged everything in the source folder ('~/bin-install/WikidPad-2.2beta05-src') with the new source.
 
 ## ++2.2beta05 on OSX 10.6 Intel systems as of 2011-07-06
 I have created a shell script which will automate the process of downloading and installing wikidpad (and suitable versions of Python and wxPython) and installing an Automator app that "App-ifies" the wikidpad installation so you can run it just like any other app (and open .wiki) files via the app.
@@ -173,7 +173,7 @@ python WikidPad.py
 * I've also created a OSX 'wrapper' application that will run wikidpad and accepts '.wiki' files being dropped onto it to open that wiki.
   * It was created using [Platypus](http://www.sveinbjorn.org/platypus).
   * It REQUIRES that wikidpad source was installed in the folder described above (~/bin/wikidpad). If you installed wikidpad somewhere else, this wrapper application won't work.
-  * I've uploaded the app onto this wiki. Download it [here](http://wikidpad.python-hosting.com/attachment/wiki/[[InstallMacosx]]/wikidPad.app.zip?rev=&format=raw), unzip it and copy it into your Applications folder. If you double click on this icon, wikidpad should start. Alternatively, you can double click on the root .wiki file in an existing wiki and wikidpad will start and load the specified wiki.
+  * I've uploaded the app onto this wiki. Download it [here](http://wikidpad.python-hosting.com/attachment/wiki/InstallMacosx/wikidPad.app.zip?rev=&format=raw), unzip it and copy it into your Applications folder. If you double click on this icon, wikidpad should start. Alternatively, you can double click on the root .wiki file in an existing wiki and wikidpad will start and load the specified wiki.
   * If double-clicking on the wikidPad.app wrapper successfully starts wikidpad, but clicking on a .wiki file doesn't start wikidpad, then you can probably fix this by:
      * Right-clicking (or Ctrl-left click) on the .wiki file and choose "Get Info"
      * Go down to the "Open With" section and choose wikidPad.app
@@ -215,7 +215,7 @@ As you can probably tell, I've gone to quite a bit of effort to make this a newb
 
 
 ## OS X Wrapper with sources inside bundle
-I modified the Platypus wrapper above so that it can run Wikidpad from source files located inside the bundle. Download the modified wrapper [here](http://wikidpad.python-hosting.com/attachment/wiki/[[InstallMacosx]]/wikidPad.app-requires-bundled-sources.zip?rev=&format=raw). After you have downloaded and unzipped the wrapper, you still need to do the following:
+I modified the Platypus wrapper above so that it can run Wikidpad from source files located inside the bundle. Download the modified wrapper [here](http://wikidpad.python-hosting.com/attachment/wiki/InstallMacosx/wikidPad.app-requires-bundled-sources.zip?rev=&format=raw). After you have downloaded and unzipped the wrapper, you still need to do the following:
 
 * Right-click the wrapper's application bundle (should be named wikidPad.app) in the Finder, then select "Show package contents". This opens a new Finder window that lets you browse the insides of the application bundle
 * Navigate to the Contents -> Resources folder
@@ -251,7 +251,7 @@ Note that from 1.9beta15 Michael has integrated Wikidpad Sqlite support for MacO
 
 ----
 
-You need to change the file _lib/pwiki/[[SqliteThin3]].py_ with TextEdit or an editor of you choice.
+You need to change the file _lib/pwiki/SqliteThin3.py_ with TextEdit or an editor of you choice.
 
 Add this function just below the isLinux() func near line 61:
 ```python
@@ -305,7 +305,7 @@ Using TextEdit, modify extensions/KeyBindings.py. Change GoHome to be Ctrl-Shift
 **To create a double clickable app to launch wikidpad**
 Using TextEdit create a file called wikidpad.sh that contains these three lines (assuming you put your wikidpad folder in <your user directory>/bin:)
 #!/bin/sh
-cd ~/bin/[[WikidPad1]].9beta8/
+cd ~/bin/WikidPad1.9beta8/
 python WikidPad.py
 
 [Here you may have to launch Terminal.app, navigate to the directory containing wikipad.sh, and enter this:
@@ -324,7 +324,7 @@ The following installation procedure worked for me:
 * Download and install Python 2.5 Mac universal binary from [http://www.python.org/ftp/python/2.5.1/python-2.5.1-macosx.dmg] (this was the latest version at time of writing but future versions will probably work too)
   * Close Terminal (if it's already running) and restart it (so that any PATH changes since installing Python get recognised) and run 'python -V' and verify that the system is defaulting to the version of Python we just installed (and not the version built into OSX).
 * Download and install wxPython Mac universal binary (unicode edition) to suit the above version of Python. In my case that was [http://internap.dl.sourceforge.net/sourceforge/wxpython/wxPython2.8-osx-unicode-2.8.4.0-universal10.4-py2.5.dmg]
-* Download wikidpad 1.9beta8 from here: [http://www.jhorman.org/wikidPad/[[WikidPad]]-1.9beta8-src.zip]
+* Download wikidpad 1.9beta8 from here: [http://www.jhorman.org/wikidPad/WikidPad-1.9beta8-src.zip]
   * Extract the wikidpad ZIP file to the folder of your choice  
   * Open up a Terminal window and 'cd' (change directory) to the root of the wikidpad source tree (where [[WikidPad]].py is located) and run 'python [[WikidPad]].py'
 
@@ -355,7 +355,7 @@ Python 2.4.3 (#1, Apr  7 2006, 10:54:33)
 Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
-* there is a problem with line termination characters (CRLF vs LF), so you have apply a small patch to the sources: in 'lib/pwiki/[[PersonalWikiFrame]].py', add the following line just before the "`exec code in module.__dict__`" line (located near the end of the file):
+* there is a problem with line termination characters (CRLF vs LF), so you have apply a small patch to the sources: in 'lib/pwiki/PersonalWikiFrame.py', add the following line just before the "`exec code in module.__dict__`" line (located near the end of the file):
 ```
     code = code.replace('\r', '')
 ```
@@ -391,7 +391,7 @@ BUT, It works and I'd like to describe how.
    Python 2.4.4
 ```
 
-* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `__dict__` in that file), e.g.:
+* Apply the instructions above to patch the file **lib/pwiki/PersonalWikiFrame.py** (just search for `__dict__` in that file), e.g.:
 ```
     code = code.replace('\r', '')
     exec code in module.__dict__
@@ -459,7 +459,7 @@ BUT, It works and I'd like to describe how.
    Python 2.4.4
 ```
 
-* Apply the instructions above to patch the file **lib/pwiki/[[PersonalWikiFrame]].py** (just search for `__dict__` in that file), e.g.:
+* Apply the instructions above to patch the file **lib/pwiki/PersonalWikiFrame.py** (just search for `__dict__` in that file), e.g.:
 ```
     code = code.replace('\r', '')
     exec code in module.__dict__
@@ -523,7 +523,7 @@ It works mostly, but using "international characters" like u etc, can crash the 
 
 It took me a while to get it to work, however I have indeed successfully gotten the current "Release" from source (as linked on the main page) to start up on OX 10.3. Steps to reproduce should hopefully be:
 
-As stated above install python 2.4.1, however use the binary build from undefined.org ( http://undefined.org/python/[[MacPython]]-OSX-2.4.1-1.dmg ). I  originally had python 2.4 installed via fink, and after that also tryed to build the official source from python.org. Neither prooved to be successfull (though it might work if you build from source as framework - see the Mac README on how to do that - I only noticed it too late unfortunately to try it, and now am basically just happy it works ;) )
+As stated above install python 2.4.1, however use the binary build from undefined.org ( http://undefined.org/python/MacPython-OSX-2.4.1-1.dmg ). I  originally had python 2.4 installed via fink, and after that also tryed to build the official source from python.org. Neither prooved to be successfull (though it might work if you build from source as framework - see the Mac README on how to do that - I only noticed it too late unfortunately to try it, and now am basically just happy it works ;) )
 
 Next, install wxPython 2.6.1 from http://wxpython.org/download.php#binaries , of course get the OSX installer for 2.4 ( I used the unicode build ) ( http://prdownloads.sourceforge.net/wxpython/wxPython2.6-osx-unicode-2.6.1.0-macosx10.3-py2.4.dmg ). I finally wound up uninstalling all previous Versions of wxPython, however as long as its a Version which supports [[MultiVersions]] ist should theoretically not pose a problem.
 
@@ -539,24 +539,24 @@ The two tricks here are to lauch it telling it to use pwiki from the lib directo
 I tried to everything stated and got...
 
     app = App(0)
-  File "lib/pwiki/[[MainApp]].py", line 144, in _init_
+  File "lib/pwiki/MainApp.py", line 144, in _init_
     wx.App._init_(self, *args, **kwargs)
   File "//Library/Frameworks/Python.framework/Versions/2.4/lib/python2.4/site-packages/wx-2.6-mac-unicode/wx/_core.py", line 7700, in _init_
   File "//Library/Frameworks/Python.framework/Versions/2.4/lib/python2.4/site-packages/wx-2.6-mac-unicode/wx/_core.py", line 7352, in _[[BootstrapApp]]
-  File "lib/pwiki/[[MainApp]].py", line 344, in [[OnInit]]
+  File "lib/pwiki/MainApp.py", line 344, in [[OnInit]]
     self.startPersonalWikiFrame(CmdLineAction(sys.argv[1:]))
-  File "lib/pwiki/[[MainApp]].py", line 405, in startPersonalWikiFrame
+  File "lib/pwiki/MainApp.py", line 405, in startPersonalWikiFrame
     self.globalConfigDir, self.globalConfigSubDir, clAction)
-  File "lib/pwiki/[[PersonalWikiFrame]].py", line 235, in _init_
+  File "lib/pwiki/PersonalWikiFrame.py", line 235, in _init_
     self.loadExtensions()
-  File "lib/pwiki/[[PersonalWikiFrame]].py", line 382, in loadExtensions
+  File "lib/pwiki/PersonalWikiFrame.py", line 382, in loadExtensions
     self.wikiSyntax = self.getExtension('[[SyntaxLibrary]]', u'[[WikiSyntax]].py')
-  File "lib/pwiki/[[PersonalWikiFrame]].py", line 415, in getExtension
+  File "lib/pwiki/PersonalWikiFrame.py", line 415, in getExtension
     extensionName)
-  File "lib/pwiki/[[PersonalWikiFrame]].py", line 4646, in importCode
+  File "lib/pwiki/PersonalWikiFrame.py", line 4646, in importCode
     exec code in module._dict_
   File "<string>", line 133, in ?
-  File "lib/pwiki/[[StringOps]].py", line 97, in mbcsDec
+  File "lib/pwiki/StringOps.py", line 97, in mbcsDec
     return _mbcsDec(input, errors)
   File "/Library/Frameworks/Python.framework/Versions/2.4//lib/python2.4/encodings/mac_roman.py", line 22, in decode
     return codecs.charmap_decode(input,errors,decoding_map)

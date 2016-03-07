@@ -31,10 +31,10 @@ Currently available documentation:
    * [[TracReports]] -- Writing and using reports.
    * [[TracQuery]] -- Executing custom ticket queries.
    * [[TracRoadmap]] -- The roadmap helps tracking project progress.
-* [Trac FAQ](http://trac.edgewall.org/wiki/[[TracFaq]]) - A collection of Frequently Asked Questions (on the project website).
+* [Trac FAQ](http://trac.edgewall.org/wiki/TracFaq) - A collection of Frequently Asked Questions (on the project website).
 
 ## Support and Other Sources of Information
-If you are looking for a good place to ask a question about Trac, look no further than the [MailingList](http://trac.edgewall.org/wiki/[[MailingList]]). It provides a friendly environment to discuss openly among Trac users and developers.
+If you are looking for a good place to ask a question about Trac, look no further than the [MailingList](http://trac.edgewall.org/wiki/MailingList). It provides a friendly environment to discuss openly among Trac users and developers.
 
 See also the [[TracSupport]] page for more information resources.
 

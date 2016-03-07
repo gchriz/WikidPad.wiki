@@ -242,7 +242,7 @@ fastcgi.server = ("/trac" =>
 ```
 For details about languages specification see [[TracFaq]] question 2.13.
 
-Other important information like [this updated [[TracInstall]] page](http://trac.lighttpd.net/trac/wiki/[[TracInstall]]), [and this](TracCgi#[[MappingStaticResources]]) are useful for non-fastcgi specific installation aspects.
+Other important information like [this updated [[TracInstall]] page](http://trac.lighttpd.net/trac/wiki/TracInstall), [and this](TracCgi#[[MappingStaticResources]]) are useful for non-fastcgi specific installation aspects.
 
 If you use trac-0.9, read [about small bug](http://lists.edgewall.com/archive/trac/2005-November/005311.html)
 

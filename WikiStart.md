@@ -67,7 +67,7 @@ http://wikidpad.sourceforge.net/
 ## Trac Starting Points
 * [[TracGuide]] --  Built-in Documentation 
 * [The Trac project](http://projects.edgewall.com/trac/) -- Trac Open Source Project 
-* [Trac FAQ](http://projects.edgewall.com/trac/wiki/[[TracFaq]]) -- Frequently Asked Questions 
+* [Trac FAQ](http://projects.edgewall.com/trac/wiki/TracFaq) -- Frequently Asked Questions 
 * [[TracSupport]] --  Trac Support 
 
 For a complete list of local wiki pages, see the [[TitleIndex]]. 

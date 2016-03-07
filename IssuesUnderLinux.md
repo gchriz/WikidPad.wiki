@@ -145,7 +145,7 @@ to the 'File Launcher' section on the Options page
 These do not seem to work on the Linux version of [[WikidPad]]. The base Cut(), Paste() and Copy() methods seem to have been replaced in the
 derived class [[WikiTxtCtrl]]. This could possibly be due to problems associated with wxWidgets under windows. However, simply using the base
 class methods in linux removes the problem. This can be done by commenting out or removing the Cut(), Paste() and Copy() methods in the
-file pwiki/[[WikiTxtCtrl]].py (can be found around line 356, between the close() and onCmdCopy() methods).
+file pwiki/WikiTxtCtrl.py (can be found around line 356, between the close() and onCmdCopy() methods).
 
 
 * Selection not copied to linux clipboard for middle-mouse-button paste

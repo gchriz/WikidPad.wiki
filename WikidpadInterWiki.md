@@ -5,7 +5,7 @@ Means - have Shortcuts for URLs outside your [[WikidPad]] (types: http, file, et
 See Also (explanations on what is interwiki and examples of usage):
 * http://en.wikipedia.org/wiki/Interwiki
 * http://en.wikipedia.org/wiki/Help:Interwiki_linking
-* http://moinmoin.wikiwikiweb.de/[[InterWiki]]
+* http://moinmoin.wikiwikiweb.de/InterWiki
 * And even in Trac: [[InterWiki]]
 
 All you have to do is Add a file named interWiki.py to your user_extensions.

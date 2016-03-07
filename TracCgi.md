@@ -47,7 +47,7 @@ Or to use multiple projects you can specify their common parent directory using 
 
 This will make Trac available at ```http://yourhost.example.org/trac```.
 
-If you are using the [Apache suEXEC](http://httpd.apache.org/docs/suexec.html) feature please see [http://trac.edgewall.org/wiki/[[ApacheSuexec]]].
+If you are using the [Apache suEXEC](http://httpd.apache.org/docs/suexec.html) feature please see [http://trac.edgewall.org/wiki/ApacheSuexec].
 
 On some systems, you _may_ need to edit the shebang line in the ```trac.cgi``` file to point to your real Python installation path. On a Windows system you may need to configure Windows to know how to execute a .cgi file (Explorer -> Tools -> Folder Options -> File Types -> CGI).
 

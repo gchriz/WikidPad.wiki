@@ -66,10 +66,10 @@ Remove the ```Lib/site-packages/trac``` folder and reinstall.
 
 ## Changing Database Backend
 ## SQLite to PostgreSQL
-The [sqlite2pg](http://trac-hacks.org/wiki/[[SqliteToPgScript]]) script on [trac-hacks.org](http://trac-hacks.org) has been written to assist in migrating a SQLite database to a PostgreSQL database
+The [sqlite2pg](http://trac-hacks.org/wiki/SqliteToPgScript) script on [trac-hacks.org](http://trac-hacks.org) has been written to assist in migrating a SQLite database to a PostgreSQL database
 
 ## Older Versions
-For upgrades from former versions refer to wiki:0.10/[[TracUpgrade]].
+For upgrades from former versions refer to wiki:0.10/TracUpgrade.
 
 -----
 See also: [[TracGuide]], [[TracInstall]]

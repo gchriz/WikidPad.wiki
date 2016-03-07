@@ -12,9 +12,9 @@ Works on XP with 1.9 and probably 2.0
 Might not work on Windows Vista. The grops postprocessor (part of Groff) is not working for me on Vista even with UAC disabled. (NOTE: The cygwin version of grops works fine on Vista.) The dvi postprocessor does work on Windows Vista but will only create greyscale images. 
 
 ## Install
-Save the attached [GroffClBridge.py](attachments/Groff/[[GroffClBridge]].py) to your Wikidpad/user_extensions file.
+Save the attached [GroffClBridge.py](attachments/Groff/GroffClBridge.py) to your Wikidpad/user_extensions file.
 
-Or when using Windows Vista try [GroffClBridgeDvi.py](attachments/Groff/[[GroffClBridge]].py)
+Or when using Windows Vista try [GroffClBridgeDvi.py](attachments/Groff/GroffClBridge.py)
 
 ## Example
 [[attachments/Groff/EquilateralTriangle.png]]

@@ -1,5 +1,5 @@
 ## Changing the Wiki markup syntax in [[WikidPad]] 2.x
-http://trac.wikidpad2.webfactional.com/wiki/[[HowToCreateWikiLanguage20]]
+http://trac.wikidpad2.webfactional.com/wiki/HowToCreateWikiLanguage20
 
 
 ## Changing the Wiki markup syntax in [[WikidPad]] 1.x
