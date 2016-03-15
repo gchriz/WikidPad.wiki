@@ -24,6 +24,15 @@ This page lists the keyboard shortcuts defined in WikidPad.
 
 Additionally it documents some testing environments and the test results since there are a few shortcuts with problems (as of March 2016, with WikidPad 2.3beta13).
 
+Some discussion about the problems can be found here:
+
+* https://groups.yahoo.com/neo/groups/wikidPad/conversations/topics/8465 ctrl-alt anything under linux 
+* https://groups.yahoo.com/neo/groups/wikidPad/conversations/topics/8686 Control-Alt-F stopped working on Linux- Python change? 
+
+Some more will be included in a (to be created) issue here: https://github.com/WikidPad/WikidPad/issues
+
+
+
 Legend
 ------
 
@@ -153,3 +162,4 @@ GoPreviousTab                      Ctrl-Shift-Tab                               
 ClipboardCopyUrlToCurrentWikiword  
 GoUpwardFromSubpage                
 ================================== ===================== ====================== ======================================================
+
