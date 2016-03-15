@@ -1,146 +1,155 @@
-Some notes
-----------
+.. comment: 
 
-Following a table in reStructuredText "simple table" format.
+    This wiki page is written in reStructuredText format to be able to format the table.
+    The standard syntax (MarkDown) can't do this as desired here...
 
-Unfortunately the sidebar automatically created by GitHub makes wide tables useless here. :-(
+.. comment:
+    
+    Some technical notes regarding the table below
+    ----------------------------------------------
 
-In the Preview it looks more or less okay, but in the real wiki it's cut down.
+    Following a table in reStructuredText simple table format.
+    Unfortunately the sidebar automatically created by GitHub makes wide tables useless here. :-(
+    In the Preview it looks more or less okay, but in the real wiki it's cut down.
+    There seems to be no solution, see for example here:
+      * https://stackoverflow.com/questions/23635414/how-to-remove-githubs-wiki-default-sidebar
+      * https://github.com/SonarOpenCommunity/sonar-cxx/issues/217
+      * https://stackoverflow.com/questions/9239588/toc-or-sidebar-in-github-wiki
 
-There seems to be no solution, see for example here:
+    So I changed the table contents to be as narrow as possible. 
+    It is not as good readable as before, but at least it works...
 
-* https://stackoverflow.com/questions/23635414/how-to-remove-githubs-wiki-default-sidebar
-* https://github.com/SonarOpenCommunity/sonar-cxx/issues/217
-* https://stackoverflow.com/questions/9239588/toc-or-sidebar-in-github-wiki
 
+This page lists the keyboard shortcuts defined in WikidPad.
+
+Additionally it documents some testing environments and the test results since there are a few shortcuts with problems (as of March 2016, with WikidPad 2.3beta13).
 
 Legend
 ------
 
-======= ==================== ====================
-Remark  Operating system     wxPython version
-======= ==================== ====================
-o.k.    all of below
-#1      Fedora/KDE/XFCE      3.0.2
-#2      Linux Mint/Cinnamon  2.8
-#3      Windows              2.8.10
-======= ==================== ====================
+======= ======================= ====================
+Remark  Operating system        wxPython version
+======= ======================= ====================
+o.k.    all of below are o.k.
+#1      Fedora/KDE/XFCE         3.0.2
+#2      Linux Mint/Cinnamon     2.8
+#3      Windows                 2.8.10
+======= ======================= ====================
 
 
 Shortcuts
 ---------
 
-================================== ======================= ====================== ======================================================
-Shortcut name                      Standard                Exceptions             Remarks
-\                                  key                     per OS                 
-================================== ======================= ====================== ======================================================
+================================== ===================== ====================== ======================================================
+Menu || Shortcut name               Standard key          Exceptions per OS      Remarks
+================================== ===================== ====================== ======================================================
 **Wiki menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-New                                "Ctrl-N"                                       o.k. 
-Open                               "Ctrl-Alt-O"                                   #1: SI (ASCII 0x0F)
-OpenWikiNewWindow                  ""
-CloneWindow                        ""
-Search                             "Ctrl-Alt-F"                                   #1: ACK (ASCII 0x06)
-Print                              "Ctrl-P"                                       o.k.
-OpenTrashcan                       ""
+--------------------------------------------------------------------------------------------------------------------------------------
+New                                Ctrl-N                                       o.k. 
+Open                               Ctrl-Alt-O                                   #1: SI (ASCII 0x0F)
+OpenWikiNewWindow                  
+CloneWindow                        
+Search                             Ctrl-Alt-F                                   #1: ACK (ASCII 0x06)
+Print                              Ctrl-P                                       o.k.
+OpenTrashcan                       
 
 **Edit menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-Undo                               "Ctrl-Z"                                       o.k.
-Redo                               "Ctrl-Y"                                       o.k.
-FindAndReplace                     "Ctrl-R"                                       o.k.
-Cut                                "Ctrl-X"                                       o.k.
-Copy                               "Ctrl-C"                                       o.k.
-Paste                              "Ctrl-V"                                       o.k.
-PasteRawHtml                       ""
-SelectAll                          "Ctrl-A"                                       o.k.
-CopyToScratchPad                   "Ctrl-Alt-C"                                   #1: ETX (ASCII 0x03)
-CatchClipboardAtPage               ""
-CatchClipboardAtCursor             ""
-CatchClipboardOff                  ""
-SpellCheck                         ""
-AddFileUrl                         ""
-InsertDate                         "Ctrl-Alt-D"                                   #1: EOT (ASCII 0x04)
+--------------------------------------------------------------------------------------------------------------------------------------
+Undo                               Ctrl-Z                                       o.k.
+Redo                               Ctrl-Y                                       o.k.
+FindAndReplace                     Ctrl-R                                       o.k.
+Cut                                Ctrl-X                                       o.k.
+Copy                               Ctrl-C                                       o.k.
+Paste                              Ctrl-V                                       o.k.
+PasteRawHtml                       
+SelectAll                          Ctrl-A                                       o.k.
+CopyToScratchPad                   Ctrl-Alt-C                                   #1: ETX (ASCII 0x03)
+CatchClipboardAtPage               
+CatchClipboardAtCursor             
+CatchClipboardOff                  
+SpellCheck                         
+AddFileUrl                         
+InsertDate                         Ctrl-Alt-D                                   #1: EOT (ASCII 0x04)
 
 **View menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-ShowToolbar                        "Ctrl-Shift-T"                                 #1: icon glitches
-ShowTreeControl                    "Ctrl-T"                                       o.k.
-ShowTime                           ""
-ShowDocStructure                   ""
-StayOnTop                          ""
-ZoomIn                             ""
-ZoomOut                            ""
+--------------------------------------------------------------------------------------------------------------------------------------
+ShowToolbar                        Ctrl-Shift-T                                 #1: icon glitches
+ShowTreeControl                    Ctrl-T                                       o.k.
+ShowTime                           
+ShowDocStructure                   
+StayOnTop                          
+ZoomIn                             
+ZoomOut                            
 
 **Tabs menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-ShowSwitchEditorPre                "Ctrl-Shift-Space"                             o.k.
-ShowEditor                         "Ctrl-Shift-A"                                 o.k.
-ShowPre                            "Ctrl-Shift-S"                                 o.k.
-ShowFolding                        ""
-ToggleCurrentFolding               ""
-UnfoldAll                          ""
-FoldAll                            ""
+--------------------------------------------------------------------------------------------------------------------------------------
+ShowSwitchEditorPre                Ctrl-Shift-Space                             o.k.
+ShowEditor                         Ctrl-Shift-A                                 o.k.
+ShowPre                            Ctrl-Shift-S                                 o.k.
+ShowFolding                        
+ToggleCurrentFolding               
+UnfoldAll                          
+FoldAll                            
 
 **Wiki Page menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-Save                               "Ctrl-S"                                       o.k.
-Rename                             "Ctrl-Alt-R"                                   | #1: --
-                                                                                  | #3: Lenovo Screen Reader
-Delete                             "Ctrl-D"                                       o.k.
-SetAsRoot                          "Ctrl-Shift-Q"                                 o.k.
-ResetRoot                          ""
-ActivateLink                       "Ctrl-L"                                       o.k.
-ActivateLinkNewTab                 "Alt-Shift-L"           Win: "Ctrl-Alt-L"      #3: Help Menu
-ActivateLinkNewWindow              ""
-AddVersion                         ""
-TogglePageReadOnly                 ""
+--------------------------------------------------------------------------------------------------------------------------------------
+Save                               Ctrl-S                                       o.k.
+Rename                             Ctrl-Alt-R                                   | #1: --
+                                                                                | #3: Lenovo Screen Reader
+Delete                             Ctrl-D                                       o.k.
+SetAsRoot                          Ctrl-Shift-Q                                 o.k.
+ResetRoot                          
+ActivateLink                       Ctrl-L                                       o.k.
+ActivateLinkNewTab                 Alt-Shift-L           Win: Ctrl-Alt-L        #3: Help Menu
+ActivateLinkNewWindow              
+AddVersion                         
+TogglePageReadOnly                 
 
 **Format menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-Bold                               "Ctrl-B"                                       o.k.
-Italic                             "Ctrl-I"                                       o.k.
-Heading                            "Ctrl-Alt-H"                                   #1: BS (ASCII 0x08)
-RewrapText                         "Ctrl-W"                                       o.k.
-MakeWikiWord                       "Ctrl-J"                                       o.k.
-ReplaceTextByWikiword              "Ctrl-Shift-R"                                 o.k.
-ConvertAbsoluteRelativeFileUrl     ""
+--------------------------------------------------------------------------------------------------------------------------------------
+Bold                               Ctrl-B                                       o.k.
+Italic                             Ctrl-I                                       o.k.
+Heading                            Ctrl-Alt-H                                   #1: BS (ASCII 0x08)
+RewrapText                         Ctrl-W                                       o.k.
+MakeWikiWord                       Ctrl-J                                       o.k.
+ReplaceTextByWikiword              Ctrl-Shift-R                                 o.k.
+ConvertAbsoluteRelativeFileUrl     
 
 **Navigate menu**
-----------------------------------------------------------------------------------------------------------------------------------------
-GoBack                             "Alt-Left"                                     o.k.
-GoForward                          "Alt-Right"                                    o.k.
-GoHome                             "Ctrl-Q"                Mac: "Ctrl-Shift-H"    o.k.
-OpenWikiWord                       "Ctrl-O"                                       o.k.
-ViewParents                        "Ctrl-Up"                                      #1: scroll up/o.k.(focus)
-ViewChildren                       "Ctrl-Down"                                    #1: scroll down/o.k.(focus)
-ViewParentless                     "Ctrl-Shift-Up"                                o.k.
-ViewHistory                        "Ctrl-H"                                       o.k.
-UpHistory                          "Ctrl-Alt-Up"                                  | #2: Cinnamon Desk Ov/o.k.  
-                                                                                  | #3: -- (Screen upright)
-DownHistory                        "Ctrl-Alt-Down"                                | #2: Cinnamon Win Ov/o.k.   
-                                                                                  | #3: -- (Screen bottom up)
-AddBookmark                        "Ctrl-Alt-B"                                   #1: STX (ASCII 0x02)
-ViewBookmarks                      "Ctrl-Shift-B"                                 o.k.
+--------------------------------------------------------------------------------------------------------------------------------------
+GoBack                             Alt-Left                                     o.k.
+GoForward                          Alt-Right                                    o.k.
+GoHome                             Ctrl-Q                Mac: Ctrl-Shift-H      o.k.
+OpenWikiWord                       Ctrl-O                                       o.k.
+ViewParents                        Ctrl-Up                                      #1: scroll up/o.k.(focus)
+ViewChildren                       Ctrl-Down                                    #1: scroll down/o.k.(focus)
+ViewParentless                     Ctrl-Shift-Up                                o.k.
+ViewHistory                        Ctrl-H                                       o.k.
+UpHistory                          Ctrl-Alt-Up                                  | #2: Cinnamon Desk Ov/o.k.  
+                                                                                | #3: -- (Screen upright)
+DownHistory                        Ctrl-Alt-Down                                | #2: Cinnamon Win Ov/o.k.   
+                                                                                | #3: -- (Screen bottom up)
+AddBookmark                        Ctrl-Alt-B                                   #1: STX (ASCII 0x02)
+ViewBookmarks                      Ctrl-Shift-B                                 o.k.
 
 **Extra menue**
-----------------------------------------------------------------------------------------------------------------------------------------
-Eval                               "Ctrl-E"                                       o.k.
+--------------------------------------------------------------------------------------------------------------------------------------
+Eval                               Ctrl-E                                       o.k.
 
 
 **-no menu-**
-----------------------------------------------------------------------------------------------------------------------------------------
-ActivateLink2                      "Ctrl-Return"                                  o.k.
-ActivateLinkBackground             "Alt-Shift-Ctrl-L"      Win: "Ctrl-Shift-L"    #3: --
-AutoComplete                       "Ctrl-Space"            Mac: "Alt-Space"       o.k.
-StartIncrementalSearch             "Ctrl-F"                Mac: "Alt-Shift-F"     o.k.
-ContinueSearch                     "F3"                                           o.k.
-BackwardSearch                     "Shift-F3"                                     o.k.
-FocusFastSearchField               "Ctrl-Shift-F"          Mac: "Alt-Shift-S"     o.k.
-SwitchFocus                        "F6"                                           o.k.
-CloseCurrentTab                    "Ctrl-F4"                                      #1: PLASMA desktop 4/o.k.
-GoNextTab                          "Ctrl-Tab"                                     o.k.
-GoPreviousTab                      "Ctrl-Shift-Tab"                               o.k.
-ClipboardCopyUrlToCurrentWikiword  ""
-GoUpwardFromSubpage                ""
-================================== ======================= ====================== ======================================================
+--------------------------------------------------------------------------------------------------------------------------------------
+ActivateLink2                      Ctrl-Return                                  o.k.
+ActivateLinkBackground             Alt-Shift-Ctrl-L      Win: Ctrl-Shift-L      #3: --
+AutoComplete                       Ctrl-Space            Mac: Alt-Space         o.k.
+StartIncrementalSearch             Ctrl-F                Mac: Alt-Shift-F       o.k.
+ContinueSearch                     F3                                           o.k.
+BackwardSearch                     Shift-F3                                     o.k.
+FocusFastSearchField               Ctrl-Shift-F          Mac: Alt-Shift-S       o.k.
+SwitchFocus                        F6                                           o.k.
+CloseCurrentTab                    Ctrl-F4                                      #1: PLASMA desktop 4/o.k.
+GoNextTab                          Ctrl-Tab                                     o.k.
+GoPreviousTab                      Ctrl-Shift-Tab                               o.k.
+ClipboardCopyUrlToCurrentWikiword  
+GoUpwardFromSubpage                
+================================== ===================== ====================== ======================================================
