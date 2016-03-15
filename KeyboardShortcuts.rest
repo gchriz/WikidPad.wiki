@@ -1,5 +1,12 @@
 Following a table in reStructuredText format:
 
+===== =====
+aaaa  bbbbb
+===== =====
+1111   11
+222    22
+===== =====
+
 ================================== ======================= ====================== ====================== ====================== ====================== ========================
                                                                                                          Fedora/KDE/XFCE        Linux Mint/Cinnamon     Windows
 Shortcut name                      Standard                Win                    Mac                    wxPython 3.0.2         wxPython 2.8            wxPython 2.8.10
