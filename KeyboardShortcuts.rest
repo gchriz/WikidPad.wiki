@@ -1,4 +1,15 @@
-Following a table in reStructuredText "simple table" format:
+Following a table in reStructuredText "simple table" format.
+
+Unfortunately the sidebar automatically created by GitHub makes wide tables useless here. :-(
+
+In the Preview it looks more or less okay, but in the real wiki it's cut down.
+
+There seems to be no solution, see for example here:
+
+* https://stackoverflow.com/questions/23635414/how-to-remove-githubs-wiki-default-sidebar
+* https://github.com/SonarOpenCommunity/sonar-cxx/issues/217
+* https://stackoverflow.com/questions/9239588/toc-or-sidebar-in-github-wiki
+ 
 
 
 ================================== ======================= ====================== ======================= ====================== ========================
