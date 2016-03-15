@@ -31,8 +31,8 @@ Legend
 Remark  Operating system        wxPython version
 ======= ======================= ====================
 o.k.    all of below are o.k.
-#1      Fedora/KDE/XFCE         3.0.2
-#2      Linux Mint/Cinnamon     2.8
+#1      Fedora (KDE, XFCE)      3.0.2
+#2      Linux Mint (Cinnamon)   2.8.x
 #3      Windows                 2.8.10
 ======= ======================= ====================
 
