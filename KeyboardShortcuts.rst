@@ -1,3 +1,5 @@
+Following a table in reStructuredText format:
+
 ================================== ======================= ====================== ====================== ====================== ====================== ========================
                                                                                                          Fedora/KDE/XFCE        Linux Mint/Cinnamon     Windows
 Shortcut name                      Standard                Win                    Mac                    wxPython 3.0.2         wxPython 2.8            wxPython 2.8.10
@@ -108,3 +110,5 @@ GoPreviousTab                      "Ctrl-Shift-Tab"                             
 ClipboardCopyUrlToCurrentWikiword  ""
 GoUpwardFromSubpage                ""
 ================================== ======================= ====================== ====================== ====================== ====================== ========================
+
+And this is below the table...
